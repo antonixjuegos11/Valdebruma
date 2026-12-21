@@ -37,11 +37,14 @@ function support(){const t=Date.now();if(!me)return;if(t<cd3){say('Apoyo disponi
 if(me.c===0){buff=t+6000;say('Grito: atraes a los bichos y recibes menos daño')}else if(me.c===1){heal=t;me.hp=Math.min(maxHp(),me.hp+45);say('Curación a ti y a los cercanos')}else{buff=t+4000;say('¡Sprint!')}}
 const dmg={},paid={};
 const MON=Array.from({length:10},(_,i)=>i===9?{n:'Ogro de la bruma',hx:1050,hy:850,hp:600,atk:22,s:30,xp:150,c:'#8d4a9e'}:{n:i%2?'Lobo':'Limo',hx:250+(i*347)%900,hy:150+(i*211)%700,hp:i%2?70:50,atk:i%2?9:6,s:16,xp:i%2?25:18,c:i%2?'#8a8f98':'#9bd14f'});
+for(const[hx,hy]of[[1750,350],[1780,750],[1900,450],[1920,650]])MON.push({n:'Esqueleto',hx,hy,hp:160,atk:14,s:16,xp:50,c:'#e6e0cc'});
+MON.push({n:'Señor de la cripta',hx:1990,hy:550,hp:1400,atk:26,s:34,xp:500,c:'#7a2f3a',per:90000});
+let slam=0;
 const lvl=()=>1+Math.floor(Math.sqrt(save.xp/60)),maxHp=()=>CL[me.c].hp+(lvl()-1)*15+save.a*12;
-const QS=[['Limo',3,60],['Lobo',3,90],['Ogro de la bruma',1,250]],RAR=['común','raro','épico'];
-const quest=()=>{const[n,k,xp]=QS[save.q%3],r=1+Math.floor(save.q/3);return{n,k:k*r,xp:xp*r}};
+const QS=[['Limo',3,60],['Lobo',3,90],['Ogro de la bruma',1,250],['Señor de la cripta',1,700]],RAR=['común','raro','épico'];
+const quest=()=>{const[n,k,xp]=QS[save.q%4],r=1+Math.floor(save.q/4);return{n,k:k*r,xp:xp*r}};
 function say(s){note=s;noteT=Date.now()}
-function loot(m){const boss=m.i===9;if(!boss&&Math.random()>.4)return;
+function loot(m){const boss=m.s>=30;if(!boss&&Math.random()>.4)return;
 const r=boss?2:Math.random()<.2?1:0,w=Math.random()<.5,k=w?'w':'a',v=(r+1)*2+Math.floor(Math.random()*3);
 const item=(w?'Arma':'Armadura')+' '+RAR[r]+' +'+v;
 if(v>save[k]){save[k]=v;say('Botín: '+item+' (equipado)')}else say('Botín: '+item+' (ya llevas algo igual o mejor)')}
@@ -66,7 +69,7 @@ const off=MON.map(()=>({x:0,y:0}));
 function chase(t,o,dt){const all=o.map(p=>p.presence);if(me)all.push({x:me.x,y:me.y,sh:me.c===0&&t<buff});
 MON.forEach((m,i)=>{let best=null,bd=1e9;for(const p of all){const d=Math.hypot(p.x-m.hx,p.y-m.hy)-(p.sh?500:0);if(d<bd&&Math.hypot(p.x-m.hx,p.y-m.hy)<240&&Math.hypot(p.x-150,p.y-150)>170){bd=d;best=p}}
 const u=off[i],gx=best?best.x-m.hx-25:0,gy=best?best.y-m.hy:0,dx=gx-u.x,dy=gy-u.y,l=Math.hypot(dx,dy),step=Math.min(l,70*dt);if(l){u.x+=dx/l*step;u.y+=dy/l*step}})}
-function mon(i,t,others){const m=MON[i],T=t+i*3000,ep=Math.floor(T/30000);
+function mon(i,t,others){const m=MON[i],T=t+i*3000,ep=Math.floor(T/(m.per||30000));
 let got=dmg[i]&&dmg[i][0]===ep?dmg[i][1]:0,total=got;
 for(const p of others){const d=p.presence.d&&p.presence.d[i];if(d&&d[0]===ep&&d[1]>0)total+=+d[1]}
 return{...m,i,ep,got,left:Math.max(0,m.hp-total),x:m.hx+off[i].x+Math.sin(t/1900+i)*25,y:m.hy+off[i].y+Math.cos(t/2300+i*2)*20}}
@@ -93,6 +96,7 @@ function beast(m,t){const{x:X,y:Y,s}=m,b=Math.sin(t/220+m.i)*2;oval(X,Y+s*.8,s,s
 if(target===m.i){x.strokeStyle='#ffd35a';x.lineWidth=3;x.beginPath();x.ellipse(X,Y+s*.8,s+8,s*.5,0,0,7);x.stroke()}
 if(m.n==='Limo'){oval(X,Y+4-b/2,s+b,s*.8-b,m.c);oval(X-6,Y-4,5,3,'#fff8');eyes(X,Y+2,5,'#1c2a10')}
 else if(m.n==='Lobo'){oval(X,Y+b/2,s,s*.6,m.c);poly(m.c,X-s,Y,X-s-12,Y-10,X-s+4,Y-6);oval(X+10,Y-7+b,10,9,'#a5aab2');poly('#656a73',X+2,Y-12+b,X+5,Y-24+b,X+10,Y-14+b);poly('#656a73',X+11,Y-14+b,X+18,Y-23+b,X+18,Y-10+b);eyes(X+12,Y-8+b,4,'#ffcf33')}
+else if(m.n==='Esqueleto'){line(m.c,4,X,Y-4,X,Y+10);line(m.c,3,X-10,Y+2+b,X+10,Y+2-b);line(m.c,3,X,Y+10,X-7,Y+18);line(m.c,3,X,Y+10,X+7,Y+18);oval(X,Y-10+b,9,9,m.c);eyes(X,Y-11+b,4,'#d13b2f')}
 else{oval(X,Y+b,s,s,m.c);oval(X,Y+10+b,s*.6,s*.5,'#b77cc4');poly('#eadcb6',X-20,Y-20,X-34,Y-46,X-8,Y-28);poly('#eadcb6',X+20,Y-20,X+34,Y-46,X+8,Y-28);eyes(X,Y-8+b,10,'#ff5a3c');poly('#fff',X-9,Y+8,X-5,Y-1,X-2,Y+8);poly('#fff',X+9,Y+8,X+5,Y-1,X+2,Y+8)}}
 function hero(px,py,c,name,lv,hp,say,k){const C=k[0];oval(px,py+15,15,5,'#0005');
 poly(C,px-13,py+15,px-7,py-5,px+7,py-5,px+13,py+15);oval(px,py-10,10,10,k[2]);oval(px,py-8,8,8,k[1]);eyes(px,py-9,3,'#222');
@@ -106,10 +110,13 @@ if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWid
 chase(t,o,dt);const ms=MON.map((_,i)=>mon(i,t,o));
 if(me){let dx=(keys.d||keys.arrowright|0)-(keys.a||keys.arrowleft|0),dy=(keys.s||keys.arrowdown|0)-(keys.w||keys.arrowup|0);
 if(dx||dy)dest=null;else if(dest){dx=dest.x-me.x;dy=dest.y-me.y;if(Math.hypot(dx,dy)<4){dest=null;dx=dy=0}}
-const l=Math.hypot(dx,dy);if(l){me.x=Math.max(20,Math.min(1380,me.x+dx/l*(me.c===2&&t<buff?300:170)*dt));me.y=Math.max(20,Math.min(1080,me.y+dy/l*(me.c===2&&t<buff?300:170)*dt))}
+const l=Math.hypot(dx,dy);if(l){me.x=Math.max(me.x>1450?1520:20,Math.min(me.x>1450?2080:1380,me.x+dx/l*(me.c===2&&t<buff?300:170)*dt));me.y=Math.max(me.x>1450?220:20,Math.min(me.x>1450?880:1080,me.y+dy/l*(me.c===2&&t<buff?300:170)*dt))}
 const town=Math.hypot(me.x-150,me.y-150)<120;if(town)me.hp=Math.min(maxHp(),me.hp+50*dt);
 if(t>hurt){const m=ms.find(m=>m.left>0&&Math.hypot(m.x-me.x,m.y-me.y)<m.s+45);if(m&&!town){me.hp-=m.atk*(me.c===0&&t<buff?.4:1);hurt=t+1100}}
 for(const p of o){const q=p.presence;if(q.c===1&&t-q.hl<3000&&healed[p.peer]!==q.hl&&Math.hypot(q.x-me.x,q.y-me.y)<200){healed[p.peer]=q.hl;me.hp=Math.min(maxHp(),me.hp+45);say('Te han curado')}}
+if(Math.hypot(me.x-1300,me.y-990)<32){me.x=1610;me.y=550;dest=null;say('Entras en la cripta: ve en grupo')}
+else if(Math.hypot(me.x-1535,me.y-550)<30){me.x=1230;me.y=990;dest=null}
+const sl=Math.floor(t/6000);if(sl!==slam){slam=sl;const B=ms[ms.length-1];if(B.left>0&&Math.hypot(B.x-me.x,B.y-me.y)<140){me.hp-=45*(me.c===0&&t<buff?.4:1);say('¡El jefe golpea el suelo!')}}
 if(me.hp<=0){me.x=me.y=150;dest=null;me.hp=maxHp()}
 for(const m of ms){const k=m.i+':'+m.ep;if(!m.left&&m.got&&!paid[k]){paid[k]=1;const before=lvl();save.xp+=m.xp;loot(m);const Q=quest();if(m.n===Q.n&&save.qn<Q.k)save.qn++;store();if(lvl()>before)me.hp=maxHp()}}
 let Q=quest();if(town&&save.qn>=Q.k){const before=lvl();save.xp+=Q.xp;save.q++;save.qn=0;store();say('Misión cumplida: +'+Q.xp+' XP');if(lvl()>before)me.hp=maxHp();Q=quest()}
@@ -127,9 +134,14 @@ oval(150,150,125,110,'#a58c5c');
 for(const[hx,hy]of[[80,110],[225,120],[90,225]]){x.fillStyle='#d9c59a';x.fillRect(hx-24,hy-12,48,34);poly('#9c3f30',hx-32,hy-12,hx,hy-40,hx+32,hy-12);x.fillStyle='#5a3a22';x.fillRect(hx-7,hy+4,14,18)}
 for(let i=0;i<8;i++)oval(175+Math.sin(t/90+i*2)*5,185-i*2,7-i*.7,10-i,i%2?'#ff9a2e':'#ffd75e');
 for(let i=0;i<70;i++){const px=(i*433+90)%1400,py=(i*277+310)%1100;if(Math.hypot(px-150,py-150)<170)continue;oval(px,py+12,18,6,'#0004');x.fillStyle='#5b3d26';x.fillRect(px-3,py,6,13);poly('#1f4630',px-20,py+4,px,py-28,px+20,py+4);poly('#2c6040',px-15,py-12,px,py-42,px+15,py-12)}
-x.font='bold 13px Almendra,serif';x.shadowColor='#000';x.shadowBlur=3;text('Aldea (aquí te curas)',150,58,'#fff1c4');x.shadowBlur=0;
+x.fillStyle='#15121b';x.fillRect(1500,200,600,700);x.strokeStyle='#5d5470';x.lineWidth=16;x.strokeRect(1500,200,600,700);
+for(let i=0;i<12;i++)for(let j=0;j<14;j++){x.fillStyle=(i+j)%2?'#2b2636':'#332d40';x.fillRect(1510+i*48,210+j*48.5,46,46)}
+for(const[px,py]of[[1520,220],[2080,220],[1520,880],[2080,880]]){oval(px,py,26,26,'#ff9a2e33');oval(px,py,7,9+Math.sin(t/90+px)*2,'#ffb347')}
+for(const[px,py]of[[1300,990],[1535,550]]){oval(px,py,34,42,'#4b4458');oval(px,py+4,24,32,'#120d1c');oval(px,py+4,12+Math.sin(t/200)*3,18,'#8d5ad6')}
+const B=ms[ms.length-1];if(B.left>0&&t%6000>4500){oval(B.x,B.y,140,140,'#ff3b2a44')}
+x.font='bold 13px Almendra,serif';text('Cripta',1300,935,'#d9c6ff');text('Salida',1535,495,'#d9c6ff');x.shadowColor='#000';x.shadowBlur=3;text('Aldea (aquí te curas)',150,58,'#fff1c4');x.shadowBlur=0;
 for(const m of ms){if(!m.left)continue;beast(m,t);
-text(m.n,m.x,m.y-m.s-(m.i===9?32:18));bar(m.x,m.y-m.s-(m.i===9?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}
+text(m.n,m.x,m.y-m.s-(m.s>=30?32:18));bar(m.x,m.y-m.s-(m.s>=30?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}
 for(const p of o){const q=p.presence;if(CL[q.c])hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2]}))}
 if(me)hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(save));
 fx=fx.filter(f=>t-f.t<600);for(const f of fx){if(t-f.t<150){x.strokeStyle=f.c;x.lineWidth=4;x.beginPath();x.moveTo(f.fx,f.fy);x.lineTo(f.x,f.y);x.stroke()}text(f.v,f.x+18,f.y-(t-f.t)/15,'#ffe08a')}
