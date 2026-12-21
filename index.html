@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valdebruma</title>
+<meta name="claude:search" content="Valdebruma es un pequeño juego de rol multijugador de fantasía en 2D. Eliges clase, te mueves por un valle, combates monstruos en grupo, subes de nivel y chateas.">
+<link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}body{background:#17241f;color:#f1e6c8;font:14px system-ui,sans-serif;display:flex;flex-direction:column}
+canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+header,footer{display:flex;gap:8px;padding:8px;align-items:center;flex-wrap:wrap}
+h1{font:700 22px Almendra,Georgia,serif;margin:0 auto 0 0;color:#e8b84b}
+button,input{font:inherit;border:1px solid #e8b84b;border-radius:4px;background:#24382f;color:inherit;padding:8px 12px}
+input{flex:1;min-width:100px}
+#menu{position:fixed;inset:0;background:#17241fee;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:16px;text-align:center}
+#menu{overflow:auto;justify-content:safe center}#menu input,#menu select{flex:none}#menu input[type=color]{width:44px;height:32px;padding:0}select{font:inherit;padding:8px}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.on{outline:3px solid #ffd35a}#menu[hidden]{display:none}
+header,footer{background:linear-gradient(#3b2c20,#241a13);border-block:2px solid #b98a35}button{background:linear-gradient(#3f6251,#213a2f);box-shadow:0 3px 0 #0008;cursor:pointer}button:active{transform:translateY(2px);box-shadow:none}#menu{background:radial-gradient(circle,#31513fee,#0d1613fa)}#menu h1{font-size:44px!important;text-shadow:0 3px 0 #000}#menu button{width:min(320px,100%)}
+</style></head><body>
+<header><h1>Valdebruma</h1><span id="hud"></span><button onclick="location.reload()">Menú</button><div id="q" style="width:100%;color:#ffe08a"></div></header>
+<canvas id="c"></canvas>
+<footer><button id="hit">Atacar (1)</button><button id="pow">Especial (2)</button><button id="sup">Apoyo (3)</button><input id="chat" maxlength="60" placeholder="Di algo y pulsa Intro"></footer>
+<div id="menu"><h1 style="margin:0">Valdebruma</h1><div class="row" id="list"></div>
+<div class="row"><input id="name" maxlength="14" placeholder="Nombre"><select id="cls"><option value="0">Guerrero</option><option value="1">Mago</option><option value="2">Arquero</option></select></div>
+<div class="row">Ropa<input type="color" id="col" value="#d9603b">Piel<input type="color" id="skin" value="#f0c49a">Pelo<input type="color" id="hair" value="#5a3a22"></div>
+<canvas id="pv" width="120" height="90" style="flex:none;width:120px;height:90px"></canvas>
+<div class="row"><button id="new">Crear personaje</button><button id="del">Borrar</button></div>
+<div class="row"><button id="solo">Jugar solo</button><button id="online">Jugar online</button></div><p id="err"></p></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),SERVIDOR='';
+let x=cv.getContext('2d');
+const CL=[{n:'Guerrero',col:'#d9603b',r:70,d:14,hp:160},{n:'Mago',col:'#7c8cf0',r:220,d:12,hp:90},{n:'Arquero',col:'#6fbf5a',r:280,d:9,hp:110}];
+let chars=[],sel=0,save=null,note='',noteT=0;
+try{chars=JSON.parse(localStorage.getItem('vb2'))||[];if(!chars.length){const v=JSON.parse(localStorage.getItem('vb'));if(v&&v.name)chars=[{c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',q:0,qn:0,w:0,a:0,...v}]}}catch(e){chars=[]}
+let me=null,room=null,dest=null,target=null,keys={},cd1=0,cd2=0,hurt=0,msg='',msgT=0,sent='',sentT=0,fx=[],cd3=0,buff=0,heal=0;const healed={};
+const SK=[['Golpe brutal','Grito de guerra'],['Explosión','Curación'],['Lluvia de flechas','Sprint']];
+function support(){const t=Date.now();if(!me)return;if(t<cd3){say('Apoyo disponible en '+Math.ceil((cd3-t)/1000)+' s');return}cd3=t+12000;
+if(me.c===0){buff=t+6000;say('Grito: atraes a los bichos y recibes menos daño')}else if(me.c===1){heal=t;me.hp=Math.min(maxHp(),me.hp+45);say('Curación a ti y a los cercanos')}else{buff=t+4000;say('¡Sprint!')}}
+const dmg={},paid={};
+const MON=Array.from({length:10},(_,i)=>i===9?{n:'Ogro de la bruma',hx:1050,hy:850,hp:600,atk:22,s:30,xp:150,c:'#8d4a9e'}:{n:i%2?'Lobo':'Limo',hx:250+(i*347)%900,hy:150+(i*211)%700,hp:i%2?70:50,atk:i%2?9:6,s:16,xp:i%2?25:18,c:i%2?'#8a8f98':'#9bd14f'});
+const lvl=()=>1+Math.floor(Math.sqrt(save.xp/60)),maxHp=()=>CL[me.c].hp+(lvl()-1)*15+save.a*12;
+const QS=[['Limo',3,60],['Lobo',3,90],['Ogro de la bruma',1,250]],RAR=['común','raro','épico'];
+const quest=()=>{const[n,k,xp]=QS[save.q%3],r=1+Math.floor(save.q/3);return{n,k:k*r,xp:xp*r}};
+function say(s){note=s;noteT=Date.now()}
+function loot(m){const boss=m.i===9;if(!boss&&Math.random()>.4)return;
+const r=boss?2:Math.random()<.2?1:0,w=Math.random()<.5,k=w?'w':'a',v=(r+1)*2+Math.floor(Math.random()*3);
+const item=(w?'Arma':'Armadura')+' '+RAR[r]+' +'+v;
+if(v>save[k]){save[k]=v;say('Botín: '+item+' (equipado)')}else say('Botín: '+item+' (ya llevas algo igual o mejor)')}
+function store(){try{localStorage.setItem('vb2',JSON.stringify(chars))}catch(e){}}
+const HEX=/^#[0-9a-f]{6}$/i,look=o=>[o.col,o.skin,o.hair].map(v=>HEX.test(v)?v:'#888888');
+function preview(){const p=$('pv').getContext('2d'),old=x;x=p;p.clearRect(0,0,120,90);p.font='11px system-ui';hero(60,62,+$('cls').value,$('name').value||'?',1,1,'',[$('col').value,$('skin').value,$('hair').value]);x=old}
+function menu(){$('list').replaceChildren(...chars.map((c,i)=>{const b=document.createElement('button');b.textContent=c.name+' · '+CL[c.c].n+' nv '+(1+Math.floor(Math.sqrt(c.xp/60)));if(i===sel)b.className='on';b.onclick=()=>{sel=i;menu()};return b}));
+const c=chars[sel];if(c){$('name').value=c.name;$('cls').value=c.c;$('col').value=c.col;$('skin').value=c.skin;$('hair').value=c.hair}$('del').textContent='Borrar';preview()}
+for(const id of['name','cls','col','skin','hair'])$(id).oninput=()=>{const c=chars[sel];if(c){c.name=$('name').value.trim()||c.name;c.c=+$('cls').value;for(const k of['col','skin','hair'])c[k]=$(k).value;store()}preview()};
+function create(){chars.push({name:'Héroe '+(chars.length+1),c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',xp:0,q:0,qn:0,w:0,a:0});sel=chars.length-1;store();menu()}
+$('new').onclick=create;
+$('del').onclick=()=>{if($('del').textContent==='Borrar'){$('del').textContent='Pulsa otra vez para borrar';return}chars.splice(sel,1);sel=0;store();chars.length?menu():create()};
+let online=false,others=[];
+async function connect(){try{const rm=await window.claude?.use('room');if(rm){room=rm;return}}catch(e){}
+const url=SERVIDOR||(location.protocol==='https:'?'wss://':'ws://')+location.host;
+const open=()=>{try{const ws=new WebSocket(url);ws.onopen=()=>room={peers:()=>others,presence:async o=>ws.send(JSON.stringify(o))};
+ws.onmessage=e=>{try{others=JSON.parse(e.data)}catch(_){}};ws.onclose=()=>{room=null;others=[];sent='';setTimeout(open,3000)}}catch(e){}};open()}
+function play(on){save=chars[sel];online=on;me={c:save.c,x:150,y:150};me.hp=maxHp();$('pow').textContent=SK[me.c][0]+' (2)';$('sup').textContent=SK[me.c][1]+' (3)';$('menu').hidden=true;if(on)connect()}
+$('solo').onclick=()=>play(false);$('online').onclick=()=>play(true);
+const peers=()=>{try{return room?room.peers().filter(p=>!p.sameTab&&p.presence&&Number.isFinite(p.presence.x)):[]}catch(e){return[]}};
+const off=MON.map(()=>({x:0,y:0}));
+function chase(t,o,dt){const all=o.map(p=>p.presence);if(me)all.push({x:me.x,y:me.y,sh:me.c===0&&t<buff});
+MON.forEach((m,i)=>{let best=null,bd=1e9;for(const p of all){const d=Math.hypot(p.x-m.hx,p.y-m.hy)-(p.sh?500:0);if(d<bd&&Math.hypot(p.x-m.hx,p.y-m.hy)<240&&Math.hypot(p.x-150,p.y-150)>170){bd=d;best=p}}
+const u=off[i],gx=best?best.x-m.hx-25:0,gy=best?best.y-m.hy:0,dx=gx-u.x,dy=gy-u.y,l=Math.hypot(dx,dy),step=Math.min(l,70*dt);if(l){u.x+=dx/l*step;u.y+=dy/l*step}})}
+function mon(i,t,others){const m=MON[i],T=t+i*3000,ep=Math.floor(T/30000);
+let got=dmg[i]&&dmg[i][0]===ep?dmg[i][1]:0,total=got;
+for(const p of others){const d=p.presence.d&&p.presence.d[i];if(d&&d[0]===ep&&d[1]>0)total+=+d[1]}
+return{...m,i,ep,got,left:Math.max(0,m.hp-total),x:m.hx+off[i].x+Math.sin(t/1900+i)*25,y:m.hy+off[i].y+Math.cos(t/2300+i*2)*20}}
+function attack(mult){if(!me)return;const t=Date.now();if(t<(mult>1?cd2:cd1))return;
+const o=peers(),C=CL[me.c];const near=MON.map((_,i)=>mon(i,t,o)).filter(m=>m.left>0&&Math.hypot(m.x-me.x,m.y-me.y)<C.r+m.s).sort((a,b)=>(b.i===target)-(a.i===target)||Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];
+if(!near)return;if(mult>1)cd2=t+6000;else cd1=t+700;target=near.i;
+const area=mult>1&&me.c>0,v=Math.round((C.d+lvl()*2+save.w)*(area?1.8:mult));
+for(const m of area?MON.map((_,i)=>mon(i,t,o)).filter(m=>m.left>0&&Math.hypot(m.x-near.x,m.y-near.y)<130):[near]){dmg[m.i]=[m.ep,m.got+v];fx.push({x:m.x,y:m.y,fx:me.x,fy:me.y,v,t,c:C.col})}}
+$('hit').onclick=()=>attack(1);$('pow').onclick=()=>attack(2.5);$('sup').onclick=support;
+onkeydown=e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=1;if(k==='1'||k===' ')attack(1);if(k==='2')attack(2.5);if(k==='3')support();if(k==='enter')$('chat').focus();if(k.startsWith('arrow')||k===' ')e.preventDefault()};
+onkeyup=e=>keys[e.key.toLowerCase()]=0;onblur=()=>keys={};
+$('chat').onkeydown=e=>{if(e.key==='Enter'){msg=e.target.value;msgT=Date.now();e.target.value='';e.target.blur()}};
+let cam={x:0,y:0};
+cv.onpointerdown=e=>{if(!me)return;const b=cv.getBoundingClientRect(),px=e.clientX-b.left+cam.x,py=e.clientY-b.top+cam.y,t=Date.now();
+const i=MON.findIndex((_,i)=>{const m=mon(i,t,peers());return m.left>0&&Math.hypot(m.x-px,m.y-py)<m.s+14});
+if(i>=0){target=i;attack(1)}else dest={x:px,y:py}};
+function bar(px,py,w,f,c){x.fillStyle='#0008';x.fillRect(px-w/2,py,w,5);x.fillStyle=c;x.fillRect(px-w/2,py,w*Math.max(0,Math.min(1,f)),5)}
+function text(s,px,py,c){x.fillStyle=c||'#fff';x.textAlign='center';x.fillText(s,px,py)}
+function oval(px,py,rx,ry,c){x.fillStyle=c;x.beginPath();x.ellipse(px,py,rx,ry,0,0,7);x.fill()}
+function poly(c,...p){x.fillStyle=c;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()}
+function line(c,w,a,b,d,e){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()}
+function eyes(px,py,d,c){oval(px-d,py,3,3,c);oval(px+d,py,3,3,c)}
+function beast(m,t){const{x:X,y:Y,s}=m,b=Math.sin(t/220+m.i)*2;oval(X,Y+s*.8,s,s*.35,'#0005');
+if(target===m.i){x.strokeStyle='#ffd35a';x.lineWidth=3;x.beginPath();x.ellipse(X,Y+s*.8,s+8,s*.5,0,0,7);x.stroke()}
+if(m.n==='Limo'){oval(X,Y+4-b/2,s+b,s*.8-b,m.c);oval(X-6,Y-4,5,3,'#fff8');eyes(X,Y+2,5,'#1c2a10')}
+else if(m.n==='Lobo'){oval(X,Y+b/2,s,s*.6,m.c);poly(m.c,X-s,Y,X-s-12,Y-10,X-s+4,Y-6);oval(X+10,Y-7+b,10,9,'#a5aab2');poly('#656a73',X+2,Y-12+b,X+5,Y-24+b,X+10,Y-14+b);poly('#656a73',X+11,Y-14+b,X+18,Y-23+b,X+18,Y-10+b);eyes(X+12,Y-8+b,4,'#ffcf33')}
+else{oval(X,Y+b,s,s,m.c);oval(X,Y+10+b,s*.6,s*.5,'#b77cc4');poly('#eadcb6',X-20,Y-20,X-34,Y-46,X-8,Y-28);poly('#eadcb6',X+20,Y-20,X+34,Y-46,X+8,Y-28);eyes(X,Y-8+b,10,'#ff5a3c');poly('#fff',X-9,Y+8,X-5,Y-1,X-2,Y+8);poly('#fff',X+9,Y+8,X+5,Y-1,X+2,Y+8)}}
+function hero(px,py,c,name,lv,hp,say,k){const C=k[0];oval(px,py+15,15,5,'#0005');
+poly(C,px-13,py+15,px-7,py-5,px+7,py-5,px+13,py+15);oval(px,py-10,10,10,k[2]);oval(px,py-8,8,8,k[1]);eyes(px,py-9,3,'#222');
+if(c===0){oval(px,py-15,9,5,'#b9c1c9');line('#e8eef2',4,px+15,py+8,px+22,py-18);line('#8a5a2b',4,px+10,py+4,px+20,py+2);oval(px-13,py+4,7,9,'#8f9aa6')}
+else if(c===1){poly(C,px-12,py-14,px+2,py-36,px+11,py-14);line('#8a5a2b',3,px+16,py+15,px+16,py-14);oval(px+16,py-17,5,5,'#9fe8ff')}
+else{poly(C,px-10,py-10,px,py-23,px+10,py-10);x.strokeStyle='#c99752';x.lineWidth=3;x.beginPath();x.arc(px+10,py,15,-1.3,1.3);x.stroke();line('#eee',1,px+14,py-14,px+14,py+14)}
+text(name+' · nv '+lv,px,py-46);bar(px,py-42,34,hp,'#5fd068');if(say)text('«'+say+'»',px,py-60,'#ffe08a')}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=Date.now(),o=peers();
+if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
+chase(t,o,dt);const ms=MON.map((_,i)=>mon(i,t,o));
+if(me){let dx=(keys.d||keys.arrowright|0)-(keys.a||keys.arrowleft|0),dy=(keys.s||keys.arrowdown|0)-(keys.w||keys.arrowup|0);
+if(dx||dy)dest=null;else if(dest){dx=dest.x-me.x;dy=dest.y-me.y;if(Math.hypot(dx,dy)<4){dest=null;dx=dy=0}}
+const l=Math.hypot(dx,dy);if(l){me.x=Math.max(20,Math.min(1380,me.x+dx/l*(me.c===2&&t<buff?300:170)*dt));me.y=Math.max(20,Math.min(1080,me.y+dy/l*(me.c===2&&t<buff?300:170)*dt))}
+const town=Math.hypot(me.x-150,me.y-150)<120;if(town)me.hp=Math.min(maxHp(),me.hp+50*dt);
+if(t>hurt){const m=ms.find(m=>m.left>0&&Math.hypot(m.x-me.x,m.y-me.y)<m.s+45);if(m&&!town){me.hp-=m.atk*(me.c===0&&t<buff?.4:1);hurt=t+1100}}
+for(const p of o){const q=p.presence;if(q.c===1&&t-q.hl<3000&&healed[p.peer]!==q.hl&&Math.hypot(q.x-me.x,q.y-me.y)<200){healed[p.peer]=q.hl;me.hp=Math.min(maxHp(),me.hp+45);say('Te han curado')}}
+if(me.hp<=0){me.x=me.y=150;dest=null;me.hp=maxHp()}
+for(const m of ms){const k=m.i+':'+m.ep;if(!m.left&&m.got&&!paid[k]){paid[k]=1;const before=lvl();save.xp+=m.xp;loot(m);const Q=quest();if(m.n===Q.n&&save.qn<Q.k)save.qn++;store();if(lvl()>before)me.hp=maxHp()}}
+let Q=quest();if(town&&save.qn>=Q.k){const before=lvl();save.xp+=Q.xp;save.q++;save.qn=0;store();say('Misión cumplida: +'+Q.xp+' XP');if(lvl()>before)me.hp=maxHp();Q=quest()}
+$('q').textContent=(save.qn>=Q.k?'Misión lista: vuelve a la aldea':'Misión: derrota '+Q.n+' '+save.qn+'/'+Q.k)+' | Arma +'+save.w+' | Armadura +'+save.a+(t-noteT<5000?' | '+note:'');
+cam={x:me.x-cv.width/2,y:me.y-cv.height/2};
+$('hud').textContent=CL[me.c].n+' nv '+lvl()+' | Vida '+Math.ceil(me.hp)+'/'+maxHp()+' | XP '+save.xp+'/'+lvl()**2*60+' | '+(!online?'Modo solo':room?'Conectados: '+(o.length+1):'Conectando…');
+const s={x:Math.round(me.x),y:Math.round(me.y),c:me.c,n:save.name,l:lvl(),h:+(me.hp/maxHp()).toFixed(2),d:dmg,m:t-msgT<6000?msg:'',hl:heal,sh:me.c===0&&t<buff,k:look(save)},j=JSON.stringify(s);
+if(room&&j!==sent&&t-sentT>100){sent=j;sentT=t;room.presence(s).catch(()=>{})}}
+x.fillStyle='#17241f';x.fillRect(0,0,cv.width,cv.height);x.save();x.translate(-cam.x,-cam.y);
+x.fillStyle='#41704a';x.fillRect(0,0,1400,1100);
+for(let i=0;i<500;i++){const px=(i*197)%1400,py=(i*331)%1100;line(i%2?'#589057':'#315c3c',2,px,py,px+3,py-7);if(i%17===0)oval(px+12,py,3,3,i%34?'#f2d65c':'#e9a6c8')}
+oval(930,330,130,70,'#b9a56f');oval(930,330,118,60,'#3d83a3');line('#9fd3e0',2,880,320+Math.sin(t/500)*4,930,320);
+x.lineCap='round';line('#a58c5c',46,150,150,600,480);line('#a58c5c',46,600,480,1050,850);
+oval(150,150,125,110,'#a58c5c');
+for(const[hx,hy]of[[80,110],[225,120],[90,225]]){x.fillStyle='#d9c59a';x.fillRect(hx-24,hy-12,48,34);poly('#9c3f30',hx-32,hy-12,hx,hy-40,hx+32,hy-12);x.fillStyle='#5a3a22';x.fillRect(hx-7,hy+4,14,18)}
+for(let i=0;i<8;i++)oval(175+Math.sin(t/90+i*2)*5,185-i*2,7-i*.7,10-i,i%2?'#ff9a2e':'#ffd75e');
+for(let i=0;i<70;i++){const px=(i*433+90)%1400,py=(i*277+310)%1100;if(Math.hypot(px-150,py-150)<170)continue;oval(px,py+12,18,6,'#0004');x.fillStyle='#5b3d26';x.fillRect(px-3,py,6,13);poly('#1f4630',px-20,py+4,px,py-28,px+20,py+4);poly('#2c6040',px-15,py-12,px,py-42,px+15,py-12)}
+x.font='bold 13px Almendra,serif';x.shadowColor='#000';x.shadowBlur=3;text('Aldea (aquí te curas)',150,58,'#fff1c4');x.shadowBlur=0;
+for(const m of ms){if(!m.left)continue;beast(m,t);
+text(m.n,m.x,m.y-m.s-(m.i===9?32:18));bar(m.x,m.y-m.s-(m.i===9?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}
+for(const p of o){const q=p.presence;if(CL[q.c])hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2]}))}
+if(me)hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(save));
+fx=fx.filter(f=>t-f.t<600);for(const f of fx){if(t-f.t<150){x.strokeStyle=f.c;x.lineWidth=4;x.beginPath();x.moveTo(f.fx,f.fy);x.lineTo(f.x,f.y);x.stroke()}text(f.v,f.x+18,f.y-(t-f.t)/15,'#ffe08a')}
+x.restore();const g=x.createRadialGradient(cv.width/2,cv.height/2,150,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.7);g.addColorStop(0,'#0000');g.addColorStop(1,'#06100dbb');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+chars.length?menu():create();
+</script></body></html>
