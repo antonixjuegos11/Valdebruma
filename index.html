@@ -15,21 +15,51 @@ input{flex:1;min-width:100px}
 #menu{position:fixed;inset:0;background:#17241fee;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:16px;text-align:center}
 #menu{overflow:auto;justify-content:safe center}#menu input,#menu select{flex:none}#menu input[type=color]{width:44px;height:32px;padding:0}select{font:inherit;padding:8px}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.on{outline:3px solid #ffd35a}#menu[hidden]{display:none}
 header,footer{background:linear-gradient(#3b2c20,#241a13);border-block:2px solid #b98a35}button{background:linear-gradient(#3f6251,#213a2f);box-shadow:0 3px 0 #0008;cursor:pointer}button:active{transform:translateY(2px);box-shadow:none}#menu{background:radial-gradient(circle,#31513fee,#0d1613fa)}#menu h1{font-size:44px!important;text-shadow:0 3px 0 #000}#menu button{width:min(320px,100%)}
+#menu{display:grid;grid-template-columns:minmax(230px,310px) 1fr minmax(230px,310px);grid-template-rows:auto minmax(0,1fr) auto;gap:12px 24px;padding:16px 28px;overflow:hidden;text-align:left;
+background:radial-gradient(ellipse at 45% 88%,#1ec9d655,#0000 38%),radial-gradient(circle at 72% 10%,#7aa7ff40,#0000 28%),radial-gradient(1.5px 1.5px at 18% 14%,#fff,#0000),radial-gradient(1.5px 1.5px at 38% 8%,#fff,#0000),radial-gradient(1px 1px at 55% 20%,#fff,#0000),radial-gradient(1.5px 1.5px at 66% 6%,#fff,#0000),radial-gradient(1px 1px at 82% 18%,#fff,#0000),radial-gradient(1px 1px at 28% 30%,#fff,#0000),linear-gradient(#060a1c,#0f1738 55%,#0a2a2c 85%,#050e0d)}
+#menu>*{position:relative;z-index:2;min-width:0}
+#menu .trees{position:absolute;left:0;bottom:0;width:100%;height:78%;z-index:0;pointer-events:none}
+#menu .pool{position:absolute;z-index:1;left:50%;bottom:7%;width:min(560px,60%);height:11%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#8ffcff,#19c3d0 45%,#0b6a78 75%,#0000 76%);box-shadow:0 0 70px 20px #19c3d066;animation:pl 4s ease-in-out infinite alternate;pointer-events:none}@keyframes pl{to{box-shadow:0 0 90px 30px #19c3d099}}
+.gt{grid-area:1/1}.gl{grid-area:2/1}.cen{grid-area:1/2/3/3}.gr{grid-area:1/3/3/4}.bl{grid-area:3/1}.bc{grid-area:3/2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.br{grid-area:3/3;justify-self:end}
+.ttl{font:700 clamp(40px,6vw,64px) Almendra,Georgia,serif;line-height:1;color:#f3d88a;text-shadow:0 3px 0 #000,0 0 18px #e8b84b66}.sub{color:#cfc6b0;margin-top:4px}
+.fp{background:#060912d9;border:3px solid #6b5a33;box-shadow:0 0 0 1px #000,inset 0 0 22px #000;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0;color:#e8dcc0}
+.fp>div[id]{display:flex;flex-direction:column;gap:8px;min-height:0}
+.ptitle{text-align:center;font:700 22px Almendra,Georgia,serif;color:#d8cfb8}
+#list{overflow:auto;flex:1}
+.ch{display:block;text-align:left;width:100%;background:#0009;border:2px solid #0000;box-shadow:none;padding:6px 10px;color:#fff;border-radius:3px}.ch b{display:block;font:700 22px Almendra,Georgia,serif;color:#ffd35a}
+.ch.on{background:#b99a2fa0;border-color:#ffd35a}
+.red{background:linear-gradient(#a81a1a,#4f0909);color:#ffd35a;border:1px solid #1a0000;box-shadow:0 0 0 1px #000,inset 0 1px #e6666680;border-radius:3px;cursor:pointer;padding:7px 12px}
+.red:hover{filter:brightness(1.25)}.red.on{outline:2px solid #ffd35a}
+.big{font:700 18px Almendra,Georgia,serif;padding:10px 20px}
+.news{display:flex;flex-direction:column;gap:6px}.news p{margin:0;padding:6px 8px;background:#0007;border-left:3px solid #e8b84b}.news b{display:block;color:#ffd35a}.news .dim{color:#8a8470;border-color:#444}
+.cen{display:flex;flex-direction:column;align-items:center;min-height:0}
+#pv{flex:1 1 0;min-height:0;width:auto;max-width:100%;max-height:100%;aspect-ratio:420/520}
+#cname{font:700 30px Almendra,Georgia,serif;color:#ffd35a;text-shadow:0 2px 0 #000,0 0 10px #000;min-height:36px}
+.fp .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.fp .row .red{flex:1}
+@media(max-width:820px){#menu{grid-template-columns:1fr;grid-template-rows:none;overflow:auto;padding:12px}#menu>*{grid-area:auto!important}.cen{order:-1;height:62vh}.bc{flex-direction:column}.br{justify-self:stretch}#menu .trees{height:40%}}
 </style></head><body>
 <header><h1>Valdebruma</h1><span id="hud"></span><button onclick="location.reload()">Menú</button><div id="q" style="width:100%;color:#ffe08a"></div></header>
 <canvas id="c"></canvas>
 <footer><button id="hit">Atacar (1)</button><button id="pow">Especial (2)</button><button id="sup">Apoyo (3)</button><input id="chat" maxlength="60" placeholder="Di algo y pulsa Intro"></footer>
-<div id="menu"><h1 style="margin:0">Valdebruma</h1><div class="row" id="list"></div>
-<div class="row"><input id="name" maxlength="14" placeholder="Nombre"><select id="cls"><option value="0">Guerrero</option><option value="1">Mago</option><option value="2">Arquero</option></select></div>
+<div id="menu"><svg class="trees" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice"><polygon fill="#0a1a2a" points="-54.0,500.0 -20,405.0 14.0,500.0"/><polygon fill="#0a1a2a" points="-45.5,446.8 -20,351.8 5.5,446.8"/><polygon fill="#0a1a2a" points="-37.0,393.6 -20,298.6 -3.0,393.6"/><rect fill="#0a1a2a" x="-24" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="-33.0,500.0 18,378.5 69.0,500.0"/><polygon fill="#0a1a2a" points="-20.25,431.96 18,310.46 56.25,431.96"/><polygon fill="#0a1a2a" points="-7.5,363.91999999999996 18,242.41999999999996 43.5,363.91999999999996"/><rect fill="#0a1a2a" x="14" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="6.0,500.0 56,352.0 106.0,500.0"/><polygon fill="#0a1a2a" points="18.5,417.12 56,269.12 93.5,417.12"/><polygon fill="#0a1a2a" points="31.0,334.24 56,186.24 81.0,334.24"/><rect fill="#0a1a2a" x="52" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="45.0,500.0 94,400.5 143.0,500.0"/><polygon fill="#0a1a2a" points="57.25,444.28 94,344.78 130.75,444.28"/><polygon fill="#0a1a2a" points="69.5,388.56 94,289.06 118.5,388.56"/><rect fill="#0a1a2a" x="90" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="84.0,500.0 132,374.0 180.0,500.0"/><polygon fill="#0a1a2a" points="96.0,429.44 132,303.44 168.0,429.44"/><polygon fill="#0a1a2a" points="108.0,358.88 132,232.88 156.0,358.88"/><rect fill="#0a1a2a" x="128" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="123.0,500.0 170,347.5 217.0,500.0"/><polygon fill="#0a1a2a" points="134.75,414.6 170,262.1 205.25,414.6"/><polygon fill="#0a1a2a" points="146.5,329.2 170,176.7 193.5,329.2"/><rect fill="#0a1a2a" x="166" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="162.0,500.0 208,396.0 254.0,500.0"/><polygon fill="#0a1a2a" points="173.5,441.76 208,337.76 242.5,441.76"/><polygon fill="#0a1a2a" points="185.0,383.52 208,279.52 231.0,383.52"/><rect fill="#0a1a2a" x="204" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="201.0,500.0 246,369.5 291.0,500.0"/><polygon fill="#0a1a2a" points="212.25,426.91999999999996 246,296.41999999999996 279.75,426.91999999999996"/><polygon fill="#0a1a2a" points="223.5,353.84 246,223.33999999999997 268.5,353.84"/><rect fill="#0a1a2a" x="242" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="240.0,500.0 284,343.0 328.0,500.0"/><polygon fill="#0a1a2a" points="251.0,412.08 284,255.07999999999998 317.0,412.08"/><polygon fill="#0a1a2a" points="262.0,324.15999999999997 284,167.15999999999997 306.0,324.15999999999997"/><rect fill="#0a1a2a" x="280" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="279.0,500.0 322,391.5 365.0,500.0"/><polygon fill="#0a1a2a" points="289.75,439.24 322,330.74 354.25,439.24"/><polygon fill="#0a1a2a" points="300.5,378.48 322,269.98 343.5,378.48"/><rect fill="#0a1a2a" x="318" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="598.0,500.0 640,365.0 682.0,500.0"/><polygon fill="#0a1a2a" points="608.5,424.4 640,289.4 671.5,424.4"/><polygon fill="#0a1a2a" points="619.0,348.79999999999995 640,213.79999999999995 661.0,348.79999999999995"/><rect fill="#0a1a2a" x="636" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="633.0,500.0 674,338.5 715.0,500.0"/><polygon fill="#0a1a2a" points="643.25,409.56 674,248.06 704.75,409.56"/><polygon fill="#0a1a2a" points="653.5,319.12 674,157.62 694.5,319.12"/><rect fill="#0a1a2a" x="670" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="668.0,500.0 708,387.0 748.0,500.0"/><polygon fill="#0a1a2a" points="678.0,436.71999999999997 708,323.71999999999997 738.0,436.71999999999997"/><polygon fill="#0a1a2a" points="688.0,373.44 708,260.44 728.0,373.44"/><rect fill="#0a1a2a" x="704" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="703.0,500.0 742,360.5 781.0,500.0"/><polygon fill="#0a1a2a" points="712.75,421.88 742,282.38 771.25,421.88"/><polygon fill="#0a1a2a" points="722.5,343.76 742,204.26 761.5,343.76"/><rect fill="#0a1a2a" x="738" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="738.0,500.0 776,334.0 814.0,500.0"/><polygon fill="#0a1a2a" points="747.5,407.03999999999996 776,241.03999999999996 804.5,407.03999999999996"/><polygon fill="#0a1a2a" points="757.0,314.08 776,148.07999999999998 795.0,314.08"/><rect fill="#0a1a2a" x="772" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="773.0,500.0 810,382.5 847.0,500.0"/><polygon fill="#0a1a2a" points="782.25,434.2 810,316.7 837.75,434.2"/><polygon fill="#0a1a2a" points="791.5,368.4 810,250.89999999999998 828.5,368.4"/><rect fill="#0a1a2a" x="806" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="808.0,500.0 844,356.0 880.0,500.0"/><polygon fill="#0a1a2a" points="817.0,419.36 844,275.36 871.0,419.36"/><polygon fill="#0a1a2a" points="826.0,338.71999999999997 844,194.71999999999997 862.0,338.71999999999997"/><rect fill="#0a1a2a" x="840" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="843.0,500.0 878,404.5 913.0,500.0"/><polygon fill="#0a1a2a" points="851.75,446.52 878,351.02 904.25,446.52"/><polygon fill="#0a1a2a" points="860.5,393.03999999999996 878,297.53999999999996 895.5,393.03999999999996"/><rect fill="#0a1a2a" x="874" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="878.0,500.0 912,378.0 946.0,500.0"/><polygon fill="#0a1a2a" points="886.5,431.68 912,309.68 937.5,431.68"/><polygon fill="#0a1a2a" points="895.0,363.36 912,241.36 929.0,363.36"/><rect fill="#0a1a2a" x="908" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="895.0,500.0 946,351.5 997.0,500.0"/><polygon fill="#0a1a2a" points="907.75,416.84 946,268.34 984.25,416.84"/><polygon fill="#0a1a2a" points="920.5,333.67999999999995 946,185.17999999999995 971.5,333.67999999999995"/><rect fill="#0a1a2a" x="942" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="930.0,500.0 980,400.0 1030.0,500.0"/><polygon fill="#0a1a2a" points="942.5,444.0 980,344.0 1017.5,444.0"/><polygon fill="#0a1a2a" points="955.0,388.0 980,288.0 1005.0,388.0"/><rect fill="#0a1a2a" x="976" y="470" width="8" height="40"/><polygon fill="#0a1a2a" points="965.0,500.0 1014,373.5 1063.0,500.0"/><polygon fill="#0a1a2a" points="977.25,429.15999999999997 1014,302.65999999999997 1050.75,429.15999999999997"/><polygon fill="#0a1a2a" points="989.5,358.32 1014,231.82 1038.5,358.32"/><rect fill="#0a1a2a" x="1010" y="470" width="8" height="40"/><polygon fill="#050d16" points="-44.0,500.0 -10,390.5 24.0,500.0"/><polygon fill="#050d16" points="-35.5,438.68 -10,329.18 15.5,438.68"/><polygon fill="#050d16" points="-27.0,377.36 -10,267.86 7.0,377.36"/><rect fill="#050d16" x="-14" y="470" width="8" height="40"/><polygon fill="#050d16" points="-9.0,500.0 42,364.0 93.0,500.0"/><polygon fill="#050d16" points="3.75,423.84 42,287.84 80.25,423.84"/><polygon fill="#050d16" points="16.5,347.67999999999995 42,211.67999999999995 67.5,347.67999999999995"/><rect fill="#050d16" x="38" y="470" width="8" height="40"/><polygon fill="#050d16" points="44.0,500.0 94,337.5 144.0,500.0"/><polygon fill="#050d16" points="56.5,409.0 94,246.5 131.5,409.0"/><polygon fill="#050d16" points="69.0,318.0 94,155.5 119.0,318.0"/><rect fill="#050d16" x="90" y="470" width="8" height="40"/><polygon fill="#050d16" points="97.0,500.0 146,386.0 195.0,500.0"/><polygon fill="#050d16" points="109.25,436.15999999999997 146,322.15999999999997 182.75,436.15999999999997"/><polygon fill="#050d16" points="121.5,372.32 146,258.32 170.5,372.32"/><rect fill="#050d16" x="142" y="470" width="8" height="40"/><polygon fill="#050d16" points="150.0,500.0 198,359.5 246.0,500.0"/><polygon fill="#050d16" points="162.0,421.32 198,280.82 234.0,421.32"/><polygon fill="#050d16" points="174.0,342.64 198,202.14 222.0,342.64"/><rect fill="#050d16" x="194" y="470" width="8" height="40"/><polygon fill="#050d16" points="203.0,500.0 250,333.0 297.0,500.0"/><polygon fill="#050d16" points="214.75,406.48 250,239.48000000000002 285.25,406.48"/><polygon fill="#050d16" points="226.5,312.96 250,145.95999999999998 273.5,312.96"/><rect fill="#050d16" x="246" y="470" width="8" height="40"/><polygon fill="#050d16" points="654.0,500.0 700,381.5 746.0,500.0"/><polygon fill="#050d16" points="665.5,433.64 700,315.14 734.5,433.64"/><polygon fill="#050d16" points="677.0,367.28 700,248.77999999999997 723.0,367.28"/><rect fill="#050d16" x="696" y="470" width="8" height="40"/><polygon fill="#050d16" points="701.0,500.0 746,355.0 791.0,500.0"/><polygon fill="#050d16" points="712.25,418.8 746,273.8 779.75,418.8"/><polygon fill="#050d16" points="723.5,337.6 746,192.60000000000002 768.5,337.6"/><rect fill="#050d16" x="742" y="470" width="8" height="40"/><polygon fill="#050d16" points="748.0,500.0 792,403.5 836.0,500.0"/><polygon fill="#050d16" points="759.0,445.96 792,349.46 825.0,445.96"/><polygon fill="#050d16" points="770.0,391.91999999999996 792,295.41999999999996 814.0,391.91999999999996"/><rect fill="#050d16" x="788" y="470" width="8" height="40"/><polygon fill="#050d16" points="795.0,500.0 838,377.0 881.0,500.0"/><polygon fill="#050d16" points="805.75,431.12 838,308.12 870.25,431.12"/><polygon fill="#050d16" points="816.5,362.24 838,239.24 859.5,362.24"/><rect fill="#050d16" x="834" y="470" width="8" height="40"/><polygon fill="#050d16" points="842.0,500.0 884,350.5 926.0,500.0"/><polygon fill="#050d16" points="852.5,416.28 884,266.78 915.5,416.28"/><polygon fill="#050d16" points="863.0,332.55999999999995 884,183.05999999999995 905.0,332.55999999999995"/><rect fill="#050d16" x="880" y="470" width="8" height="40"/><polygon fill="#050d16" points="889.0,500.0 930,399.0 971.0,500.0"/><polygon fill="#050d16" points="899.25,443.44 930,342.44 960.75,443.44"/><polygon fill="#050d16" points="909.5,386.88 930,285.88 950.5,386.88"/><rect fill="#050d16" x="926" y="470" width="8" height="40"/><polygon fill="#050d16" points="936.0,500.0 976,372.5 1016.0,500.0"/><polygon fill="#050d16" points="946.0,428.6 976,301.1 1006.0,428.6"/><polygon fill="#050d16" points="956.0,357.2 976,229.7 996.0,357.2"/><rect fill="#050d16" x="972" y="470" width="8" height="40"/><polygon fill="#050d16" points="983.0,500.0 1022,346.0 1061.0,500.0"/><polygon fill="#050d16" points="992.75,413.76 1022,259.76 1051.25,413.76"/><polygon fill="#050d16" points="1002.5,327.52 1022,173.51999999999998 1041.5,327.52"/><rect fill="#050d16" x="1018" y="470" width="8" height="40"/></svg><div class="pool"></div>
+<div class="gt"><div class="ttl">Valdebruma</div><div class="sub">Aventura de fantasía para jugar con colegas</div></div>
+<div class="fp gl"><div id="news" class="news"><div class="ptitle">Novedades</div>
+<p><b>Cripta del Señor</b>Nueva mazmorra con jefe final</p><p><b>Habilidades</b>Especial y apoyo para cada clase</p><p><b>Misiones y botín</b>Encargos de la aldea y equipo</p><p class="dim">Más por venir…</p></div>
+<div id="edit" hidden><div class="ptitle">Personalizar</div><input id="name" maxlength="14" placeholder="Nombre"><select id="cls" hidden><option value="0">Guerrero</option><option value="1">Mago</option><option value="2">Arquero</option></select>
+<div class="row"><button class="red" data-k="0">Guerrero</button><button class="red" data-k="1">Mago</button><button class="red" data-k="2">Arquero</button></div>
+<div class="row"><button class="red" data-h="0">Corto</button><button class="red" data-h="1">Largo</button><button class="red" data-h="2">Pinchos</button><button class="red" data-h="3">Rapado</button></div>
 <div class="row">Ropa<input type="color" id="col" value="#d9603b">Piel<input type="color" id="skin" value="#f0c49a">Pelo<input type="color" id="hair" value="#5a3a22"></div>
-<canvas id="pv" width="120" height="90" style="flex:none;width:120px;height:90px"></canvas>
-<div class="row"><button id="new">Crear personaje</button><button id="del">Borrar</button></div>
-<div class="row"><button id="solo">Jugar solo</button><button id="online">Jugar online</button></div><p id="err"></p></div>
+<button class="red" id="done">Listo</button></div></div>
+<div class="cen"><canvas id="pv" width="420" height="520"></canvas><div id="cname"></div></div>
+<div class="fp gr"><div class="ptitle">Tus héroes</div><div id="list"></div><button class="red" id="new">Crear un nuevo personaje</button></div>
+<div class="bl"><button class="red" id="pers">Personalizar</button></div>
+<div class="bc"><button class="red big" id="solo">Entrar en el mundo (solo)</button><button class="red big" id="online">Entrar online</button></div>
+<div class="br"><button class="red" id="del">Eliminar personaje</button></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),SERVIDOR='';
 let x=cv.getContext('2d');
 const CL=[{n:'Guerrero',col:'#d9603b',r:70,d:14,hp:160},{n:'Mago',col:'#7c8cf0',r:220,d:12,hp:90},{n:'Arquero',col:'#6fbf5a',r:280,d:9,hp:110}];
-let chars=[],sel=0,save=null,note='',noteT=0;
+let moving=false,atkT=0,chars=[],sel=0,save=null,note='',noteT=0;
 try{chars=JSON.parse(localStorage.getItem('vb2'))||[];if(!chars.length){const v=JSON.parse(localStorage.getItem('vb'));if(v&&v.name)chars=[{c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',q:0,qn:0,w:0,a:0,...v}]}}catch(e){chars=[]}
 let me=null,room=null,dest=null,target=null,keys={},cd1=0,cd2=0,hurt=0,msg='',msgT=0,sent='',sentT=0,fx=[],cd3=0,buff=0,heal=0;const healed={};
 const SK=[['Golpe brutal','Grito de guerra'],['Explosión','Curación'],['Lluvia de flechas','Sprint']];
@@ -49,14 +79,25 @@ const r=boss?2:Math.random()<.2?1:0,w=Math.random()<.5,k=w?'w':'a',v=(r+1)*2+Mat
 const item=(w?'Arma':'Armadura')+' '+RAR[r]+' +'+v;
 if(v>save[k]){save[k]=v;say('Botín: '+item+' (equipado)')}else say('Botín: '+item+' (ya llevas algo igual o mejor)')}
 function store(){try{localStorage.setItem('vb2',JSON.stringify(chars))}catch(e){}}
-const HEX=/^#[0-9a-f]{6}$/i,look=o=>[o.col,o.skin,o.hair].map(v=>HEX.test(v)?v:'#888888');
-function preview(){const p=$('pv').getContext('2d'),old=x;x=p;p.clearRect(0,0,120,90);p.font='11px system-ui';hero(60,62,+$('cls').value,$('name').value||'?',1,1,'',[$('col').value,$('skin').value,$('hair').value]);x=old}
-function menu(){$('list').replaceChildren(...chars.map((c,i)=>{const b=document.createElement('button');b.textContent=c.name+' · '+CL[c.c].n+' nv '+(1+Math.floor(Math.sqrt(c.xp/60)));if(i===sel)b.className='on';b.onclick=()=>{sel=i;menu()};return b}));
-const c=chars[sel];if(c){$('name').value=c.name;$('cls').value=c.c;$('col').value=c.col;$('skin').value=c.skin;$('hair').value=c.hair}$('del').textContent='Borrar';preview()}
+const HEX=/^#[0-9a-f]{6}$/i,look=o=>[...[o.col,o.skin,o.hair].map(v=>HEX.test(v)?v:'#888888'),Math.max(0,Math.min(3,o.hs|0))];
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);return'rgb('+[n>>16&255,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*f))).join()+')'},lp={};
+function mv(id,q){const a=lp[id],n=Date.now();lp[id]={x:q.x,y:q.y,t:a&&(a.x!==q.x||a.y!==q.y)?n:a?a.t:0};return n-lp[id].t<300}
+function preview(){const p=$('pv').getContext('2d'),old=x,t=Date.now(),c=chars[sel],k=t%4000;$('cname').textContent=$('name').value;x=p;p.clearRect(0,0,420,520);
+const g=p.createRadialGradient(210,330,10,210,330,230);g.addColorStop(0,'#9ff4ff44');g.addColorStop(1,'#0000');p.fillStyle=g;p.fillRect(0,0,420,520);
+oval(210,452,150,26,'#0008');oval(210,448,128,20,'#6c6a80');oval(210,444,112,16,'#8b8aa0');p.font='11px system-ui';
+hero(210,320,+$('cls').value,'',1,null,'',[$('col').value,$('skin').value,$('hair').value,c?c.hs|0:0],k>2000&&k<3000,7,k<300?1-k/300:0);x=old}
+
+
+function menu(){$('list').replaceChildren(...chars.map((c,i)=>{const b=document.createElement('button');b.className='ch'+(i===sel?' on':'');const n=document.createElement('b');n.textContent=c.name;const d=document.createElement('small');d.textContent='Nivel '+(1+Math.floor(Math.sqrt(c.xp/60)))+' '+CL[c.c].n;b.append(n,d);b.onclick=()=>{sel=i;menu()};return b}));
+const c=chars[sel];if(c){$('name').value=c.name;$('cls').value=c.c;$('col').value=c.col;$('skin').value=c.skin;$('hair').value=c.hair}
+document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===+$('cls').value));document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('on',+b.dataset.h===(c.hs|0)));$('del').textContent='Eliminar personaje'}
+function showEdit(b){$('edit').hidden=!b;$('news').hidden=b}
 for(const id of['name','cls','col','skin','hair'])$(id).oninput=()=>{const c=chars[sel];if(c){c.name=$('name').value.trim()||c.name;c.c=+$('cls').value;for(const k of['col','skin','hair'])c[k]=$(k).value;store()}preview()};
-function create(){chars.push({name:'Héroe '+(chars.length+1),c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',xp:0,q:0,qn:0,w:0,a:0});sel=chars.length-1;store();menu()}
-$('new').onclick=create;
-$('del').onclick=()=>{if($('del').textContent==='Borrar'){$('del').textContent='Pulsa otra vez para borrar';return}chars.splice(sel,1);sel=0;store();chars.length?menu():create()};
+function create(){chars.push({name:'Héroe '+(chars.length+1),c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',hs:0,xp:0,q:0,qn:0,w:0,a:0});sel=chars.length-1;store();menu();showEdit(true)}
+$('new').onclick=create;$('pers').onclick=()=>showEdit($('edit').hidden);$('done').onclick=()=>showEdit(false);
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('cls').value=b.dataset.k;$('cls').oninput();menu()});
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{chars[sel].hs=+b.dataset.h;store();menu()});
+$('del').onclick=()=>{if($('del').textContent==='Eliminar personaje'){$('del').textContent='Pulsa otra vez para borrar';return}chars.splice(sel,1);sel=0;store();chars.length?menu():create()};
 let online=false,others=[];
 async function connect(){try{const rm=await window.claude?.use('room');if(rm){room=rm;return}}catch(e){}
 const url=SERVIDOR||(location.protocol==='https:'?'wss://':'ws://')+location.host;
@@ -75,7 +116,7 @@ for(const p of others){const d=p.presence.d&&p.presence.d[i];if(d&&d[0]===ep&&d[
 return{...m,i,ep,got,left:Math.max(0,m.hp-total),x:m.hx+off[i].x+Math.sin(t/1900+i)*25,y:m.hy+off[i].y+Math.cos(t/2300+i*2)*20}}
 function attack(mult){if(!me)return;const t=Date.now();if(t<(mult>1?cd2:cd1))return;
 const o=peers(),C=CL[me.c];const near=MON.map((_,i)=>mon(i,t,o)).filter(m=>m.left>0&&Math.hypot(m.x-me.x,m.y-me.y)<C.r+m.s).sort((a,b)=>(b.i===target)-(a.i===target)||Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];
-if(!near)return;if(mult>1)cd2=t+6000;else cd1=t+700;target=near.i;
+if(!near)return;atkT=t;if(mult>1)cd2=t+6000;else cd1=t+700;target=near.i;
 const area=mult>1&&me.c>0,v=Math.round((C.d+lvl()*2+save.w)*(area?1.8:mult));
 for(const m of area?MON.map((_,i)=>mon(i,t,o)).filter(m=>m.left>0&&Math.hypot(m.x-near.x,m.y-near.y)<130):[near]){dmg[m.i]=[m.ep,m.got+v];fx.push({x:m.x,y:m.y,fx:me.x,fy:me.y,v,t,c:C.col})}}
 $('hit').onclick=()=>attack(1);$('pow').onclick=()=>attack(2.5);$('sup').onclick=support;
@@ -98,19 +139,38 @@ if(m.n==='Limo'){oval(X,Y+4-b/2,s+b,s*.8-b,m.c);oval(X-6,Y-4,5,3,'#fff8');eyes(X
 else if(m.n==='Lobo'){oval(X,Y+b/2,s,s*.6,m.c);poly(m.c,X-s,Y,X-s-12,Y-10,X-s+4,Y-6);oval(X+10,Y-7+b,10,9,'#a5aab2');poly('#656a73',X+2,Y-12+b,X+5,Y-24+b,X+10,Y-14+b);poly('#656a73',X+11,Y-14+b,X+18,Y-23+b,X+18,Y-10+b);eyes(X+12,Y-8+b,4,'#ffcf33')}
 else if(m.n==='Esqueleto'){line(m.c,4,X,Y-4,X,Y+10);line(m.c,3,X-10,Y+2+b,X+10,Y+2-b);line(m.c,3,X,Y+10,X-7,Y+18);line(m.c,3,X,Y+10,X+7,Y+18);oval(X,Y-10+b,9,9,m.c);eyes(X,Y-11+b,4,'#d13b2f')}
 else{oval(X,Y+b,s,s,m.c);oval(X,Y+10+b,s*.6,s*.5,'#b77cc4');poly('#eadcb6',X-20,Y-20,X-34,Y-46,X-8,Y-28);poly('#eadcb6',X+20,Y-20,X+34,Y-46,X+8,Y-28);eyes(X,Y-8+b,10,'#ff5a3c');poly('#fff',X-9,Y+8,X-5,Y-1,X-2,Y+8);poly('#fff',X+9,Y+8,X+5,Y-1,X+2,Y+8)}}
-function hero(px,py,c,name,lv,hp,say,k){const C=k[0];oval(px,py+15,15,5,'#0005');
-poly(C,px-13,py+15,px-7,py-5,px+7,py-5,px+13,py+15);oval(px,py-10,10,10,k[2]);oval(px,py-8,8,8,k[1]);eyes(px,py-9,3,'#222');
-if(c===0){oval(px,py-15,9,5,'#b9c1c9');line('#e8eef2',4,px+15,py+8,px+22,py-18);line('#8a5a2b',4,px+10,py+4,px+20,py+2);oval(px-13,py+4,7,9,'#8f9aa6')}
-else if(c===1){poly(C,px-12,py-14,px+2,py-36,px+11,py-14);line('#8a5a2b',3,px+16,py+15,px+16,py-14);oval(px+16,py-17,5,5,'#9fe8ff')}
-else{poly(C,px-10,py-10,px,py-23,px+10,py-10);x.strokeStyle='#c99752';x.lineWidth=3;x.beginPath();x.arc(px+10,py,15,-1.3,1.3);x.stroke();line('#eee',1,px+14,py-14,px+14,py+14)}
-text(name+' · nv '+lv,px,py-46);bar(px,py-42,34,hp,'#5fd068');if(say)text('«'+say+'»',px,py-60,'#ffe08a')}
+function hero(px,py,c,name,lv,hp,say,k,mv,sc,sw){const t=Date.now(),ph=t/110,lg=mv?Math.sin(ph)*5:0,bob=mv?-Math.abs(Math.sin(ph))*2:Math.sin(t/450)*.8,C=k[0],S=k[1],H=k[2],hs=k[3]|0,dk=shade(C,.6);sw=sw||0;
+x.save();x.translate(px,py);if(sc)x.scale(sc,sc);oval(0,17,15,5,'#0006');x.translate(0,bob);
+if(c===0)poly(shade(C,.5),-9,-4,9,-4,13+lg/2,17,-13+lg/2,17);
+if(c===2){line('#6b4a2b',5,7,-4,12,-18);line('#ddd',1,9,-17,10,-22);line('#ddd',1,11,-18,13,-22)}
+if(hs===1)oval(0,-7,10.5,12,H);
+if(c===1){poly(C,-10,2,10,2,14,17,-14,17);poly(dk,-14,14,14,14,14,17,-14,17)}
+else{line(dk,5,-4,6,-4+lg,15);line(dk,5,4,6,4-lg,15);oval(-4+lg,16,4.8,3,'#3a2a1c');oval(4-lg,16,4.8,3,'#3a2a1c')}
+poly(C,-9,-5,9,-5,8,8,-8,8);line(shade(C,1.3),2,-5,-4,-5,6);line('#3a2a1c',3,-8,6,8,6);oval(0,6,2.5,2.5,'#e8b84b');
+line(shade(C,.8),4.5,-9,-3,-13,5+lg/2);oval(-13,6+lg/2,2.7,2.7,S);
+if(c===0){oval(-15,3,7,9,'#8f9aa6');oval(-15,3,4.5,6.5,C);oval(-15,3,1.6,1.6,'#e8b84b')}
+x.save();x.translate(9,-3);x.rotate(c===0?(sw>0?-1.5+(1-sw)*2.7:.3):.15);line(shade(C,.8),4.5,0,0,0,9);oval(0,9,2.7,2.7,S);
+if(c===0){line('#e8eef2',3.5,0,7,0,27);line('#8a5a2b',4,-4.5,8,4.5,8)}x.restore();
+if(c===0){oval(-9,-4,5.5,4.2,'#b9c1c9');oval(9,-4,5.5,4.2,'#b9c1c9')}
+if(c===1){line('#7a5426',3,15,14,15,-22);oval(15,-25,4+sw*4,4+sw*4,'#9fe8ff');oval(15,-25,8+sw*6,8+sw*6,'#9fe8ff33')}
+oval(-8.5,-10,2,3,S);oval(8.5,-10,2,3,S);oval(0,-11,8.5,9,S);
+oval(-3,-10.5,2,2.4,'#fff');oval(3,-10.5,2,2.4,'#fff');oval(-3,-10.3,1.1,1.5,'#222');oval(3,-10.3,1.1,1.5,'#222');line('#8a4a3a',1,-2,-6,2,-6);
+x.fillStyle=H;if(hs<3){x.beginPath();x.ellipse(0,-14.5,8.8,5.5,0,Math.PI,2*Math.PI);x.fill();poly(H,-8.5,-14,-5,-9,-4,-14)}
+if(hs===1){oval(-8.5,-4,2.6,7,H);oval(8.5,-4,2.6,7,H)}
+if(hs===2){poly(H,-8,-15,-6,-24,-3,-16);poly(H,-4,-17,0,-27,4,-17);poly(H,3,-16,6,-24,8,-15)}
+if(c===0){line('#e8b84b',2,-8.6,-14,8.6,-14);oval(0,-14,1.8,1.8,'#e0524a')}
+if(c===1){oval(0,-15,14,4,shade(C,.7));poly(C,-8,-15,0,-38,8,-15);oval(1,-25,2,2,'#ffe08a')}
+if(c===2){x.fillStyle=C;x.beginPath();x.ellipse(0,-12.5,10.5,11,0,Math.PI*.95,Math.PI*2.05);x.fill();poly(C,-10,-14,-4,-24,0,-30);
+x.strokeStyle='#c99752';x.lineWidth=3;x.beginPath();x.arc(-18,2,17,-1,1);x.stroke();line('#eee',1,-8.8,-12.3,-8.8-sw*7,2);line('#eee',1,-8.8-sw*7,2,-8.8,16.3)}
+x.restore();
+if(name){text(name+' · nv '+lv,px,py-46);if(hp!=null)bar(px,py-42,34,hp,'#5fd068');if(say)text('«'+say+'»',px,py-60,'#ffe08a')}}
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=Date.now(),o=peers();
 if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
-chase(t,o,dt);const ms=MON.map((_,i)=>mon(i,t,o));
+if(!$('menu').hidden)preview();chase(t,o,dt);const ms=MON.map((_,i)=>mon(i,t,o));
 if(me){let dx=(keys.d||keys.arrowright|0)-(keys.a||keys.arrowleft|0),dy=(keys.s||keys.arrowdown|0)-(keys.w||keys.arrowup|0);
 if(dx||dy)dest=null;else if(dest){dx=dest.x-me.x;dy=dest.y-me.y;if(Math.hypot(dx,dy)<4){dest=null;dx=dy=0}}
-const l=Math.hypot(dx,dy);if(l){me.x=Math.max(me.x>1450?1520:20,Math.min(me.x>1450?2080:1380,me.x+dx/l*(me.c===2&&t<buff?300:170)*dt));me.y=Math.max(me.x>1450?220:20,Math.min(me.x>1450?880:1080,me.y+dy/l*(me.c===2&&t<buff?300:170)*dt))}
+const l=Math.hypot(dx,dy);moving=l>0;if(l){me.x=Math.max(me.x>1450?1520:20,Math.min(me.x>1450?2080:1380,me.x+dx/l*(me.c===2&&t<buff?300:170)*dt));me.y=Math.max(me.x>1450?220:20,Math.min(me.x>1450?880:1080,me.y+dy/l*(me.c===2&&t<buff?300:170)*dt))}
 const town=Math.hypot(me.x-150,me.y-150)<120;if(town)me.hp=Math.min(maxHp(),me.hp+50*dt);
 if(t>hurt){const m=ms.find(m=>m.left>0&&Math.hypot(m.x-me.x,m.y-me.y)<m.s+45);if(m&&!town){me.hp-=m.atk*(me.c===0&&t<buff?.4:1);hurt=t+1100}}
 for(const p of o){const q=p.presence;if(q.c===1&&t-q.hl<3000&&healed[p.peer]!==q.hl&&Math.hypot(q.x-me.x,q.y-me.y)<200){healed[p.peer]=q.hl;me.hp=Math.min(maxHp(),me.hp+45);say('Te han curado')}}
@@ -142,8 +202,8 @@ const B=ms[ms.length-1];if(B.left>0&&t%6000>4500){oval(B.x,B.y,140,140,'#ff3b2a4
 x.font='bold 13px Almendra,serif';text('Cripta',1300,935,'#d9c6ff');text('Salida',1535,495,'#d9c6ff');x.shadowColor='#000';x.shadowBlur=3;text('Aldea (aquí te curas)',150,58,'#fff1c4');x.shadowBlur=0;
 for(const m of ms){if(!m.left)continue;beast(m,t);
 text(m.n,m.x,m.y-m.s-(m.s>=30?32:18));bar(m.x,m.y-m.s-(m.s>=30?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}
-for(const p of o){const q=p.presence;if(CL[q.c])hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2]}))}
-if(me)hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(save));
+for(const p of o){const q=p.presence;if(CL[q.c])hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2],hs:q.k?.[3]}),mv(p.peer,q))}
+if(me)hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(save),moving,0,Math.max(0,1-(t-atkT)/250));
 fx=fx.filter(f=>t-f.t<600);for(const f of fx){if(t-f.t<150){x.strokeStyle=f.c;x.lineWidth=4;x.beginPath();x.moveTo(f.fx,f.fy);x.lineTo(f.x,f.y);x.stroke()}text(f.v,f.x+18,f.y-(t-f.t)/15,'#ffe08a')}
 x.restore();const g=x.createRadialGradient(cv.width/2,cv.height/2,150,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.7);g.addColorStop(0,'#0000');g.addColorStop(1,'#06100dbb');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
