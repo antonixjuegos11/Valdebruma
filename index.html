@@ -33,7 +33,7 @@ background:radial-gradient(ellipse at 45% 88%,#1ec9d655,#0000 38%),radial-gradie
 .big{font:700 18px Almendra,Georgia,serif;padding:10px 20px}
 .news{display:flex;flex-direction:column;gap:6px}.news p{margin:0;padding:6px 8px;background:#0007;border-left:3px solid #e8b84b}.news b{display:block;color:#ffd35a}.news .dim{color:#8a8470;border-color:#444}
 .cen{display:flex;flex-direction:column;align-items:center;min-height:0}
-#pv{flex:1 1 0;min-height:0;width:auto;max-width:100%;max-height:100%;aspect-ratio:420/520}
+#pv,#pv3{flex:none;min-height:0;max-width:none;display:block}
 #cname{font:700 30px Almendra,Georgia,serif;color:#ffd35a;text-shadow:0 2px 0 #000,0 0 10px #000;min-height:36px}
 .fp .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.fp .row .red{flex:1}
 @media(max-width:820px){#menu{grid-template-columns:1fr;grid-template-rows:none;overflow:auto;padding:12px}#menu>*{grid-area:auto!important}.cen{order:-1;height:62vh}.bc{flex-direction:column}.br{justify-self:stretch}#menu .trees{height:40%}}
@@ -50,11 +50,12 @@ background:radial-gradient(ellipse at 45% 88%,#1ec9d655,#0000 38%),radial-gradie
 <div class="row"><button class="red" data-h="0">Corto</button><button class="red" data-h="1">Largo</button><button class="red" data-h="2">Pinchos</button><button class="red" data-h="3">Rapado</button></div>
 <div class="row">Ropa<input type="color" id="col" value="#d9603b">Piel<input type="color" id="skin" value="#f0c49a">Pelo<input type="color" id="hair" value="#5a3a22"></div>
 <button class="red" id="done">Listo</button></div></div>
-<div class="cen"><canvas id="pv" width="420" height="520"></canvas><div id="cname"></div></div>
+<div class="cen"><canvas id="pv" width="420" height="520"></canvas><canvas id="pv3"></canvas><div id="cname"></div></div>
 <div class="fp gr"><div class="ptitle">Tus héroes</div><div id="list"></div><button class="red" id="new">Crear un nuevo personaje</button></div>
 <div class="bl"><button class="red" id="pers">Personalizar</button></div>
 <div class="bc"><button class="red big" id="solo">Entrar en el mundo (solo)</button><button class="red big" id="online">Entrar online</button></div>
 <div class="br"><button class="red" id="del">Eliminar personaje</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),SERVIDOR='';
 let x=cv.getContext('2d');
@@ -80,9 +81,42 @@ const item=(w?'Arma':'Armadura')+' '+RAR[r]+' +'+v;
 if(v>save[k]){save[k]=v;say('Botín: '+item+' (equipado)')}else say('Botín: '+item+' (ya llevas algo igual o mejor)')}
 function store(){try{localStorage.setItem('vb2',JSON.stringify(chars))}catch(e){}}
 const HEX=/^#[0-9a-f]{6}$/i,look=o=>[...[o.col,o.skin,o.hair].map(v=>HEX.test(v)?v:'#888888'),Math.max(0,Math.min(3,o.hs|0))];
+let GL=false,R3,sc3,cam3,hero3,key3='',ry=0,drag=false,lw=0;
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.85,metalness:.05},o||{}));
+function mk(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(p)p.add(o);return o}
+function build3(c,k){const[C,S,H]=k,hs=k[3],G=new THREE.Group(),T=THREE,cl=M(C),dk=M(new T.Color(C).multiplyScalar(.55)),sk=M(S),hr=M(H),lea=M('#4a3220'),met=M('#b9c1c9',{metalness:.7,roughness:.4}),gold=M('#e8b84b',{metalness:.8,roughness:.3});
+if(c!==1){for(const sx of[-1,1]){mk(new T.CylinderGeometry(.13,.11,.85,8),dk,sx*.17,.5,0,G);mk(new T.BoxGeometry(.25,.17,.4),lea,sx*.17,.1,.07,G)}}else mk(new T.CylinderGeometry(.36,.62,1,10),cl,0,.55,0,G);
+mk(new T.CylinderGeometry(.46,.3,.8,8),cl,0,1.25,0,G).scale.z=.62;mk(new T.CylinderGeometry(.31,.31,.1,10),lea,0,.86,0,G).scale.z=.65;mk(new T.BoxGeometry(.1,.1,.04),gold,0,.86,.21,G);
+const arms=[];for(const sx of[-1,1]){const a=new T.Group();a.position.set(sx*.54,1.55,0);G.add(a);mk(new T.CylinderGeometry(.11,.09,.75,8),cl,0,-.38,0,a);mk(new T.SphereGeometry(.11,8,6),sk,0,-.8,0,a);a.rotation.z=sx*.1;arms.push(a)}
+mk(new T.CylinderGeometry(.08,.09,.12,8),sk,0,1.68,0,G);mk(new T.SphereGeometry(.22,14,12),sk,0,1.82,0,G).scale.y=1.12;
+for(const sx of[-1,1]){mk(new T.SphereGeometry(.05,6,5),sk,sx*.22,1.8,0,G).scale.x=.5;mk(new T.SphereGeometry(.04,8,6),M('#fff'),sx*.085,1.84,.19,G);mk(new T.SphereGeometry(.022,6,5),M('#1a1a22'),sx*.085,1.84,.225,G)}
+mk(new T.BoxGeometry(.04,.07,.06),sk,0,1.79,.22,G);mk(new T.BoxGeometry(.08,.012,.02),M('#8a4a3a'),0,1.72,.21,G);
+if(hs<3)mk(new T.SphereGeometry(.24,14,10,0,6.283,0,1.75),hr,0,1.84,-.015,G);
+if(hs===1)mk(new T.CylinderGeometry(.2,.14,.7,10),hr,0,1.5,-.13,G);
+if(hs===2)for(let i=0;i<7;i++){const a=i/7*6.283;mk(new T.ConeGeometry(.07,.28,5),hr,Math.sin(a)*.14,2.07,Math.cos(a)*.14,G)}
+if(c===0){for(const sx of[-1,1])mk(new T.SphereGeometry(.22,10,8),met,sx*.54,1.6,0,G).scale.set(1,.7,1.1);
+const tr=mk(new T.TorusGeometry(.23,.018,6,20),gold,0,1.95,0,G);tr.rotation.x=Math.PI/2;mk(new T.SphereGeometry(.03,6,5),M('#e0524a'),0,1.95,.23,G);
+const w=new T.Group();w.position.y=-.8;w.rotation.x=1.3;arms[1].add(w);mk(new T.BoxGeometry(.07,1,.02),met,0,.55,0,w);mk(new T.BoxGeometry(.3,.05,.07),gold,0,.04,0,w);
+const sh=mk(new T.CylinderGeometry(.36,.36,.07,16),cl,-.1,-.5,.22,arms[0]);sh.rotation.x=Math.PI/2;const rm=mk(new T.TorusGeometry(.36,.04,6,20),gold,-.1,-.5,.25,arms[0]);mk(new T.SphereGeometry(.09,8,6),gold,-.1,-.5,.28,arms[0])}
+if(c===1){mk(new T.CylinderGeometry(.4,.4,.04,16),dk,0,2,0,G);const h=mk(new T.ConeGeometry(.26,.6,12),cl,0,2.32,0,G);h.rotation.z=.12;mk(new T.SphereGeometry(.05,6,5),gold,0,2.0,.4,G);
+mk(new T.CylinderGeometry(.035,.035,2,6),lea,0,-.35,0,arms[1]);mk(new T.SphereGeometry(.13,10,8),M('#9fe8ff',{emissive:'#3fc8e8',emissiveIntensity:.9}),0,.68,0,arms[1])}
+if(c===2){const hd=mk(new T.SphereGeometry(.28,14,10,0,6.283,0,1.9),cl,0,1.82,-.03,G);hd.rotation.x=-.1;
+const q=mk(new T.CylinderGeometry(.08,.07,.55,8),lea,.2,1.3,-.3,G);q.rotation.z=.25;for(let i=0;i<3;i++){const a=mk(new T.CylinderGeometry(.012,.012,.3,4),M('#eee'),.28+i*.03,1.65,-.3,G);a.rotation.z=.25}
+const bw=new T.Group();bw.position.set(0,-.8,.15);bw.rotation.y=-Math.PI/2;arms[0].add(bw);const b=mk(new T.TorusGeometry(.6,.03,6,20,Math.PI),M('#c99752'),0,0,0,bw);b.rotation.z=-Math.PI/2;mk(new T.CylinderGeometry(.008,.008,1.2,4),M('#eee'),0,0,0,bw)}
+return{G,arms}}
+function init3(){try{if(!window.THREE)return;R3=new THREE.WebGLRenderer({canvas:$('pv3'),alpha:true,antialias:true});sc3=new THREE.Scene();cam3=new THREE.PerspectiveCamera(32,420/520,.1,50);cam3.position.set(0,1.15,5.6);cam3.lookAt(0,1,0);
+sc3.add(new THREE.AmbientLight(0x8fa6c8,.9));const k=new THREE.DirectionalLight(0xfff0d0,1.1);k.position.set(2,3,4);sc3.add(k);const rim=new THREE.PointLight(0x33e0ff,1.6,12);rim.position.set(-1.5,.5,-2);sc3.add(rim);
+mk(new THREE.CylinderGeometry(1,1.1,.14,24),M('#6c6a80'),0,-.07,0,sc3);const ring=mk(new THREE.TorusGeometry(1.02,.03,6,32),new THREE.MeshBasicMaterial({color:0x5ff4ff}),0,.01,0,sc3);ring.rotation.x=Math.PI/2;
+$('pv3').onpointerdown=e=>{drag=e.clientX};$('pv3').onpointermove=e=>{if(drag!==false){ry+=(e.clientX-drag)*.01;drag=e.clientX}};addEventListener('pointerup',()=>drag=false);
+GL=true;$('pv').style.display='none'}catch(e){GL=false;$('pv3').style.display='none'}}
+function preview3(W,H){const t=Date.now(),c=chars[sel],k=[$('col').value,$('skin').value,$('hair').value,c?c.hs|0:0],cls=+$('cls').value,key=cls+k.join();
+if(key!==key3){key3=key;if(hero3)sc3.remove(hero3.G);hero3=build3(cls,k);sc3.add(hero3.G)}
+const G=hero3.G,q=t%4000;G.rotation.y=ry+(drag===false?Math.sin(t/2500)*.35:0);G.position.y=Math.sin(t/600)*.015;
+hero3.arms[1].rotation.x=q<500?-1.4*Math.sin(q/500*Math.PI):Math.sin(t/900)*.05;hero3.arms[0].rotation.x=Math.sin(t/900+1)*.05;
+if(W!==lw){lw=W;R3.setPixelRatio(Math.min(2,devicePixelRatio));R3.setSize(W,H,false);cam3.aspect=W/H;cam3.updateProjectionMatrix()}R3.render(sc3,cam3)}
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16);return'rgb('+[n>>16&255,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*f))).join()+')'},lp={};
 function mv(id,q){const a=lp[id],n=Date.now();lp[id]={x:q.x,y:q.y,t:a&&(a.x!==q.x||a.y!==q.y)?n:a?a.t:0};return n-lp[id].t<300}
-function preview(){const p=$('pv').getContext('2d'),old=x,t=Date.now(),c=chars[sel],k=t%4000;$('cname').textContent=$('name').value;x=p;p.clearRect(0,0,420,520);
+function preview(){const H=Math.max(220,Math.min(innerHeight*.6,540)),W=Math.round(H*420/520);for(const id of['pv','pv3']){$(id).style.height=H+'px';$(id).style.width=W+'px'}if(GL){$('cname').textContent=$('name').value;preview3(W,H);return}const p=$('pv').getContext('2d'),old=x,t=Date.now(),c=chars[sel],k=t%4000;$('cname').textContent=$('name').value;x=p;p.clearRect(0,0,420,520);
 const g=p.createRadialGradient(210,330,10,210,330,230);g.addColorStop(0,'#9ff4ff44');g.addColorStop(1,'#0000');p.fillStyle=g;p.fillRect(0,0,420,520);
 oval(210,452,150,26,'#0008');oval(210,448,128,20,'#6c6a80');oval(210,444,112,16,'#8b8aa0');p.font='11px system-ui';
 hero(210,320,+$('cls').value,'',1,null,'',[$('col').value,$('skin').value,$('hair').value,c?c.hs|0:0],k>2000&&k<3000,7,k<300?1-k/300:0);x=old}
@@ -207,5 +241,5 @@ if(me)hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(
 fx=fx.filter(f=>t-f.t<600);for(const f of fx){if(t-f.t<150){x.strokeStyle=f.c;x.lineWidth=4;x.beginPath();x.moveTo(f.fx,f.fy);x.lineTo(f.x,f.y);x.stroke()}text(f.v,f.x+18,f.y-(t-f.t)/15,'#ffe08a')}
 x.restore();const g=x.createRadialGradient(cv.width/2,cv.height/2,150,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.7);g.addColorStop(0,'#0000');g.addColorStop(1,'#06100dbb');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-chars.length?menu():create();
+init3();chars.length?menu():create();
 </script></body></html>
