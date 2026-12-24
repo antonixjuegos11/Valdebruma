@@ -118,7 +118,7 @@ const QS=[['Limo',3,60],['Lobo',3,90],['Ogro de la bruma',1,250],['Señor de la 
 const quest=()=>{const[n,k,xp]=QS[save.q%4],r=1+Math.floor(save.q/4);return{n,k:k*r,xp:xp*r}};
 function say(s){note=s;noteT=Date.now()}
 const WN=['Espada','Bastón','Arco','Maza','Daga','Cetro'],MN={gel:'Gel de limo',piel:'Piel de lobo',colmillo:'Colmillo',hueso:'Hueso',polvo:'Polvo de cripta',cuero:'Cuero de ogro',esencia:'Esencia oscura'},MC={gel:'#7fd44a',piel:'#8a6a45',colmillo:'#efe6cf',hueso:'#d8d2c0',polvo:'#8f8aa0',cuero:'#5a3d28',esencia:'#a54cff'},MP={gel:3,piel:6,colmillo:10,hueso:8,polvo:12,cuero:25,esencia:60},RC=['#cfcfcf','#5aa0ff','#c06bff'],DROPS=[];
-for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[150,1500],[1900,1700],[700,2300],[800,2000],[1650,1700],[350,2300],[1250,1850]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[500,2650],[1500,2100],[1600,2400],[1950,2350],[700,2600],[1200,2500]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1400,3150],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[150,1500],[1900,1700],[300,2100],[450,2050],[1650,1700],[350,2300],[1300,1750]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[500,2650],[1750,1850],[1800,2200],[1950,2350],[600,2900],[1150,2950]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1400,3150],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
 const LOOT={Limo:[['gel',.6,1,2]],Lobo:[['piel',.7,1,2],['colmillo',.3,1,1]],Esqueleto:[['hueso',.7,1,2],['polvo',.3,1,1]],'Ogro de la bruma':[['cuero',1,1,2],['colmillo',1,1,2],['piel',1,2,3]],'Señor de la cripta':[['esencia',1,2,3],['hueso',1,3,5],['cuero',.6,1,1]]};
 const RECS=[['Armadura de piel','a',5,{piel:4},20],['{w} de colmillo','w',6,{colmillo:3,piel:1},30],['Armadura de cuero reforzado','a',9,{piel:6,gel:3},60],['{w} de hueso','w',10,{hueso:6,colmillo:2},80],['Armadura de ogro','a',13,{cuero:3,piel:4},120],['{w} de la cripta','w',16,{esencia:2,hueso:5},200],['Armadura de la cripta','a',18,{esencia:3,cuero:2},250]];
 const SHOP=[['{w} de hierro','w',5,0,70],['Armadura de hierro','a',5,0,70],['{w} de plata','w',9,1,220],['Armadura de plata','a',9,1,220]];
@@ -795,7 +795,7 @@ const dz0=doInteract;doInteract=h=>h&&h.k==='zahra'?zahra():dz0(h);
 const tz=trackerLines;trackerLines=()=>{const L=tz(),d=dz(),q=DQ[d.i];if(d.on)L.push(['• '+q[0]+': '+(ready()?'vuelve con Zahra':dzGoal(q)+(q[1]==='kill'?' ('+d.n+')':'')),'#ffc070']);else if(q&&me.y>1120)L.push(['• Habla con Zahra en el oasis','#ffc070']);return L};
 let healT=0;const fz=casaFrame;casaFrame=(D,t)=>{ly=me?me.y:0;fz(D,t);if(!me||me.y<750)return;const d=dz(),q=DQ[d.i];if(me.y>1000){cand=nearestInt();if(cand&&cand.k==='zahra')D.push({y:9999,f:()=>text('[E] Hablar con Zahra',ZX,ZY-72,'#fff')})}
 for(const[px,py]of PALM)D.push({y:py,f:()=>{line('#7a4a22',8,px,py,px+6,py-55);for(const[a,b]of[[-34,-44],[-24,-74],[10,-84],[40,-70],[46,-44]])line('#3f8a3a',7,px+6,py-55,px+a,py+b)}});
-D.push({y:ZY,f:()=>{text('Zahra la nómada',ZX,ZY-36,'#ffe9a8');hero(ZX,ZY,0,'',0,null,'',['#8a2f6a','#c98e62','#2a1a10',0,0],false,0,0);x.font='bold 22px system-ui';if(!d.on&&q)text('!',ZX,ZY-52,'#ffd35a');else if(q&&ready())text('?',ZX,ZY-52,'#ffd35a')}});
+D.push({y:ZY,f:()=>{text('Zahra la nómada',ZX,ZY-36,'#ffe9a8');hero(ZX,ZY,9,'',0,null,'',['#8a2f6a','#c98e62','#2a1a10',0,0],false,0,0);x.font='bold 22px system-ui';if(!d.on&&q)text('!',ZX,ZY-52,'#ffd35a');else if(q&&ready())text('?',ZX,ZY-52,'#ffd35a')}});
 if(Math.hypot(me.x-1000,me.y-1520)<150&&t>healT&&me.hp<maxHp()){healT=t+1000;me.hp=Math.min(maxHp(),me.hp+maxHp()*.12)}
 for(const[id,px,py]of TREASURE)if(!d.c[id]){if(Math.hypot(me.x-px,me.y-py)<35){d.c[id]=1;save.gold+=150;save.mat.cristal=(save.mat.cristal|0)+2;store();say('Tesoro: +150 oro, +2 cristales')}D.push({y:py,f:()=>{x.fillStyle='#7a4a22';x.fillRect(px-18,py-14,36,26);x.fillStyle='#ffd35a';x.fillRect(px-18,py-4,36,4)}})}
 if(d.on&&q[1]==='go'){const[gx,gy]=q[2];if(Math.hypot(me.x-gx,me.y-gy)<55){d.n=1;store();say('Lugar explorado: vuelve con Zahra')}if(!d.n)D.push({y:gy,f:()=>{oval(gx,gy,28+Math.sin(t/250)*5,12,'#fff5');x.font='bold 26px system-ui';text('◆',gx,gy-24,'#8a2f6a')}})}};
@@ -803,10 +803,10 @@ if(d.on&&q[1]==='go'){const[gx,gy]=q[2];if(Math.hypot(me.x-gx,me.y-gy)<55){d.n=1
 <script>
 // --- Desierto: decorados, campamento y mapa ---
 {let big=false;const PYR=[1680,2640,300,190];SOL.push(PYR);
-const CACTI=[];for(let i=0;i<110;i++){const px=60+(i*617+i*i*13)%2080,py=1200+(i*389+i*i*7)%2030;if(Math.hypot(px-1100,py-1500)>330&&!(px>1600&&py>2550&&py<3050))CACTI.push({x:px,y:py,s:.7+(i%4)*.15,at:0,f:i%5===0})}
-const ROCKS=[[250,1850],[900,2150],[1700,1600],[1350,2650],[600,3150],[2050,2550],[450,1300],[1100,2350]],BONES=[[650,1900],[1550,1800],[380,2550],[1200,2900],[1950,2200],[800,1300]],
+const CACTI=[];for(let i=0;i<110;i++){const px=60+(i*617+i*i*13)%2080,py=1200+(i*389+i*i*7)%2030;if(Math.hypot(px-1100,py-1500)>330&&!(px>1600&&py>2550&&py<3050)&&!(px>720&&px<1480&&py>2030&&py<2700))CACTI.push({x:px,y:py,s:.7+(i%4)*.15,at:0,f:i%5===0})}
+const ROCKS=[[250,1850],[500,2200],[1700,1600],[1550,2750],[600,3150],[2050,2550],[450,1300],[1500,2420]],BONES=[[650,1900],[1550,1800],[380,2550],[1200,2900],[1950,2200],[800,1300]],
 TENTS=[[1270,1440,'#a8432f'],[1390,1510,'#2f6a8a'],[260,2660,'#8a7a5a'],[360,2740,'#8a7a5a']],RUINS=[[1960,1330],[2040,1300],[2090,1370],[1930,1400],[750,2800],[830,2780]],
-NAMES=[['Oasis de Zahra',1000,1520],['Campamento',1330,1470],['Torre enterrada',2000,1350],['Caravanas perdidas',300,2700],['Pirámide del Faraón',1830,2730],['Nido de gusanos',350,2950],['Ruinas',790,2790]];
+NAMES=[['Oasis de Zahra',1000,1520],['Campamento',1330,1470],['Torre enterrada',2000,1350],['Caravanas perdidas',300,2700],['Pirámide del Faraón',1830,2730],['Nido de gusanos',350,2950],['Ruinas',790,2790],['Arenalba',1100,2120]];
 const KX=1330,KY=1560;
 const karim=()=>openDlg('Karim el mercader','#ffd35a',['Agua, pociones y buenos tratos. ¿Qué necesitas?'],[['5 pociones (100 oro)',()=>{if((save.gold|0)<100)return say('No tienes bastante oro');save.gold-=100;save.p=(save.p|0)+5;store()}],['Vender 3 venenos (90 oro)',()=>{if((save.mat.veneno|0)<3)return say('Te faltan venenos');save.mat.veneno-=3;save.gold+=90;store()}],['Adiós',null]]);
 const nk=nearestInt;nearestInt=()=>me.y>1120&&Math.hypot(me.x-KX,me.y-KY)<60?{k:'karim',id:0,x:KX,y:KY,lb:'Hablar con Karim'}:nk();
@@ -822,7 +822,7 @@ for(const[px,py]of BONES)add(px,py-30,()=>{for(let i=0;i<5;i++)line('#efe6cf',4,
 for(const[px,py,c]of TENTS)add(px,py,()=>{poly(c,px-42,py,px,py-58,px+42,py);poly('#2a1a10',px-12,py,px,py-30,px+12,py)});
 for(const[px,py]of RUINS)add(px,py,()=>{x.fillStyle='#b8a07a';x.fillRect(px-11,py-55,22,55);x.fillStyle='#d9c59a';x.fillRect(px-16,py-62,32,10)});
 add(1830,PYR[1]+PYR[3],()=>{poly('#d9b46a',1650,2830,1830,2560,1830,2830);poly('#a8844a',1830,2560,2010,2830,1830,2830);for(let i=1;i<6;i++)line('#8a6a38',2,1650+i*30,2830-i*45,2010-i*30,2830-i*45);poly('#2a1a10',1805,2830,1805,2785,1830,2768,1855,2785,1855,2830)});
-add(KX,KY,()=>{text('Karim el mercader',KX,KY-36,'#ffe9a8');hero(KX,KY,0,'',0,null,'',['#c98a2a','#a8704a','#1a100a',0,0],false,0,0)});
+add(KX,KY,()=>{text('Karim el mercader',KX,KY-36,'#ffe9a8');hero(KX,KY,9,'',0,null,'',['#c98a2a','#a8704a','#1a100a',0,0],false,0,0)});
 add(1310,1500,()=>{oval(1310,1500,16,6,'#3a2a1a');oval(1310,1490,7,11+Math.sin(t/90)*2,'#ff8a2a');oval(1310,1493,4,6,'#ffd75e')});
 if(me.y>1120){for(let i=0;i<5;i++){const px=(t/14+i*470)%2200,py=1350+i*410+Math.sin(t/300+i)*20;if(see(px,py))D.push({y:py,f:()=>{x.strokeStyle='#7a5a2a';x.lineWidth=2;for(let j=0;j<4;j++){x.beginPath();x.ellipse(px,py-10,12,8,t/150+j*.8,0,7);x.stroke()}}})}
 D.push({y:1e5,f:()=>{for(let i=0;i<3;i++){const a=t/2200+i*2.1,px=me.x+Math.cos(a)*(190+i*40),py=me.y-140+Math.sin(a)*70;line('#2a1a10',3,px-13,py-5,px,py);line('#2a1a10',3,px,py,px+13,py-5)}}})}};
@@ -830,11 +830,60 @@ desertMap=(ms,o)=>{const S=big?Math.min(cv.width-24,cv.height-24):cv.width>560?2
 const P=(px,py)=>[mx+px*k,my+(py-1100)*k],dot=(px,py,c,r)=>{const[a,b]=P(px,py);x.fillStyle=c;x.fillRect(a-r,b-r,r*2,r*2)};
 x.save();x.fillStyle='#000c';x.fillRect(mx-3,my-3,S+6,S+6);x.fillStyle='#b8975c';x.fillRect(mx,my,S,S);
 x.fillStyle='#3a9ac0';const[ox,oy]=P(1000,1520);x.beginPath();x.ellipse(ox,oy,110*k,70*k,0,0,7);x.fill();const[qx,qy]=P(1830,2830);poly('#7a5a2a',qx-180*k,qy,qx,qy-270*k,qx+180*k,qy);
-for(const c of CACTI)dot(c.x,c.y,'#4a7a3a',1);for(const m of ms)if(m.left&&m.y>1120)dot(m.x,m.y,m.s>=30?'#d01818':'#8a2a1a',big?4:2);
+if(typeof ARB!=='undefined')for(const[a,b,w,h]of ARB){const[u,v]=P(a,b);x.fillStyle='#7a4a2a';x.fillRect(u,v,w*k,h*k)}for(const c of CACTI)dot(c.x,c.y,'#4a7a3a',1);for(const m of ms)if(m.left&&m.y>1120)dot(m.x,m.y,m.s>=30?'#d01818':'#8a2a1a',big?4:2);
 for(const[id,px,py]of TREASURE)if(!dz().c[id])dot(px,py,'#ffd35a',big?5:2);dot(ZX,ZY,'#8a2f6a',big?6:3);dot(KX,KY,'#c96a10',big?6:3);dot(700,1110,'#fff',big?6:3);
 const q=DQ[dz().i];if(dz().on&&q[1]==='go'&&!dz().n)dot(q[2][0],q[2][1],'#ff2ad4',big?8:4);for(const p of o)if(p.presence.y>1120)dot(p.presence.x,p.presence.y,'#1ad0ff',3);dot(me.x,me.y,'#fff',big?6:3);
 if(big){x.font='bold '+(S<450?10:13)+'px system-ui';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';for(const[n,px,py]of[...NAMES,['Salida a los campos',700,1180],['Tú',me.x,me.y-60]]){const[a,b]=P(px,py),c=Math.max(mx+55,Math.min(mx+S-60,a));x.strokeText(n,c,b-9);x.fillStyle='#fff';x.fillText(n,c,b-9)}}x.restore()};
 const mapB=btn('Mapa (M)',()=>big=!big);mapB.style.cssText='position:fixed;right:12px;bottom:150px;z-index:19';mapB.hidden=true;document.body.append(mapB);
 addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&me&&me.y>1120){if(e.key.toLowerCase()==='m')big=!big;if(e.key==='Escape')big=false}})}
 var desertMap;
+</script>
+<script>
+// --- Arenalba, el poblado del desierto, y sus misiones ---
+var ARB=[[1000,2090,200,90,'#d9b06a','Palacio'],[800,2120,110,80,'#c98a5a'],[1290,2120,110,80,'#c9a06a'],[790,2320,100,80,'#b8855a'],[1310,2320,100,80,'#c98a5a'],[800,2500,110,80,'#c9a06a'],[1290,2500,110,80,'#b8855a'],[1040,2520,130,80,'#a8704a','La Duna Azul']];
+{for(const b of ARB)SOL.push(b.slice(0,4));SOL.push([1075,2335,50,30]);
+// id: nombre, x, y, color, lugar
+const GENTE={emira:['Emira Nadia',1100,2215,'#8a2f8a'],yusuf:['Yusuf el forjador',945,2245,'#8a3a1a'],amina:['Amina la sanadora',1255,2245,'#2a8a7a'],samir:['Samir',950,2370,'#3a6aa8'],layla:['Layla la arqueóloga',1250,2370,'#a8782a'],omar:['Omar el posadero',1005,2635,'#6a4a8a'],tariq:['Capitán Tariq',1195,2645,'#a8322a'],
+ermita:['Ermitaño Cosme',1200,160,'#6a6a4a'],minera:['Vera la minera',1600,820,'#5a5a6a'],caravana:['Rashid el caravanero',430,2760,'#7a5a2a'],carto:['Inés la cartógrafa',1850,1420,'#2a5a8a']};
+const Q=(who,title,type,a,k,...txt)=>({who,title,type,a,k,txt});
+const CH={
+main:[Q('emira','La ciudad sin agua','go',[350,3150],1,'El pozo se seca. Baja al extremo sudoeste y mira el viejo manantial.'),Q('tariq','Guardias sin descanso','kill','Escorpión',10,'Los escorpiones cortan el camino del agua.'),Q('layla','La tablilla rota','mat','venda',6,'Las vendas de las momias llevan escritura. Tráemelas.'),Q('emira','El sello del acueducto','go',[2000,2500],1,'La escritura señala al este del desierto.'),Q('yusuf','Reparar la compuerta','mat','hierro',15,'Sin hierro no hay compuerta.'),Q('amina','El agua envenenada','mat','veneno',8,'Necesito veneno para hacer el antídoto del pozo.'),Q('tariq','Lo que bloquea el cauce','kill','Gusano de arena',4,'Algo enorme excava bajo el acueducto.'),Q('layla','La llave de cristal','mat','cristal',6,'Con cristales de arena puedo tallar la llave.'),Q('emira','Los guardianes despiertan','kill','Momia',15,'El Faraón envía a sus siervos.'),Q('omar','Rumores en la posada','go',[2100,3050],1,'Un viajero vio una puerta detrás de la pirámide.'),Q('tariq','Asalto a la pirámide','kill','Faraón',1,'Ha llegado la hora. Derrota al Faraón.'),Q('layla','Corona de ceniza','mat','reliquia',2,'Sus reliquias atan el agua. Tráeme dos.'),Q('emira','El agua vuelve','go',[1100,2300],1,'Abre la compuerta junto al pozo de la plaza.')],
+samir:[Q('samir','Mi colección','mat','colmillo',6,'¡Quiero colmillos de lobo del norte!'),Q('samir','El escondite','go',[150,1250],1,'Escondí mi tesoro al noroeste del desierto. ¿Lo buscas?')],
+yusuf:[Q('yusuf','Piedra para la fragua','mat','piedra',20,'La fragua se desmorona.'),Q('yusuf','Huesos duros','mat','hueso',10,'El mejor temple usa hueso de la cripta.')],
+amina:[Q('amina','Remedio de limo','mat','gel',12,'El gel de limo calma las quemaduras.')],
+omar:[Q('omar','Cena para todos','kill','Lobo',12,'Los lobos asustan a mis proveedores.')],
+ermita:[Q('ermita','Silencio en el bosque','kill','Limo',12,'Esos limos no me dejan meditar.'),Q('ermita','La piedra del claro','go',[100,100],1,'Visita la piedra antigua del rincón noroeste.')],
+minera:[Q('minera','Vetas perdidas','mat','hierro',10,'Se me cayó la carga en los derrumbes.'),Q('minera','Ruido en la galería','kill','Esqueleto',10,'No puedo picar con tanto hueso andante.')],
+caravana:[Q('caravana','Carga robada','kill','Momia',6,'Las momias se llevaron mis fardos.'),Q('caravana','La ruta segura','go',[1100,3200],1,'Explora el paso del sur.')],
+carto:[Q('carto','Puntos cardinales','go',[2100,1200],1,'Necesito medir el extremo nordeste.'),Q('carto','El nido','kill','Gusano de arena',2,'No puedo dibujar el sur con gusanos.')]};
+const A=()=>save.arb||(save.arb={}),st=c=>A()[c]||(A()[c]={i:0,on:0,n:0}),cur=c=>CH[c][st(c).i];
+const done=c=>{const s=st(c),q=cur(c);return s.on&&(q.type==='mat'?(save.mat[q.a]|0)>=q.k:s.n>=q.k)};
+const what=q=>q.type==='kill'?'derrota '+q.k+' × '+q.a:q.type==='mat'?'consigue '+q.k+' de '+MN[q.a].toLowerCase():'explora el punto marcado';
+const mine_=id=>Object.keys(CH).filter(c=>cur(c)&&cur(c).who===id);
+function talk(id){const g=GENTE[id],L=mine_(id),say_=(l,b)=>openDlg(g[0],'#ffd35a',l,b),c=L.find(done)||L.find(c=>!st(c).on)||L[0];
+if(id==='amina'&&me.hp<maxHp()){me.hp=maxHp();say('Amina cura tus heridas')}
+if(!c)return say_([id==='emira'?'Arenalba te recordará siempre.':'Que la sombra te acompañe, viajero.']);
+const q=cur(c),s=st(c),main=c==='main';
+if(!s.on)return say_([(main?'◇ ':'')+q.title+'. '+q.txt[0],'Objetivo: '+what(q)+'.'],[['Aceptar',()=>{s.on=1;s.n=0;store()}],['Ahora no',null]]);
+if(!done(c))return say_(['Todavía falta: '+what(q)+'.']);
+say_(['¡Excelente trabajo!'],[['Cobrar recompensa',()=>{if(q.type==='mat')save.mat[q.a]-=q.k;const xp=main?600+s.i*120:250+s.i*100,gold=main?200+s.i*40:120;gainXp(xp);save.gold+=gold;if(main&&s.i===12)addItem({t:'a',n:'Armadura de Arenalba',v:30,r:2});s.i++;s.on=0;s.n=0;store();say('+'+xp+' XP, +'+gold+' oro')}]])}
+const rw=reward;reward=m=>{rw(m);for(const c in CH){const q=cur(c),s=st(c);if(q&&s.on&&q.type==='kill'&&q.a===m.n){s.n++;store()}}};
+const near=(px,py,r)=>Object.keys(GENTE).find(id=>Math.hypot(px-GENTE[id][1],py-GENTE[id][2])<r);
+const who=id=>({k:'arb',id,x:GENTE[id][1],y:GENTE[id][2],lb:'Hablar con '+GENTE[id][0]});
+const n0=nearestInt;nearestInt=()=>{const id=near(me.x,me.y,60);return id?who(id):n0()};
+const h0=hitInt;hitInt=(px,py)=>{const id=near(px,py+15,32);return id?who(id):h0(px,py)};
+const d0=doInteract;doInteract=h=>h&&h.k==='arb'?talk(h.id):d0(h);
+const tr=trackerLines;trackerLines=()=>{const L=tr();for(const c in CH){const q=cur(c),s=st(c);if(q&&s.on)L.push([(c==='main'?'◇ ':'• ')+q.title+': '+(done(c)?'vuelve con '+GENTE[q.who][0]:what(q)+(q.type==='kill'?' ('+s.n+')':'')),c==='main'?'#7fe0ff':'#ffd9a0'])}
+const m=cur('main');if(m&&!st('main').on&&me.y>1120)L.push(['◇ Habla con '+GENTE[m.who][0]+' en Arenalba','#7fe0ff']);return L};
+let inside=false;const f0=casaFrame;casaFrame=(D,t)=>{f0(D,t);if(!me)return;
+const now=me.x>740&&me.x<1460&&me.y>2040&&me.y<2690;if(now&&!inside){zoneT=t;zoneN='Arenalba'}inside=now;
+const see=(px,py)=>Math.abs(px-cam.x-cv.width/2)<cv.width/2+220&&Math.abs(py-cam.y-cv.height/2)<cv.height/2+200,add=(px,py,f)=>{if(see(px,py))D.push({y:py,f})},R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+for(const[a,b,w,h,c,n]of ARB)add(a+w/2,b+h,()=>{R(a,b-30,w,h+30,c);R(a,b-30,w,10,shade(c,.7));for(let i=a;i<a+w-8;i+=20)R(i,b-40,12,10,c);R(a+w/2-11,b+h-34,22,34,'#4a2a14');for(const u of[14,w-32])R(a+u,b+h-52,18,18,'#2a4a6a');
+if(n==='Palacio'){oval(a+w/2,b-44,42,32,'#3a8aa8');R(a+w/2-46,b-32,92,8,'#e8b84b');line('#e8b84b',4,a+w/2,b-74,a+w/2,b-92)}if(n)text(n,a+w/2,b-4,'#fff2c0')});
+add(1100,2365,()=>{oval(1100,2350,34,18,'#8a7a6a');oval(1100,2348,24,11,cur('main')?'#3a2a1a':'#3a9ac0');line('#6b4326',4,1072,2350,1072,2305);line('#6b4326',4,1128,2350,1128,2305);poly('#a8432f',1062,2308,1100,2286,1138,2308)});
+for(const[px,c]of[[870,'#d9503a'],[975,'#3a8ad9'],[1225,'#e8b84b'],[1330,'#4aa85a']])add(px,2450,()=>{R(px-30,2430,60,20,'#8a5a30');line('#6b4326',3,px-28,2450,px-28,2400);line('#6b4326',3,px+28,2450,px+28,2400);poly(c,px-38,2408,px-28,2390,px+28,2390,px+38,2408);for(let i=0;i<5;i++)oval(px-20+i*10,2430,5,5,i%2?'#e8a02a':'#c0392b')});
+for(let i=0;i<6;i++){const px=1100+Math.sin(t/4000+i*1.7)*(120+i*14),py=2435+(i%3)*28+Math.cos(t/3000+i)*14;if(px>950&&px<1250)add(px,py-25,()=>hero(px,py-25,9,'',0,null,'',[['#c9b08a','#6a8a9a','#a86a5a'][i%3],'#b88058','#1a100a',0,0],true,-.0||0,0))}
+for(const id in GENTE){const[n,px,py,c]=GENTE[id];add(px,py,()=>{text(n,px,py-36,'#ffe9a8');hero(px,py,9,'',0,null,'',[c,'#c98e62','#2a1a10',0,0],false,0,0);const L=mine_(id),m=L.some(done)?'?':L.some(q=>!st(q).on)?'!':'';if(m){x.font='bold 22px system-ui';text(m,px,py-52,L.includes('main')?'#7fe0ff':'#ffd35a')}})}
+for(const c in CH){const q=cur(c),s=st(c);if(q&&s.on&&q.type==='go'&&!s.n){const[gx,gy]=q.a;if(Math.hypot(me.x-gx,me.y-gy)<60){s.n=1;store();say('Lugar explorado: '+q.title)}else add(gx,gy,()=>{oval(gx,gy,28+Math.sin(t/250)*5,12,'#7fe0ff66');x.font='bold 26px system-ui';text('◆',gx,gy-24,'#0a6a9a')})}}
+if(me.x<2250){cand=nearestInt();if(cand&&cand.k==='arb')D.push({y:1e5,f:()=>text('[E] '+cand.lb,cand.x,cand.y-74,'#fff')})}}}
 </script>
