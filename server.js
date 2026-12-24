@@ -12,8 +12,28 @@ const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
 wss.on('connection',ws=>{if(wss.clients.size>40)return ws.close();ws.id=++nid;P.set(ws,{peer:ws.id,presence:null,lm:{},hurt:0});
 ws.send(JSON.stringify({t:'hello',id:ws.id}));ws.on('error',()=>{});
 ws.on('message',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!=='object')return;const p=P.get(ws);
-if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m)});
-ws.on('close',()=>{P.delete(ws);for(const q of S)delete q.c[ws.id]})});
+if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
+ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');P.delete(ws);for(const q of S)delete q.c[ws.id]})});
+// Intercambios: el servidor guarda ambas ofertas y solo cierra el trato si los dos aceptan la misma versión
+const MATS=['gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
+const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
+const clean=o=>({gold:int(o&&o.gold,1e6),p:int(o&&o.p,99),mat:Object.fromEntries(MATS.map(k=>[k,int(o&&o.mat&&o.mat[k],9999)]).filter(e=>e[1])),
+items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(i.t==='w'||i.t==='a')).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2)}))});
+const tx=(ws,o)=>{if(ws.readyState===1)ws.send(JSON.stringify({t:'tr',...o}))};
+const nom=ws=>String(P.get(ws)?.presence?.n||'Jugador').slice(0,14);
+const cerca=(a,b)=>{const x=P.get(a)?.presence,y=P.get(b)?.presence;return ok(x)&&ok(y)&&Math.hypot(x.x-y.x,x.y-y.y)<200};
+function sync(T){T.w.forEach((ws,i)=>tx(ws,{a:'st',v:T.v,n:nom(T.w[1-i]),theirs:T.o[1-i],ok:T.ok[i],theirOk:T.ok[1-i]}))}
+function endTrade(ws,why){const p=P.get(ws),T=p&&p.tr;if(!T)return;for(const w of T.w){const q=P.get(w);if(q)q.tr=null;tx(w,{a:'end',why})}}
+function trade(ws,p,m){const T=p.tr;
+if(m.a==='req'||m.a==='yes'){const o=[...P.keys()].find(w=>w.id===m.to&&w!==ws);if(!o||T||P.get(o).tr||!cerca(ws,o))return tx(ws,{a:'end',why:'Ese jugador no está disponible'});
+if(m.a==='req'){p.ask={to:o.id,at:Date.now()};return tx(o,{a:'req',from:ws.id,n:nom(ws)})}
+const ask=P.get(o).ask;if(!ask||ask.to!==ws.id||Date.now()-ask.at>30000)return tx(ws,{a:'end',why:'La petición ha caducado'});
+const N={w:[o,ws],o:[clean(),clean()],ok:[false,false],v:0};P.get(o).tr=p.tr=N;P.get(o).ask=null;return sync(N)}
+if(!T)return;const i=T.w.indexOf(ws);
+if(m.a==='off'){T.o[i]=clean(m.o);T.ok=[false,false];T.v++;sync(T)}
+else if(m.a==='no')endTrade(ws,'Intercambio cancelado');
+else if(m.a==='ok'&&m.v===T.v){if(!cerca(...T.w))return endTrade(ws,'Os habéis alejado demasiado');T.ok[i]=true;if(!(T.ok[0]&&T.ok[1]))return sync(T);
+T.w.forEach((w,j)=>{const q=P.get(w);q.tr=null;tx(w,{a:'done',give:T.o[j],get:T.o[1-j]})})}}
 function atk(ws,p,m){const q=S[m.i],now=Date.now(),a=p.presence;if(!q||!q.al||!ok(a))return;if(now-(p.lm[m.i]||0)<150)return;
 const v=Math.max(1,Math.min(600,Math.round(+m.v)||0));if(Math.hypot(q.x-a.x,q.y-a.y)>480)return;p.lm[m.i]=now;
 q.hp-=v;q.c[ws.id]=(q.c[ws.id]|0)+v;ev.push({k:'hit',i:m.i,v,by:ws.id,c:m.c?1:0});

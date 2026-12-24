@@ -732,3 +732,34 @@ const frame1=casaFrame;casaFrame=(D,t)=>{frame1(D,t);if(!me)return;fill();const 
 if(Math.hypot(me.x-s.x,me.y-s.y)<55){advance(s);openDlg('Descubrimiento','#ffd35a',[s.text]);return}
 D.push({y:s.y,f:()=>{oval(s.x,s.y,26+Math.sin(t/250)*5,11,'#ffd35a55');x.font='bold 22px system-ui';text('◆',s.x,s.y-22-Math.sin(t/300)*5,'#ffd35a')}})};
 </script>
+<script>
+// --- Intercambio entre jugadores (solo online) ---
+{const box=el('div',null,'fp');box.style.cssText='position:fixed;inset:5vh 3vw;margin:auto;max-width:560px;z-index:30;background:#0a0e1a;text-align:left';box.hidden=true;
+const askB=el('div',null,'fp'),go=el('div',null,'row');go.style.cssText='position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:19';askB.style.cssText='position:fixed;left:50%;top:110px;transform:translateX(-50%);z-index:31;background:#0a0e1a';askB.hidden=true;document.body.append(box,go,askB);
+let on=false,at=null,mine,sel,theirsEl,near=0,askT=0;
+const send=o=>wsSend({t:'tr',...o}),desc=o=>[o.gold?o.gold+' oro':'',o.p?o.p+' pociones':'',...Object.entries(o.mat).map(([k,n])=>n+' '+MN[k]),...o.items.map(iname)].filter(Boolean).join(', ')||'Nada';
+const close=()=>{on=false;box.hidden=true};
+const offer=()=>send({a:'off',o:{gold:mine.gold,p:mine.p,mat:mine.mat,items:[...sel]}});
+const num=(label,max,set)=>{const i=document.createElement('input');i.type='number';i.min=0;i.max=max;i.value=0;i.style.width='80px';i.onchange=()=>{const v=Math.max(0,Math.min(max,Math.floor(+i.value)||0));i.value=v;set(v);offer()};return row(label,'Tienes '+max,'#e8b84b',i)};
+function start(){on=true;askB.hidden=true;toggleInv(false);closeDlg();keys={};dest=null;pend=null;at={x:me.x,y:me.y};mine={gold:0,p:0,mat:{}};sel=new Set();
+const L=[el('div','Tu oferta','sec'),num('Oro',save.gold|0,v=>mine.gold=v),num('Pociones',save.p|0,v=>mine.p=v)];
+for(const k in MN)if(save.mat[k]>0)L.push(num(MN[k],save.mat[k],v=>mine.mat[k]=v));
+for(const it of save.bag){const b=btn('Ofrecer',()=>{if(sel.has(it))sel.delete(it);else if(sel.size<8)sel.add(it);b.textContent=sel.has(it)?'Quitar':'Ofrecer';offer()});L.push(row(iname(it),'En la mochila',RC[it.r],b))}
+theirsEl=el('div');box.replaceChildren(theirsEl,...L);box.hidden=false}
+function view(m){theirsEl.replaceChildren(el('div','Intercambio con '+m.n,'ptitle'),el('div','Te ofrece: '+desc(m.theirs),'infobox'),el('div',(m.ok?'Has aceptado. ':'')+(m.theirOk?m.n+' ha aceptado.':m.n+' aún no ha aceptado.'),'stat'),btn('Aceptar trato',()=>send({a:'ok',v:m.v}),m.ok),btn('Cancelar',()=>send({a:'no'})))}
+function apply(give,get){const has=(save.gold|0)>=give.gold&&(save.p|0)>=give.p&&Object.entries(give.mat).every(([k,n])=>(save.mat[k]|0)>=n);if(!has)return say('El intercambio no se ha podido aplicar');
+save.gold=(save.gold|0)-give.gold+get.gold;save.p=(save.p|0)-give.p+get.p;
+for(const[k,n]of Object.entries(give.mat))save.mat[k]-=n;for(const[k,n]of Object.entries(get.mat))save.mat[k]=(save.mat[k]|0)+n;
+for(const g of give.items){const i=save.bag.findIndex(b=>b.t===g.t&&b.n===g.n&&b.v===g.v&&b.r===g.r);if(i>=0)save.bag.splice(i,1)}save.bag.push(...get.items);store();say('Intercambio completado')}
+const net0=onNet;onNet=m=>{if(m.t!=='tr')return net0(m);if(!me)return;
+if(m.a==='req'){if(on)return;askT=Date.now()+30000;askB.replaceChildren(el('div',m.n+' quiere comerciar contigo','stat'),btn('Aceptar',()=>{askB.hidden=true;send({a:'yes',to:m.from})}),btn('Ignorar',()=>askB.hidden=true));askB.hidden=false}
+else if(m.a==='st'){if(!on)start();view(m)}
+else if(m.a==='done'){close();apply(m.give,m.get)}
+else{close();say(m.why||'Intercambio cancelado')}};
+const frame2=casaFrame;casaFrame=(D,t)=>{frame2(D,t);if(!me)return;
+if(on&&(!AUTH||Math.hypot(me.x-at.x,me.y-at.y)>100)){send({a:'no'});close()}
+if(Date.now()>askT)askB.hidden=true;
+const o=AUTH&&!on?peers().find(p=>Math.hypot(p.presence.x-me.x,p.presence.y-me.y)<100):null,id=o?o.peer:0;
+if(id!==near){near=id;go.replaceChildren(...(o?[btn('Comerciar con '+String(o.presence.n||'jugador').slice(0,14),()=>{send({a:'req',to:id});say('Petición enviada')})]:[]))}};
+addEventListener('keydown',e=>{if(!on||e.target.tagName==='INPUT'&&e.key!=='Escape')return;e.stopImmediatePropagation();if(e.key==='Escape')send({a:'no'})},true)}
+</script>
