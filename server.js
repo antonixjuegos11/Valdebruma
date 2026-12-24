@@ -6,7 +6,7 @@ const wss=new WebSocketServer({server:web,maxPayload:4096});
 const MON=[];for(let i=0;i<10;i++)MON.push(i===9?{n:'Ogro de la bruma',hx:1050,hy:850,hp:600,atk:22,s:30}:{n:i%2?'Lobo':'Limo',hx:250+(i*347)%900,hy:150+(i*211)%700,hp:i%2?70:50,atk:i%2?9:6,s:16});
 [[1750,350],[1780,750],[1900,450],[1920,650]].forEach(([hx,hy])=>MON.push({n:'Esqueleto',hx,hy,hp:160,atk:14,s:16}));
 MON.push({n:'Señor de la cripta',hx:1990,hy:550,hp:1400,atk:26,s:34,resp:90000});
-for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[800,2000],[1500,1500],[350,2300],[1250,1850]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[1600,2400],[1950,2350],[700,2600],[1200,2500]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[150,1500],[1900,1700],[700,2300],[800,2000],[1650,1700],[350,2300],[1250,1850]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[500,2650],[1500,2100],[1600,2400],[1950,2350],[700,2600],[1200,2500]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1400,3150],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
