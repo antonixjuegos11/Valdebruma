@@ -585,7 +585,7 @@ const D=[];if(!V)for(const T of TREES)D.push({y:T[1]+12,f:()=>tree(T[0],T[1],T[2
 if(!V)for(const m of ms)if(m.left)D.push({y:m.y,f:()=>{beast(m,t);if(t-(hitT[m.i]||0)<110)oval(m.x,m.y,m.s,m.s,'#ffffff99');text(m.n,m.x,m.y-m.s-(m.s>=30?32:18));bar(m.x,m.y-m.s-(m.s>=30?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}});
 for(const p of o){const q=p.presence;if(CL[q.c])D.push({y:q.y,f:()=>hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2],hs:q.k?.[3],r:q.k?.[4]}),mv(p.peer,q))})}
 if(me)D.push({y:me.y,f:()=>hero(me.x,me.y,me.c,save.name,lvl(),me.hp/maxHp(),t-msgT<6000?msg:'',look(save),moving,0,Math.max(0,1-(t-atkT)/250))});
-for(const d of DROPS)D.push({y:d.y,f:()=>dropArt(d,t)});if(V)vilPush(D,t);D.sort((a,b)=>a.y-b.y);for(const d of D)d.f();if(V)vilTop(t);
+if(typeof casaFrame==='function')casaFrame(D,t);for(const d of DROPS)D.push({y:d.y,f:()=>dropArt(d,t)});if(V)vilPush(D,t);D.sort((a,b)=>a.y-b.y);for(const d of D)d.f();if(V)vilTop(t);
 for(let i=PT.length-1;i>=0;i--){const p=PT[i],a=(t-p.t)/p.l;if(a>=1){PT.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;x.globalAlpha=1-a;oval(p.x,p.y,p.s,p.s,p.c)}x.globalAlpha=1;
 fx=fx.filter(f=>t-f.t<700);for(const f of fx){const a=(t-f.t)/700;if(t-f.t<150){x.strokeStyle=f.c;x.lineWidth=4;x.beginPath();x.moveTo(f.fx,f.fy);x.lineTo(f.x,f.y);x.stroke()}x.globalAlpha=1-a*a;x.font='bold '+(f.crit?22:15)+'px system-ui';x.lineWidth=3;x.strokeStyle='#000';x.textAlign='center';x.strokeText(f.v,f.x+18,f.y-a*50);x.fillStyle=f.crit?'#ffd23a':'#fff';x.fillText(f.v,f.x+18,f.y-a*50)}x.globalAlpha=1;x.font='bold 12px system-ui';
 const nt=(Math.sin(t/70000)+1)/2,dk=me&&me.x>1450&&me.x<2250?.5:.6*Math.max(0,nt-.4)/.6;
@@ -598,4 +598,61 @@ if(t-flash<260){x.fillStyle='rgba(190,0,0,'+(.3*(1-(t-flash)/260)).toFixed(2)+')
 hud(t,ms,o);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 init3();chars.length?menu():create();
-</script></body></html>
+</script>
+<script>
+// --- Casa, materiales y tienda del hogar ---
+Object.assign(MN,{madera:'Madera',piedra:'Piedra',hierro:'Hierro'});Object.assign(MC,{madera:'#c08a50',piedra:'#aab0b8',hierro:'#d98c6a'});Object.assign(MP,{madera:3,piedra:3,hierro:8});
+const H=()=>save.hm||(save.hm={acc:0,on:0,lv:0,it:{},st:{},arm:[]});
+const PLOT={k:'house',x:2820,y:110,w:150,h:100,rh:64,c:'#d9c59a',rc:'#4a6b8a'},DOOR={x:2895,y:232},COST={g:300,m:{madera:20,piedra:15,hierro:5}};
+SOL.push([PLOT.x,PLOT.y,PLOT.w,PLOT.h]);
+NP('gil','Gil el constructor',[[3000,262]],['#b8742a','#d9a578','#5a3a22',0],{col:'#ffd35a'});
+NP('marta','Marta la carpintera',[[3060,905]],['#2f7a80','#f0c49a','#8a3a1a',1],{col:'#ffd35a'});
+const NODES=[['madera',[[300,450],[120,700],[400,950],[700,120],[950,300],[2380,1110],[2380,90],[3600,70]]],['piedra',[[800,650],[1300,200],[1200,600],[600,850],[2760,1110],[4040,90]]],['hierro',[[1330,900],[1100,150],[1600,300],[1700,830],[2040,260]]]].flatMap(([id,l])=>l.map(([px,py])=>({id,x:px,y:py,at:0})));
+const art0=art;art=d=>{const i=d.id;if(i==='madera'){for(const[a,b]of[[-6,6],[7,6],[0,-4]]){oval(a,b,8,8,'#6b4326');oval(a,b,5.5,5.5,'#d8a86a');oval(a,b,2,2,'#a8743f')}}else if(i==='piedra'){poly('#7d848e',-14,9,-9,-6,2,-11,13,-2,14,9);poly('#b9c0c9',-9,-6,2,-11,4,0,-6,2)}else if(i==='hierro'){poly('#4f4a52',-14,9,-8,-8,5,-11,14,9);for(const[a,b]of[[-4,0],[4,-4],[6,5]])oval(a,b,3,2.6,'#e59a70')}else art0(d)};
+const has=c=>(save.gold|0)>=c.g&&Object.entries(c.m||{}).every(([k,n])=>(save.mat[k]|0)>=n);
+const pay=c=>{save.gold-=c.g;for(const[k,n]of Object.entries(c.m||{}))save.mat[k]-=n};
+const cost=c=>c.g+' oro'+Object.entries(c.m||{}).map(([k,n])=>', '+n+' '+MN[k].toLowerCase()).join('');
+// id, nombre, descripción, precio, ampliación necesaria
+const GOODS=[['bed','Cama sencilla','Dormir cura toda la vida',{g:80,m:{madera:6}},0],['bed2','Cama con dosel','Además, +20% de daño durante 5 minutos',{g:250,m:{madera:10}},1],['chest','Cofre de materiales','Guarda tus materiales en casa',{g:60,m:{madera:8,hierro:2}},0],['rack','Armero','Guarda hasta 12 armas y armaduras',{g:120,m:{madera:8,hierro:4}},0],['rug','Alfombra','Decoración',{g:40},0],['plant','Planta','Decoración',{g:25},0],['table','Mesa y sillas','Decoración',{g:60,m:{madera:5}},0],['fire','Chimenea','Decoración',{g:150,m:{piedra:10}},1],['banner','Estandarte','Decoración',{g:90},1],['trophy','Trofeo de ogro','Decoración',{g:200,m:{cuero:1}},2]];
+const UP=[{g:250,m:{madera:25,piedra:15}},{g:500,m:{madera:40,piedra:30,hierro:10}}];
+const pan=el('div',null,'fp');pan.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:80vh;z-index:22;background:#0a0e1a;text-align:left';pan.hidden=true;document.body.append(pan);
+let casaAt=null;
+const shut=()=>{pan.hidden=true;casaAt=null},close0=closeDlg;closeDlg=()=>{close0();shut()};
+function room(){const c=document.createElement('canvas'),h=H(),W=220+h.lv*70,old=x;c.width=W;c.height=170;c.style.cssText='display:block;margin:auto;flex:none;max-width:100%';x=c.getContext('2d');
+const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};r(0,0,W,60,'#8a6a48');for(let i=60;i<170;i+=14)r(0,i,W,13,'#a9825a');const I=h.it;
+if(I.rug){oval(110,125,55,24,'#8a2f3a');oval(110,125,40,16,'#d9a04a')}
+if(I.bed||I.bed2){r(12,55,52,82,'#5a3416');r(16,60,44,74,I.bed2?'#7a3a8a':'#3a6aa8');r(20,64,36,18,'#f4efe0');if(I.bed2){r(10,25,4,112,'#e8b84b');r(62,25,4,112,'#e8b84b');r(10,22,56,10,'#7a2f3a')}}
+if(I.chest){r(80,48,36,24,'#7a4a22');r(80,57,36,3,'#e8b84b')}
+if(I.rack){r(128,18,50,48,'#3f2813');for(let i=0;i<3;i++){line('#d0e2ff',4,138+i*15,24,138+i*15,52);line('#e8b84b',3,133+i*15,52,143+i*15,52)}}
+if(I.plant){r(186,144,18,16,'#a8552f');oval(195,134,15,15,'#4a9a3a')}
+if(I.table){r(125,105,48,28,'#6b4326');r(112,112,11,16,'#8a5a30');r(175,112,11,16,'#8a5a30')}
+if(I.fire){r(226,20,50,48,'#77777f');r(236,38,30,30,'#1a1010');oval(251,58,9,11,'#ff7a2a');oval(251,61,5,6,'#ffd35a')}
+if(I.banner){poly('#a8432f',296,8,324,8,324,58,310,46,296,58);oval(310,24,7,7,'#e8b84b')}
+if(I.trophy){oval(325,110,16,14,'#7a9a5a');poly('#efe6cf',311,108,306,92,318,102);poly('#efe6cf',339,108,344,92,332,102);r(314,126,22,22,'#5a3416')}
+x=old;return c}
+function show(mode,at){casaAt=at;const h=H(),redo=()=>{store();show(mode,at)};pan.hidden=false;const L=[el('div',mode==='shop'?'Tienda del hogar':'Tu casa','ptitle'),el('div','Oro: '+(save.gold|0),'stat')];
+if(mode==='shop'){if(!h.on)L.push(el('div','Primero necesitas una casa. Habla con Gil, al noroeste del ayuntamiento.','infobox'));
+else{for(const[id,n,d,c,lv]of GOODS)L.push(row(n,d+'. '+cost(c)+(h.lv<lv?'. Requiere ampliación '+lv:''),'#e8b84b',btn(h.it[id]?'Comprado':'Comprar',()=>{pay(c);h.it[id]=1;redo()},h.it[id]||h.lv<lv||!has(c))));
+if(h.lv<2){const c=UP[h.lv];L.push(row('Ampliar la casa ('+(h.lv+1)+'/2)',cost(c),'#7fe08a',btn('Ampliar',()=>{pay(c);h.lv++;redo()},!has(c))))}}}
+else{L.push(room());if(h.it.bed||h.it.bed2)L.push(btn('Dormir',()=>{me.hp=maxHp();if(h.it.bed2)setB('dm',300000,1.2);say(h.it.bed2?'Descansas de maravilla: vida llena y +20% de daño':'Has descansado: vida llena');shut()}));else L.push(el('div','La casa está vacía. Compra una cama a Marta, en el mercado.','infobox'));
+if(h.it.chest){L.push(el('div','Cofre de materiales','sec'));for(const k in MN){const a=save.mat[k]|0,b=h.st[k]|0;if(a||b)L.push(row(MN[k],'Mochila '+a+', cofre '+b,MC[k],btn('Guardar',()=>{h.st[k]=a+b;save.mat[k]=0;redo()},!a),btn('Sacar',()=>{save.mat[k]=a+b;h.st[k]=0;redo()},!b)))}}
+if(h.it.rack){L.push(el('div','Armero '+h.arm.length+'/12','sec'));h.arm.forEach((it,i)=>L.push(row(iname(it),'En el armero',RC[it.r],btn('Sacar',()=>{save.bag.push(...h.arm.splice(i,1));redo()},save.bag.length>=20))));save.bag.forEach((it,i)=>L.push(row(iname(it),'En la mochila',RC[it.r],btn('Guardar',()=>{h.arm.push(...save.bag.splice(i,1));redo()},h.arm.length>=12))))}}
+L.push(btn('Cerrar',shut));pan.replaceChildren(...L)}
+const talk0=talkNpc;talkNpc=id=>{const h=H(),n=NPCS.find(q=>q.id===id);
+if(id==='marta')return show('shop',{x:me.x,y:me.y});if(id!=='gil')return talk0(id);
+if(h.on)return openDlg(n.n,n.col,['Tu casa ha quedado estupenda. Para amueblarla o ampliarla, ve a ver a Marta en el mercado.']);
+const need='Necesito '+cost(COST)+'.';
+if(!h.acc)return openDlg(n.n,n.col,['¿Quieres un hogar en Valdebruma? Ese solar está libre. '+need,'Hay madera y piedra por los campos y las afueras, y hierro cerca de la cripta.'],[['Aceptar misión',()=>{h.acc=1;store()}],['Ahora no',null]]);
+if(!has(COST))return openDlg(n.n,n.col,['Aún falta algo. '+need]);
+openDlg(n.n,n.col,['¡Lo tienes todo! ¿Levantamos la casa?'],[['Construir mi casa',()=>{pay(COST);h.on=1;gainXp(150);say('¡Ya tienes casa!')}],['Todavía no',null]])};
+const mark0=mark;mark=n=>n.id==='gil'?(H().on?'':!H().acc?'!':has(COST)?'?':''):mark0(n);
+const track0=trackerLines;trackerLines=()=>{const L=track0(),h=H();if(h.acc&&!h.on)L.push([has(COST)?'Vuelve con Gil para construir tu casa':'Casa: oro '+(save.gold|0)+'/300, madera '+(save.mat.madera|0)+'/20, piedra '+(save.mat.piedra|0)+'/15, hierro '+(save.mat.hierro|0)+'/5','#9fe08a']);return L};
+const near0=nearestInt;nearestInt=()=>H().on&&Math.hypot(me.x-DOOR.x,me.y-DOOR.y)<60?{k:'casa',id:0,...DOOR,lb:'Entrar en casa'}:near0();
+const hit0=hitInt;hitInt=(px,py)=>H().on&&Math.hypot(px-DOOR.x,py-DOOR.y+25)<50?{k:'casa',id:0,...DOOR}:hit0(px,py);
+const do0=doInteract;doInteract=h=>h&&h.k==='casa'?show('home',{x:me.x,y:me.y}):do0(h);
+function casaFrame(D,t){if(!me)return;if(casaAt&&Math.hypot(me.x-casaAt.x,me.y-casaAt.y)>60)shut();
+for(const n of NODES){if(t<n.at)continue;if(Math.hypot(me.x-n.x,me.y-n.y)<30){const q=n.id==='hierro'?2:3;save.mat[n.id]=(save.mat[n.id]|0)+q;n.at=t+60000;store();say('+'+q+' '+MN[n.id].toLowerCase());continue}
+D.push({y:n.y,f:()=>{oval(n.x,n.y+8,18,6,'#0006');artAt({k:'mat',id:n.id},n.x,n.y-4,1.3)}})}
+if(me.x>2250)D.push({y:PLOT.y+PLOT.h,f:()=>{if(H().on){PLOT.s=PLOT.s||bsprite(PLOT);x.drawImage(PLOT.s,PLOT.x-48,PLOT.y-PLOT.rh)}else{x.fillStyle='#8a6a45';x.fillRect(PLOT.x,PLOT.y,PLOT.w,PLOT.h);x.font='bold 13px system-ui';text('Solar en venta',PLOT.x+75,PLOT.y+55,'#ffe08a')}}})}
+</script>
+</body></html>
