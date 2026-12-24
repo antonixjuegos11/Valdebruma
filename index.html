@@ -603,9 +603,9 @@ init3();chars.length?menu():create();
 // --- Casa, materiales y tienda del hogar ---
 Object.assign(MN,{madera:'Madera',piedra:'Piedra',hierro:'Hierro'});Object.assign(MC,{madera:'#c08a50',piedra:'#aab0b8',hierro:'#d98c6a'});Object.assign(MP,{madera:3,piedra:3,hierro:8});
 const H=()=>save.hm||(save.hm={acc:0,on:0,lv:0,it:{},st:{},arm:[]});
-const PLOT={k:'house',x:2820,y:110,w:150,h:100,rh:64,c:'#d9c59a',rc:'#4a6b8a'},DOOR={x:2895,y:232},COST={g:300,m:{madera:20,piedra:15,hierro:5}};
+const PLOT={k:'house',x:3855,y:975,w:150,h:100,rh:64,c:'#d9c59a',rc:'#4a6b8a'},DOOR={x:3930,y:1096},COST={g:300,m:{madera:20,piedra:15,hierro:5}};
 SOL.push([PLOT.x,PLOT.y,PLOT.w,PLOT.h]);
-NP('gil','Gil el constructor',[[3000,262]],['#b8742a','#d9a578','#5a3a22',0],{col:'#ffd35a'});
+NP('gil','Gil el constructor',[[3835,1105]],['#b8742a','#d9a578','#5a3a22',0],{col:'#ffd35a'});
 NP('marta','Marta la carpintera',[[3060,905]],['#2f7a80','#f0c49a','#8a3a1a',1],{col:'#ffd35a'});
 const NODES=[['madera',[[300,450],[120,700],[400,950],[700,120],[950,300],[2380,1110],[2380,90],[3600,70]]],['piedra',[[800,650],[1300,200],[1200,600],[600,850],[2760,1110],[4040,90]]],['hierro',[[1330,900],[1100,150],[1600,300],[1700,830],[2040,260]]]].flatMap(([id,l])=>l.map(([px,py])=>({id,x:px,y:py,at:0})));
 const art0=art;art=d=>{const i=d.id;if(i==='madera'){for(const[a,b]of[[-6,6],[7,6],[0,-4]]){oval(a,b,8,8,'#6b4326');oval(a,b,5.5,5.5,'#d8a86a');oval(a,b,2,2,'#a8743f')}}else if(i==='piedra'){poly('#7d848e',-14,9,-9,-6,2,-11,13,-2,14,9);poly('#b9c0c9',-9,-6,2,-11,4,0,-6,2)}else if(i==='hierro'){poly('#4f4a52',-14,9,-8,-8,5,-11,14,9);for(const[a,b]of[[-4,0],[4,-4],[6,5]])oval(a,b,3,2.6,'#e59a70')}else art0(d)};
@@ -618,7 +618,7 @@ const UP=[{g:250,m:{madera:25,piedra:15}},{g:500,m:{madera:40,piedra:30,hierro:1
 const pan=el('div',null,'fp');pan.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:80vh;z-index:22;background:#0a0e1a;text-align:left';pan.hidden=true;document.body.append(pan);
 let casaAt=null;
 const shut=()=>{pan.hidden=true;casaAt=null},close0=closeDlg;closeDlg=()=>{close0();shut()};
-function room(){const c=document.createElement('canvas'),h=H(),W=220+h.lv*70,old=x;c.width=W;c.height=170;c.style.cssText='display:block;margin:auto;flex:none;max-width:100%';x=c.getContext('2d');
+function casaRoom(){const c=document.createElement('canvas'),h=H(),W=220+h.lv*70,old=x;c.width=W;c.height=170;c.style.cssText='display:block;margin:auto;flex:none;max-width:100%';x=c.getContext('2d');
 const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};r(0,0,W,60,'#8a6a48');for(let i=60;i<170;i+=14)r(0,i,W,13,'#a9825a');const I=h.it;
 if(I.rug){oval(110,125,55,24,'#8a2f3a');oval(110,125,40,16,'#d9a04a')}
 if(I.bed||I.bed2){r(12,55,52,82,'#5a3416');r(16,60,44,74,I.bed2?'#7a3a8a':'#3a6aa8');r(20,64,36,18,'#f4efe0');if(I.bed2){r(10,25,4,112,'#e8b84b');r(62,25,4,112,'#e8b84b');r(10,22,56,10,'#7a2f3a')}}
@@ -631,10 +631,10 @@ if(I.banner){poly('#a8432f',296,8,324,8,324,58,310,46,296,58);oval(310,24,7,7,'#
 if(I.trophy){oval(325,110,16,14,'#7a9a5a');poly('#efe6cf',311,108,306,92,318,102);poly('#efe6cf',339,108,344,92,332,102);r(314,126,22,22,'#5a3416')}
 x=old;return c}
 function show(mode,at){casaAt=at;const h=H(),redo=()=>{store();show(mode,at)};pan.hidden=false;const L=[el('div',mode==='shop'?'Tienda del hogar':'Tu casa','ptitle'),el('div','Oro: '+(save.gold|0),'stat')];
-if(mode==='shop'){if(!h.on)L.push(el('div','Primero necesitas una casa. Habla con Gil, al noroeste del ayuntamiento.','infobox'));
+if(mode==='shop'){if(!h.on)L.push(el('div','Primero necesitas una casa. Habla con Gil, en el solar del sureste del poblado.','infobox'));
 else{for(const[id,n,d,c,lv]of GOODS)L.push(row(n,d+'. '+cost(c)+(h.lv<lv?'. Requiere ampliación '+lv:''),'#e8b84b',btn(h.it[id]?'Comprado':'Comprar',()=>{pay(c);h.it[id]=1;redo()},h.it[id]||h.lv<lv||!has(c))));
 if(h.lv<2){const c=UP[h.lv];L.push(row('Ampliar la casa ('+(h.lv+1)+'/2)',cost(c),'#7fe08a',btn('Ampliar',()=>{pay(c);h.lv++;redo()},!has(c))))}}}
-else{L.push(room());if(h.it.bed||h.it.bed2)L.push(btn('Dormir',()=>{me.hp=maxHp();if(h.it.bed2)setB('dm',300000,1.2);say(h.it.bed2?'Descansas de maravilla: vida llena y +20% de daño':'Has descansado: vida llena');shut()}));else L.push(el('div','La casa está vacía. Compra una cama a Marta, en el mercado.','infobox'));
+else{L.push(casaRoom());if(h.it.bed||h.it.bed2)L.push(btn('Dormir',()=>{me.hp=maxHp();if(h.it.bed2)setB('dm',300000,1.2);say(h.it.bed2?'Descansas de maravilla: vida llena y +20% de daño':'Has descansado: vida llena');shut()}));else L.push(el('div','La casa está vacía. Compra una cama a Marta, en el mercado.','infobox'));
 if(h.it.chest){L.push(el('div','Cofre de materiales','sec'));for(const k in MN){const a=save.mat[k]|0,b=h.st[k]|0;if(a||b)L.push(row(MN[k],'Mochila '+a+', cofre '+b,MC[k],btn('Guardar',()=>{h.st[k]=a+b;save.mat[k]=0;redo()},!a),btn('Sacar',()=>{save.mat[k]=a+b;h.st[k]=0;redo()},!b)))}}
 if(h.it.rack){L.push(el('div','Armero '+h.arm.length+'/12','sec'));h.arm.forEach((it,i)=>L.push(row(iname(it),'En el armero',RC[it.r],btn('Sacar',()=>{save.bag.push(...h.arm.splice(i,1));redo()},save.bag.length>=20))));save.bag.forEach((it,i)=>L.push(row(iname(it),'En la mochila',RC[it.r],btn('Guardar',()=>{h.arm.push(...save.bag.splice(i,1));redo()},h.arm.length>=12))))}}
 L.push(btn('Cerrar',shut));pan.replaceChildren(...L)}
