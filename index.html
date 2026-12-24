@@ -51,6 +51,13 @@ background:radial-gradient(ellipse at 45% 88%,#1ec9d655,#0000 38%),radial-gradie
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}.chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:1px 6px;border-radius:10px;background:#0008}.chip.ok{color:#8be08b}.chip.bad{color:#ff8a8a}.hint{color:#b8b098;text-align:center;padding:10px}
 #dlg{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(680px,94vw);z-index:21;text-align:left}#dlg[hidden]{display:none}
 #dn{text-align:left;font-size:22px}#dt{font-size:15px;line-height:1.45;min-height:46px;color:#f1e6c8}.fp>#db{flex-direction:row;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#edit{overflow:auto;padding-right:4px;gap:6px}.lab{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c8b27a;margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 3px;background:linear-gradient(#2a2f3d,#151922);color:#e8dcc0;border:1px solid #4a4030;border-radius:4px;box-shadow:none;font:600 13px system-ui;cursor:pointer;min-width:0}
+.opt small{font-weight:400;font-size:10px;color:#9a9480}.opt:hover{filter:brightness(1.25)}.opt.on{background:linear-gradient(#b99a2f,#7a6420);border-color:#ffd35a;color:#fff}.opt.on small{color:#fff3c8}
+.sws{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sw{width:24px;height:24px;border-radius:50%;border:2px solid #0008;padding:0;box-shadow:none;cursor:pointer;flex:none}.sw.on{outline:2px solid #ffd35a;outline-offset:1px}
+#menu .sws input[type=color]{width:28px;height:28px;padding:0;border:2px solid #4a4030;border-radius:50%;background:none;flex:none}
+.infobox{font-size:12px;line-height:1.35;color:#d8cfb8;background:#0007;border-left:3px solid #e8b84b;padding:6px 8px;border-radius:3px}
 </style></head><body>
 <header><h1>Valdebruma</h1><span id="hud"></span><button onclick="location.reload()">Menú</button><div id="q" style="width:100%;color:#ffe08a"></div></header>
 <canvas id="c"></canvas>
@@ -61,11 +68,16 @@ background:radial-gradient(ellipse at 45% 88%,#1ec9d655,#0000 38%),radial-gradie
 <div class="gt"><div class="ttl">Valdebruma</div><div class="sub">Aventura de fantasía para jugar con colegas</div></div>
 <div class="fp gl"><div id="news" class="news"><div class="ptitle">Novedades</div>
 <p><b>Cripta del Señor</b>Nueva mazmorra con jefe final</p><p><b>Habilidades</b>Especial y apoyo para cada clase</p><p><b>Misiones y botín</b>Encargos de la aldea y equipo</p><p class="dim">Más por venir…</p></div>
-<div id="edit" hidden><div class="ptitle">Personalizar</div><input id="name" maxlength="14" placeholder="Nombre"><select id="cls" hidden><option value="0">Guerrero</option><option value="1">Mago</option><option value="2">Arquero</option><option value="3">Clérigo</option><option value="4">Pícaro</option><option value="5">Brujo</option></select>
-<div class="row"><button class="red" data-k="0">Guerrero</button><button class="red" data-k="1">Mago</button><button class="red" data-k="2">Arquero</button><button class="red" data-k="3">Clérigo</button><button class="red" data-k="4">Pícaro</button><button class="red" data-k="5">Brujo</button></div>
-<div class="row"><button class="red" data-r="0">Humano</button><button class="red" data-r="1">Elfo</button><button class="red" data-r="2">Enano</button><button class="red" data-r="3">Orco</button></div><div id="cinfo" class="hint" style="font-size:12px;padding:2px"></div>
-<div class="row"><button class="red" data-h="0">Corto</button><button class="red" data-h="1">Largo</button><button class="red" data-h="2">Pinchos</button><button class="red" data-h="3">Rapado</button></div>
-<div class="row">Ropa<input type="color" id="col" value="#d9603b">Piel<input type="color" id="skin" value="#f0c49a">Pelo<input type="color" id="hair" value="#5a3a22"></div>
+<div id="edit" hidden><div class="ptitle">Personalizar</div>
+<div class="lab">Nombre</div><input id="name" maxlength="14" placeholder="Nombre">
+<select id="cls" hidden><option value="0">Guerrero</option><option value="1">Mago</option><option value="2">Arquero</option><option value="3">Clérigo</option><option value="4">Pícaro</option><option value="5">Brujo</option></select>
+<div class="lab">Raza</div><div class="grid4"><button class="opt" data-r="0"><b>Humano</b><small>Más XP</small></button><button class="opt" data-r="1"><b>Elfo</b><small>Veloz</small></button><button class="opt" data-r="2"><b>Enano</b><small>Resistente</small></button><button class="opt" data-r="3"><b>Orco</b><small>Fuerte</small></button></div>
+<div class="lab">Clase</div><div class="grid3"><button class="opt" data-k="0"><b>Guerrero</b><small>Tanque</small></button><button class="opt" data-k="1"><b>Mago</b><small>Daño en área</small></button><button class="opt" data-k="2"><b>Arquero</b><small>A distancia</small></button><button class="opt" data-k="3"><b>Clérigo</b><small>Sanador</small></button><button class="opt" data-k="4"><b>Pícaro</b><small>Asesino</small></button><button class="opt" data-k="5"><b>Brujo</b><small>Drenaje</small></button></div>
+<div id="cinfo" class="infobox"></div>
+<div class="lab">Peinado</div><div class="grid4"><button class="opt" data-h="0"><b>Corto</b></button><button class="opt" data-h="1"><b>Largo</b></button><button class="opt" data-h="2"><b>Pinchos</b></button><button class="opt" data-h="3"><b>Rapado</b></button></div>
+<div class="lab">Ropa</div><div class="sws" id="swc"><input type="color" id="col" value="#d9603b"></div>
+<div class="lab">Piel</div><div class="sws" id="sws"><input type="color" id="skin" value="#f0c49a"></div>
+<div class="lab">Pelo</div><div class="sws" id="swh"><input type="color" id="hair" value="#5a3a22"></div>
 <button class="red" id="done">Listo</button></div></div>
 <div class="cen"><canvas id="pv" width="420" height="520"></canvas><canvas id="pv3"></canvas><div id="cname"></div></div>
 <div class="fp gr"><div class="ptitle">Tus héroes</div><div id="list"></div><button class="red" id="new">Crear un nuevo personaje</button></div>
@@ -237,10 +249,10 @@ hero(210,320,+$('cls').value,'',1,null,'',[$('col').value,$('skin').value,$('hai
 
 function menu(){$('list').replaceChildren(...chars.map((c,i)=>{const b=document.createElement('button');b.className='ch'+(i===sel?' on':'');const n=document.createElement('b');n.textContent=c.name;const d=document.createElement('small');d.textContent='Nivel '+(1+Math.floor(Math.sqrt(c.xp/60)))+' '+RACES[c.r|0].n+' '+CL[c.c].n;b.append(n,d);b.onclick=()=>{sel=i;menu()};return b}));
 const c=chars[sel];if(c){$('name').value=c.name;$('cls').value=c.c;$('col').value=c.col;$('skin').value=c.skin;$('hair').value=c.hair}
-document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===+$('cls').value));document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('on',+b.dataset.h===(c.hs|0)));document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===(c.r|0)));$('cinfo').textContent=CINFO[c.c]+' · '+RINFO[c.r|0];$('del').textContent='Eliminar personaje'}
+document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===+$('cls').value));document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('on',+b.dataset.h===(c.hs|0)));document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===(c.r|0)));$('cinfo').textContent=CINFO[c.c]+' · '+RINFO[c.r|0];document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.parentNode.querySelector('input').value.toLowerCase()===b.dataset.c));$('del').textContent='Eliminar personaje'}
 function showEdit(b){$('edit').hidden=!b;$('news').hidden=b}
 for(const id of['name','cls','col','skin','hair'])$(id).oninput=()=>{const c=chars[sel];if(c){c.name=$('name').value.trim()||c.name;c.c=+$('cls').value;for(const k of['col','skin','hair'])c[k]=$(k).value;store()}preview()};
-function create(){chars.push({name:'Héroe '+(chars.length+1),c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',hs:0,r:0,xp:0,q:0,qn:0,w:0,a:0});sel=chars.length-1;store();menu();showEdit(true)}
+function create(){chars.push({name:'Héroe '+(chars.length+1),c:0,col:'#d9603b',skin:'#f0c49a',hair:'#5a3a22',hs:0,r:0,xp:0,q:0,qn:0,w:0,a:0});sel=chars.length-1;store();menu()}
 $('new').onclick=create;$('pers').onclick=()=>showEdit($('edit').hidden);$('done').onclick=()=>showEdit(false);
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('cls').value=b.dataset.k;$('cls').oninput();menu()});
 document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{chars[sel].hs=+b.dataset.h;store();menu()});
@@ -571,7 +583,7 @@ for(const[px,py]of[[1520,220],[2080,220],[1520,880],[2080,880]])oval(px,py-24,6,
 for(const[px,py]of[[1300,990],[1535,550]]){oval(px,py,34,42,'#4b4458');oval(px,py+4,24,32,'#120d1c');oval(px,py+4,12+Math.sin(t/200)*3,18,'#8d5ad6')}
 oval(150,274,32,40,'#7a5a30');oval(150,278,22,30,'#1b2a1f');oval(150,278,10+Math.sin(t/220)*2,16,'#ffd35a');
 const B=ms[ms.length-1];if(B.left>0&&(AUTH?(slamAt>t&&slamAt-t<1500):t%6000>4500))oval(B.x,B.y,140,140,'#ff3b2a44');
-x.font='bold 13px Almendra,serif';text('Cripta',1300,935,'#d9c6ff');text('Salida',1535,495,'#d9c6ff');text('Aldea',150,222,'#ffe9a8');x.shadowColor='#000';x.shadowBlur=3;text('Campamento (aquí te curas)',150,58,'#fff1c4');x.shadowBlur=0;x.font='bold 12px system-ui';
+x.font='bold 13px Almendra,serif';text('Cripta',1300,935,'#d9c6ff');text('Salida',1535,495,'#d9c6ff');text('Aldea',150,222,'#ffe9a8');x.shadowColor='#000';x.shadowBlur=3;x.shadowBlur=0;x.font='bold 12px system-ui';
 const D=[];if(!V)for(const T of TREES)D.push({y:T[1]+12,f:()=>tree(T[0],T[1],T[2],t)});
 if(!V)for(const m of ms)if(m.left)D.push({y:m.y,f:()=>{beast(m,t);if(t-(hitT[m.i]||0)<110)oval(m.x,m.y,m.s,m.s,'#ffffff99');text(m.n,m.x,m.y-m.s-(m.s>=30?32:18));bar(m.x,m.y-m.s-(m.s>=30?28:14),m.s*2.4,m.left/m.hp,'#e0524a')}});
 for(const p of o){const q=p.presence;if(CL[q.c])D.push({y:q.y,f:()=>hero(q.x,q.y,q.c,String(q.n).slice(0,14),q.l|0,+q.h,String(q.m||'').slice(0,60),look({col:q.k?.[0],skin:q.k?.[1],hair:q.k?.[2],hs:q.k?.[3],r:q.k?.[4]}),mv(p.peer,q))})}
@@ -588,5 +600,9 @@ const g=x.createRadialGradient(cv.width/2,cv.height/2,150,cv.width/2,cv.height/2
 if(t-flash<260){x.fillStyle='rgba(190,0,0,'+(.3*(1-(t-flash)/260)).toFixed(2)+')';x.fillRect(0,0,cv.width,cv.height)}
 hud(t,ms,o);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+function buildSw(cid,iid,pal){const c=$(cid),inp=$(iid);for(const col of pal){const b=document.createElement('button');b.className='sw';b.style.background=col;b.dataset.c=col;b.title=col;b.onclick=()=>{inp.value=col;inp.oninput();menu()};c.insertBefore(b,inp)}}
+buildSw('swc','col',['#d9603b','#c0392b','#e8b84b','#6fbf5a','#3a7a5a','#4a6fd0','#7c5ad0','#b86bd0','#e8e0d0','#3a3a44']);
+buildSw('sws','skin',['#f3dcc4','#f0c49a','#e0b890','#d9a07a','#b87a52','#8a5a3a','#7fae5a','#6a9a8a']);
+buildSw('swh','hair',['#2a2a22','#5a3a22','#8a3a1a','#d9a84a','#e8e8e8','#c8c8ff','#d03a5a','#3a7a5a']);
 init3();chars.length?menu():create();
 </script></body></html>
