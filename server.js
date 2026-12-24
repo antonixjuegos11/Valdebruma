@@ -6,6 +6,7 @@ const wss=new WebSocketServer({server:web,maxPayload:4096});
 const MON=[];for(let i=0;i<10;i++)MON.push(i===9?{n:'Ogro de la bruma',hx:1050,hy:850,hp:600,atk:22,s:30}:{n:i%2?'Lobo':'Limo',hx:250+(i*347)%900,hy:150+(i*211)%700,hp:i%2?70:50,atk:i%2?9:6,s:16});
 [[1750,350],[1780,750],[1900,450],[1920,650]].forEach(([hx,hy])=>MON.push({n:'Esqueleto',hx,hy,hp:160,atk:14,s:16}));
 MON.push({n:'Señor de la cripta',hx:1990,hy:550,hp:1400,atk:26,s:34,resp:90000});
+for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[800,2000],[1500,1500],[350,2300],[1250,1850]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[1600,2400],[1950,2350],[700,2600],[1200,2500]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
@@ -15,7 +16,7 @@ ws.on('message',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!==
 if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
 ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');P.delete(ws);for(const q of S)delete q.c[ws.id]})});
 // Intercambios: el servidor guarda ambas ofertas y solo cierra el trato si los dos aceptan la misma versión
-const MATS=['gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
+const MATS=['veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
 const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
 const clean=o=>({gold:int(o&&o.gold,1e6),p:int(o&&o.p,99),mat:Object.fromEntries(MATS.map(k=>[k,int(o&&o.mat&&o.mat[k],9999)]).filter(e=>e[1])),
 items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(i.t==='w'||i.t==='a')).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2)}))});
@@ -46,8 +47,8 @@ const gx=best?best.x-m.hx-25:0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Mat
 q.x=m.hx+q.ox+Math.sin(now/1900+i)*25;q.y=m.hy+q.oy+Math.cos(now/2300+i*2)*20;
 for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||a.x>2250||Math.hypot(a.x-150,a.y-150)<120)continue;
 if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
-const sn=Math.floor(now/6000);if(sn!==slamN){slamN=sn;const b=S[S.length-1];if(b.al)ev.push({k:'slam',x:b.x,y:b.y})}},50);
-setInterval(()=>{const m=S.map(q=>[Math.round(q.x),Math.round(q.y),q.hp,q.al?1:0]),b=S[S.length-1],bt=b.al?6000-Date.now()%6000:0,e=ev;ev=[];
+const sn=Math.floor(now/6000);if(sn!==slamN){slamN=sn;const b=S[14];if(b.al)ev.push({k:'slam',x:b.x,y:b.y})}},50);
+setInterval(()=>{const m=S.map(q=>[Math.round(q.x),Math.round(q.y),q.hp,q.al?1:0]),b=S[14],bt=b.al?6000-Date.now()%6000:0,e=ev;ev=[];
 const all=[...P.values()].filter(p=>p.presence).map(p=>({peer:p.peer,presence:p.presence}));
 for(const [ws,p] of P)if(ws.readyState===1)ws.send(JSON.stringify({t:'s',p:all.filter(z=>z.peer!==p.peer),m,bt,ev:e}))},100);
 web.listen(process.env.PORT||3000,()=>console.log('Valdebruma en marcha'));
