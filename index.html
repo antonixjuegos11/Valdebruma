@@ -678,3 +678,57 @@ D.push({y:n.y,f:()=>{oval(n.x,n.y+8,18,6,'#0006');artAt({k:'mat',id:n.id},n.x,n.
 if(me.x>2250)D.push({y:PLOT.y+PLOT.h,f:()=>{if(H().on){PLOT.s=PLOT.s||bsprite(PLOT);x.drawImage(PLOT.s,PLOT.x-48,PLOT.y-PLOT.rh)}else{x.fillStyle='#8a6a45';x.fillRect(PLOT.x,PLOT.y,PLOT.w,PLOT.h);x.font='bold 13px system-ui';text('Solar en venta',PLOT.x+75,PLOT.y+55,'#ffe08a')}}})}
 </script>
 </body></html>
+<script>
+// --- Historia principal continua ---
+const end=STAGES.findIndex(s=>s.t==='end');{STAGES.length=end;STAGES[end-1].lines[2]='Descansa un momento. Esto no ha hecho más que empezar: cuando estés listo, ve a ver a Selene, la maga.'}
+const T=(npc,obj,...lines)=>({t:'talk',npc,obj,lines}),K=(n,k,obj)=>({t:'kill',n,k,obj}),G=(px,py,obj,text)=>({t:'go',x:px,y:py,obj,text}),
+C=(npc,obj,need,...lines)=>({t:'talk',npc,obj,need,lines,give(){for(const m in need)save.mat[m]-=need[m]}});
+STAGES.push(
+T('maga','Pregunta a Selene por la bruma','La bruma no es niebla: es un aliento. Algo respira bajo Valdebruma.','Quiero una muestra de dónde nace. Empieza por el extremo nordeste de los campos.'),
+G(1300,120,'Examina el nordeste de los campos','La hierba está helada y hay huellas de huesos que caminan hacia la cripta.'),
+K('Limo',8,'Recoge la bruma que se pega a los limos'),
+T('maga','Lleva la muestra a Selene','Esto es magia antigua. Elena dice que oye campanas por la noche; habla con ella.'),
+T('granjera','Habla con Elena sobre las campanas','Suenan desde el sur de los campos. Mis animales no quieren ni acercarse.'),
+G(700,1000,'Busca el origen de las campanas al sur','Encuentras una campana rota con el sello del pueblo. Alguien la enterró con prisas.'),
+K('Lobo',8,'Ahuyenta a la manada que guarda la campana'),
+T('alcalde','Enseña el sello al alcalde','Era la campana de la vigía. Mi abuelo decía que mantenía dormido al Señor de la cripta.','Hay que volver a fundirla. Brunilda sabrá cómo.'),
+C('herrera','Lleva hierro y piedra a Brunilda',{hierro:6,piedra:8},'Buen metal. Haré el molde, pero falta el badajo original.','Tomás compra de todo. Pregúntale.'),
+T('mercader','Pregunta a Tomás por el badajo','Lo vendí a un buhonero al que se comieron… bueno, al que visitó el Ogro.'),
+K('Ogro de la bruma',1,'Recupera el badajo del Ogro de la bruma'),
+C('herrera','Lleva madera a Brunilda para el yugo',{madera:15},'¡La campana está lista! Pero sin bendecir es solo ruido. Selene sabe el rito.'),
+T('maga','Pregunta a Selene por el rito','Necesito polvo de esqueleto y silencio. Ve primero a la entrada de la cripta.'),
+G(1600,550,'Acércate a la cripta','Una voz susurra tu nombre desde dentro. Sabe que vienes.'),
+K('Esqueleto',8,'Derrota a los guardianes de la cripta'),
+T('tabernero','Calma los nervios y escucha a Bruno','Un viejo soldado dejó dicho en mi taberna que hay un estandarte oculto junto al molino.'),
+G(2650,320,'Busca junto al molino','Bajo una losa está el estandarte de la antigua guardia.'),
+T('alcalde','Entrega el estandarte al alcalde','Con esto la gente volverá a creer. Reunamos provisiones para la guardia.'),
+C('granjera','Ayuda a Elena a reforzar la granja',{madera:20,piedra:10},'La empalizada aguantará. Los lobos vuelven, ¡y vienen muchos!'),
+K('Lobo',15,'Defiende la granja de Elena'),
+T('maga','Informa a Selene','La bruma se espesa: el Señor está despertando. Hay que atacar antes.'),
+G(2040,260,'Explora el fondo norte de la cripta','Hallas una inscripción: «Tres veces caerá quien fue rey antes de descansar».'),
+K('Señor de la cripta',1,'Primera caída: derrota al Señor de la cripta'),
+T('maga','Cuenta a Selene lo ocurrido','Se ha rehecho. Cada caída lo debilita, pero hay que cortar lo que lo alimenta.'),
+K('Limo',15,'Limpia los campos de la bruma viva'),
+K('Esqueleto',12,'Rompe su escolta de huesos'),
+C('herrera','Forja clavos de sellado con Brunilda',{hierro:12,piedra:20},'Clavos de sellado. Plántalos donde te diga el alcalde.'),
+T('alcalde','Pregunta al alcalde dónde sellar','Dos puntos: el rincón sudoeste de los campos y la boca de la cripta.'),
+G(120,1020,'Clava el primer sello al sudoeste','El suelo tiembla y la bruma retrocede.'),
+G(1750,550,'Clava el segundo sello en la cripta','Un rugido sacude las piedras.'),
+K('Señor de la cripta',1,'Segunda caída del Señor'),
+K('Ogro de la bruma',2,'El Ogro busca venganza: derrótalo dos veces'),
+T('tabernero','Descansa en la taberna','Bruno sirve una ronda. «La tercera vez es la buena», dice, sin mucha convicción.'),
+K('Esqueleto',20,'Abre paso hasta el trono'),
+K('Señor de la cripta',1,'Tercera caída: acaba con el rey'),
+T('alcalde','Anuncia la victoria al alcalde','¡La campana suena y la bruma se abre! Valdebruma te lo debe todo.','Pero Selene ha visto luces al otro lado de las colinas. Siempre hay algo más.'));
+STAGES.forEach((s,i)=>{if(i>=end)s.rw={xp:60+(i-end)*12,gold:30+(i-end)*5}});
+const BASE=STAGES.length,WHO=[['alcalde','el alcalde Olaf'],['maga','Selene'],['herrera','Brunilda'],['granjera','Elena'],['tabernero','Bruno']],FOE=[['Lobo',12],['Esqueleto',14],['Limo',16],['Ogro de la bruma',2],['Señor de la cripta',1]];
+// Tras la historia escrita, encargos encadenados sin final
+function fill(){while(STAGES.length<(save.st|0)+2){const n=STAGES.length-BASE,r=Math.floor(n/2),[f,k]=FOE[r%5],[w,wn]=WHO[r%5],q=k+Math.floor(r/5)*(k>2?4:1);
+const s=n%2?T(w,'Informa a '+wn,'Buen trabajo. Pero las colinas no descansan: ya hay otra amenaza.'):K(f,q,'Las colinas se agitan: derrota '+f);s.rw={xp:250+r*10,gold:100+r*5};STAGES.push(s)}}
+advance=st=>{if(st.give)st.give();const r=st.rw;if(r){gainXp(r.xp);save.gold+=r.gold;say('+'+r.xp+' XP, +'+r.gold+' oro')}save.st=(save.st|0)+1;save.sn=0;fill();store();zoneT=Date.now();zoneN='Nuevo objetivo';spark(me.x,me.y,'#ffd35a',16,200)};
+const talk1=talkNpc;talkNpc=id=>{fill();const s=STAGES[save.st|0];if(s&&s.need&&s.npc===id&&Object.entries(s.need).some(([m,n])=>(save.mat[m]|0)<n)){const n=NPCS.find(q=>q.id===id);return openDlg(n.n,n.col,['Aún te faltan materiales: '+Object.entries(s.need).map(([m,k])=>(save.mat[m]|0)+'/'+k+' '+MN[m].toLowerCase()).join(', ')+'.'])}talk1(id)};
+const track1=trackerLines;trackerLines=()=>{fill();const L=track1(),s=STAGES[save.st|0];if(s.need)L[0][0]+=' ('+Object.entries(s.need).map(([m,k])=>Math.min(save.mat[m]|0,k)+'/'+k+' '+MN[m].toLowerCase()).join(', ')+')';return L};
+const frame1=casaFrame;casaFrame=(D,t)=>{frame1(D,t);if(!me)return;fill();const s=STAGES[save.st|0];if(s.t!=='go')return;
+if(Math.hypot(me.x-s.x,me.y-s.y)<55){advance(s);openDlg('Descubrimiento','#ffd35a',[s.text]);return}
+D.push({y:s.y,f:()=>{oval(s.x,s.y,26+Math.sin(t/250)*5,11,'#ffd35a55');x.font='bold 22px system-ui';text('◆',s.x,s.y-22-Math.sin(t/300)*5,'#ffd35a')}})};
+</script>
