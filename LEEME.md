@@ -1,10 +1,18 @@
-# Valdebruma · El juramento de la aurora
+# Valdebruma · Crónicas de Arenalba
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. El registro de jefes para la montura empieza con esta versión.
+
+## El atlas y la nueva ciudad
+
+Pulsa **M** para ver el mundo. Acerca o aleja con la rueda, los botones o dos dedos. Arrastra para recorrer el mapa y elige una misión en la lista lateral. Al cerrar el atlas, la brújula te indica el rumbo. La selección se guarda por personaje. En línea el mundo sigue activo mientras consultas el mapa.
+
+Para llegar a Arenalba, sal por la puerta este de Valdebruma, atraviesa el paso del sur de los campos y sigue hacia el sur desde el oasis. Cruza el arco del desierto. Desde la fuente de la ciudad, camina al norte y busca a Nura a la izquierda de la escalinata. **La séptima acequia** y **La ciudad sin agua** se pueden avanzar en paralelo.
+
+El manual completo se incluye en PDF y en Word. Las soluciones y finales comienzan en la página 6.
 
 ## Tu primera travesía
 

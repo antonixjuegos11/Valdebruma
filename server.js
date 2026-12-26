@@ -52,7 +52,7 @@ let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.h
 const gx=best?best.x-m.hx-(m.s>=30?65:25):0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Math.hypot(dx,dy),st=Math.min(l,70*dt);if(l){q.ox+=dx/l*st;q.oy+=dy/l*st}
 q.x=m.hx+q.ox+Math.sin(now/1900+i)*25;q.y=m.hy+q.oy+Math.cos(now/2300+i*2)*20;
 for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||a.x>2250||Math.hypot(a.x-150,a.y-150)<120)continue;
-if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
+if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',i,d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
 const sn=Math.floor(now/6000);if(sn!==slamN){slamN=sn;const b=S[14];if(b.al)ev.push({k:'slam',x:b.x,y:b.y})}},50);
 setInterval(()=>{const m=S.map(q=>[Math.round(q.x),Math.round(q.y),q.hp,q.al?1:0]),b=S[14],bt=b.al?6000-Date.now()%6000:0,e=ev;ev=[];
 const all=[...P.values()].filter(p=>p.presence).map(p=>({peer:p.peer,presence:p.presence}));
