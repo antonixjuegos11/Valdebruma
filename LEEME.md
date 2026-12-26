@@ -1,12 +1,20 @@
-# Valdebruma · Crónicas de Arenalba
+# Valdebruma · Islas del Vendaval
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
-Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. El registro de jefes para la montura empieza con esta versión.
+Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. La nueva curva y las misiones pendientes pueden reducir el nivel visible.
 
-## El atlas y la nueva ciudad
+## Islas del Vendaval
+
+Habla con Vega al este de la fuente y pulsa E para volar. En las islas busca a Mael para empezar La última baliza. Sira y Joel ofrecen misiones para conseguir la manta celeste y el alazán de cobre. Para volver, habla con Vega en el muelle o en el refugio de Nácar.
+
+Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15 y 19. El máximo final es 22. Cada 20 XP sobrantes se convierten en 1 de oro. La página 16 del manual detalla los requisitos.
+
+Desde Equipo y oficios puedes comparar y templar piezas, comprar por lotes, preparar la construcción de tu casa y localizar recursos. Prueba **G** en la zona verde al recoger madera, piedra o hierro. Consulta las páginas 17 a 20 para los costes, rutas y soluciones.
+
+## El atlas y Arenalba
 
 Pulsa **M** para ver el mundo. Acerca o aleja con la rueda, los botones o dos dedos. Arrastra para recorrer el mapa y elige una misión en la lista lateral. Al cerrar el atlas, la brújula te indica el rumbo. La selección se guarda por personaje. En línea el mundo sigue activo mientras consultas el mapa.
 
@@ -16,7 +24,7 @@ El manual completo se incluye en PDF y en Word. Las soluciones y finales comienz
 
 ## Tu primera travesía
 
-Desde la aldea, pulsa **Norte (N) → Partir al valle**. Busca a Iria junto al refugio. El nivel 8 es una recomendación para empezar a desafiar a los jefes. Lleva pociones, equipo y algún compañero para la última batalla.
+En la plaza, busca a Vega al este de la fuente y pulsa **E → Valle de Nácar**. Busca a Iria junto al refugio. El nivel 8 es una recomendación para empezar a desafiar a los jefes. Lleva pociones, equipo y algún compañero para la última batalla.
 
 - **WASD, flechas o clic** para moverte. **E** para interactuar. **N** para ver el capítulo, leer los requisitos de las monturas o volver al pueblo desde el refugio.
 - **1** para atacar, **2** para el especial, **3** para apoyo, **4** para poción y **R** para el poder racial.
@@ -24,7 +32,7 @@ Desde la aldea, pulsa **Norte (N) → Partir al valle**. Busca a Iria junto al r
 - **J** abre los encargos anteriores. **I** abre el inventario. **H** monta o desmonta. El botón **Montura** permite cambiar de criatura y repartir puntos.
 - En el minimapa del valle, el refugio verde recupera vida. Los puntos celestes señalan recuerdos, el blanco marca la carrera y el dorado indica el objetivo. Los dos puentes permiten cruzar el río.
 
-## Las tres riendas
+## Las tres riendas del norte
 
 El ciervo de alba se consigue en la carrera de 16 segundos. Para el lince de nieve lee las tres piedras con E. En el telar, elige con cuidado. Tu decisión fija el desenlace, la bonificación permanente del personaje y el equipo que recibes.
 

@@ -13,6 +13,11 @@ for(const [n,hx,Y,hp,atk,s,xp,c,per] of [
  ...[[615,1210],[850,830],[260,870],[1420,1270],[1950,970],[1720,1850]].map(([a,b])=>['Lince boreal',a,b,185,12,20,90,'#dae9fa',28000]),
  ...[[480,220],[890,1700],[1480,780],[1950,1450],[1420,280]].map(([a,b])=>['Custodio hueco',a,b,350,18,24,150,'#6997ab',36000])
 ])MON.push({n,hx,hy:Y-2600,hp,atk,s,xp,c,per,resp:per});
+for(const [n,hp,atk,s,xp,c,arr,per] of [
+ ['Cangrejo de cobre',480,25,22,148,'#e88d55',[[620,5170],[400,4640],[1050,5060],[1310,4610],[1830,5230]],31000],
+ ['Centinela del rayo',850,32,25,280,'#42d3c8',[[830,4400],[1310,5320],[1740,4850]],42000],
+ ['Orvén, el ojo del vendaval',5600,39,52,2400,'#83ecf6',[[1800,4440]],85000]
+])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
@@ -25,7 +30,7 @@ ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');P.delete(ws
 const MATS=['veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
 const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
 const clean=o=>({gold:int(o&&o.gold,1e6),p:int(o&&o.p,99),mat:Object.fromEntries(MATS.map(k=>[k,int(o&&o.mat&&o.mat[k],9999)]).filter(e=>e[1])),
-items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(i.t==='w'||i.t==='a')).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2)}))});
+items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(i.t==='w'||i.t==='a')).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2),tier:int(i.tier,5)}))});
 const tx=(ws,o)=>{if(ws.readyState===1)ws.send(JSON.stringify({t:'tr',...o}))};
 const nom=ws=>String(P.get(ws)?.presence?.n||'Jugador').slice(0,14);
 const cerca=(a,b)=>{const x=P.get(a)?.presence,y=P.get(b)?.presence;return ok(x)&&ok(y)&&Math.hypot(x.x-y.x,x.y-y.y)<200};
