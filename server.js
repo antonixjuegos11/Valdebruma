@@ -7,6 +7,12 @@ const MON=[];for(let i=0;i<10;i++)MON.push(i===9?{n:'Ogro de la bruma',hx:1050,h
 [[1750,350],[1780,750],[1900,450],[1920,650]].forEach(([hx,hy])=>MON.push({n:'Esqueleto',hx,hy,hp:160,atk:14,s:16}));
 MON.push({n:'Señor de la cripta',hx:1990,hy:550,hp:1400,atk:26,s:34,resp:90000});
 for(const[n,hp,atk,s,xp,c,pts,per]of[['Escorpión',220,18,18,70,'#a8432f',[[500,1700],[150,1500],[1900,1700],[300,2100],[450,2050],[1650,1700],[350,2300],[1300,1750]]],['Momia',320,22,18,110,'#d8cfa8',[[1800,2000],[500,2650],[1750,1850],[1800,2200],[1950,2350],[600,2900],[1150,2950]]],['Gusano de arena',600,28,26,220,'#c98a4a',[[350,2950],[1400,3150],[1000,3000],[1900,1500]]],['Faraón',3000,34,40,1200,'#e8b84b',[[1800,3000]],120000]])for(const[hx,hy]of pts)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+for(const [n,hx,Y,hp,atk,s,xp,c,per] of [
+ ['Vigía de escarcha',580,480,1800,16,42,780,'#80e7ff',55000],
+ ['Nácar, la devoraluces',1750,460,3800,25,48,1650,'#ffb070',90000],
+ ...[[615,1210],[850,830],[260,870],[1420,1270],[1950,970],[1720,1850]].map(([a,b])=>['Lince boreal',a,b,185,12,20,90,'#dae9fa',28000]),
+ ...[[480,220],[890,1700],[1480,780],[1950,1450],[1420,280]].map(([a,b])=>['Custodio hueco',a,b,350,18,24,150,'#6997ab',36000])
+])MON.push({n,hx,hy:Y-2600,hp,atk,s,xp,c,per,resp:per});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
@@ -43,7 +49,7 @@ setInterval(()=>{const now=Date.now(),dt=.05,PL=[...P.values()].filter(p=>ok(p.p
 for(let i=0;i<S.length;i++){const q=S[i],m=MON[i];
 if(!q.al){if(now>=q.rt){q.al=true;q.hp=m.hp;q.ox=q.oy=0;q.c={}}continue}
 let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.hx,a.y-m.hy);if(a.x>2250||Math.hypot(a.x-150,a.y-150)<=170)continue;const d=dh-(a.sh?500:0);if(dh<240&&d<bd){bd=d;best=a}}
-const gx=best?best.x-m.hx-25:0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Math.hypot(dx,dy),st=Math.min(l,70*dt);if(l){q.ox+=dx/l*st;q.oy+=dy/l*st}
+const gx=best?best.x-m.hx-(m.s>=30?65:25):0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Math.hypot(dx,dy),st=Math.min(l,70*dt);if(l){q.ox+=dx/l*st;q.oy+=dy/l*st}
 q.x=m.hx+q.ox+Math.sin(now/1900+i)*25;q.y=m.hy+q.oy+Math.cos(now/2300+i*2)*20;
 for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||a.x>2250||Math.hypot(a.x-150,a.y-150)<120)continue;
 if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
