@@ -18,6 +18,10 @@ for(const [n,hp,atk,s,xp,c,arr,per] of [
  ['Centinela del rayo',850,32,25,280,'#42d3c8',[[830,4400],[1310,5320],[1740,4850]],42000],
  ['Orvén, el ojo del vendaval',5600,39,52,2400,'#83ecf6',[[1800,4440]],85000]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+for(const [n,hp,atk,s,xp,c,arr] of [
+ ['Ciervo espectral',195,16,19,90,'#93eddb',[[805,-408],[1210,-190],[1870,-340]]],
+ ['Escarabajo solar',450,22,22,176,'#ffc251',[[740,3840],[1080,3540],[1760,3790]]]
+])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per:31000,resp:31000});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);

@@ -1,10 +1,20 @@
-# Valdebruma · Islas del Vendaval
+# Valdebruma · Los caminos del eco
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
-Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. La nueva curva y las misiones pendientes pueden reducir el nivel visible.
+Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
+
+## Los caminos del eco
+
+La historia de la campana termina al entregar la victoria a Olaf. Si ya la completaste, busca a Mara junto al lago de Valdebruma. En M puedes seleccionar El bronce que canta. Las patrullas posteriores y las cacerías quedan como encargos opcionales en J. Se conserva el progreso anterior al pausarlos.
+
+Para ir a Nácar a pie, toma el camino al norte de los campos, por la parte occidental. Desde el desierto, busca los faroles en el borde suroeste y atraviesa las salinas hasta el Vendaval. Ona y Biel tienen dos encargos que te llevarán por varias regiones.
+
+Personalizar incluye dos clases y dos razas nuevas. El nigromante invoca tres sombras con 2 y recupera vida con 3. El lancero usa Barrido y Guardia del alba. Pulsa R para activar el talento racial. El nuevo establo permite comparar y entrenar tus monturas y elegir la activa.
+
+Las páginas 21 a 23 de la guía incluyen las nuevas habilidades, las rutas y las misiones.
 
 ## Islas del Vendaval
 
@@ -29,7 +39,7 @@ En la plaza, busca a Vega al este de la fuente y pulsa **E → Valle de Nácar**
 - **WASD, flechas o clic** para moverte. **E** para interactuar. **N** para ver el capítulo, leer los requisitos de las monturas o volver al pueblo desde el refugio.
 - **1** para atacar, **2** para el especial, **3** para apoyo, **4** para poción y **R** para el poder racial.
 - Pulsa **Mayús** con una dirección en los últimos 0,42 segundos de un ataque marcado del jefe, a una distancia máxima de 340 unidades. Tienes 3,5 segundos para aprovechar el 70 % extra de daño del próximo ataque manual o automático de tu héroe.
-- **J** abre los encargos anteriores. **I** abre el inventario. **H** monta o desmonta. El botón **Montura** permite cambiar de criatura y repartir puntos.
+- **J** abre los encargos anteriores. **I** abre el inventario. **H** monta o desmonta. El botón **Establo** permite cambiar de criatura y repartir puntos.
 - En el minimapa del valle, el refugio verde recupera vida. Los puntos celestes señalan recuerdos, el blanco marca la carrera y el dorado indica el objetivo. Los dos puentes permiten cruzar el río.
 
 ## Las tres riendas del norte
