@@ -22,7 +22,7 @@ for(const [n,hp,atk,s,xp,c,arr] of [
  ['Ciervo espectral',195,16,19,90,'#93eddb',[[805,-408],[1210,-190],[1870,-340]]],
  ['Escarabajo solar',450,22,22,176,'#ffc251',[[740,3840],[1080,3540],[1760,3790]]]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per:31000,resp:31000});
-const eastTowns=[[8870,550,'Sotoluz'],[10200,1650,'Cumbre de Cobre'],[9200,2750,'Puerto Vela'],[13250,550,'Lunaclara']];
+const eastTowns=[[8870,550,'Sotoluz'],[10200,1650,'Cumbre de Cobre'],[9200,2750,'Puerto Vela'],[13250,550,'Lunaclara'],[16100,550,'Candeleda']];
 const eastSafe=(a,b)=>a>=8000&&eastTowns.some(([u,v])=>Math.hypot(a-u,b-v)<330);
 for(const [n,hp,atk,s,xp,c,arr,per] of [
  ['Jabalí musgoso',365,21,21,150,'#81b566',[[9500,840],[9870,275],[10800,750],[11640,370],[8300,895]],31000],
@@ -38,6 +38,13 @@ for(const [n,lv,hp,atk,s,xp,c,arr] of [
  ['Ursa, corazón de piedra',25,8100,51,50,3650,'#ffac72',[[14760,1660]]],
  ['El astrónomo de sal',28,10600,56,54,4800,'#bdadff',[[14860,2740]]]
 ])for(const [hx,hy] of arr)MON.push({n,lv,hx,hy,hp,atk,s,xp,c,per:s>=30?38000:20000,resp:s>=30?38000:20000});
+for(const [n,lv,hp,atk,s,xp,c,arr] of [
+ ['Zorro de rocío',29,1820,51,24,780,'#a7f1e7',[[15720,280],[16680,760],[17130,360],[17550,820]]],
+ ['Azor de ceniza',30,2090,55,26,880,'#ffc586',[[15670,1310],[16400,1360],[16900,1950],[17520,1240]]],
+ ['Caballero de cera',33,2430,63,28,1050,'#ffecaa',[[15710,2440],[16230,3100],[16700,2540],[17450,3150]]],
+ ['Runa, el ala inmóvil',31,12100,63,50,4900,'#ffbc69',[[17400,1670]]],
+ ['El rey de las velas',34,15600,72,54,6400,'#88f8ea',[[17320,2730]]]
+])for(const [hx,hy] of arr)MON.push({n,lv,hx,hy,hp,atk,s,xp,c,per:s>=30?39000:22000,resp:s>=30?39000:22000});
 const vaults=[
  {name:'La abadía sumergida',level:7,gate:[365,215],set:'Marea',color:'#67e6d6',boss:['Silas, el campanero','Madre Abisal'],hp:[1150,2150],atk:[16,21],rank:[7,10]},
  {name:'La fragua del eclipse',level:15,gate:[9900,1730],set:'Ascua',color:'#ff9c59',boss:['Torvak, el herrero','Sol Negro'],hp:[3450,5900],atk:[28,36],rank:[15,19]}
@@ -164,10 +171,10 @@ ws.on('message',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!==
 if(m.t==='foyer')foyerCmd(ws,p,m);else if(m.t==='clan')clanCmd(ws,p,m);else if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
 ws.on('close',()=>{foyerLeave(ws);endTrade(ws,'El otro jugador se ha desconectado');const old=findClan(P.get(ws));P.delete(ws);broadcastClan(old);for(const q of S)delete q.c[ws.id]})});
 // Intercambios: el servidor guarda ambas ofertas y solo cierra el trato si los dos aceptan la misma versión
-const MATS=['veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
+const MATS=['lucita','pluma','veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
 const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
 const clean=o=>({gold:int(o&&o.gold,1e6),p:int(o&&o.p,99),mat:Object.fromEntries(MATS.map(k=>[k,int(o&&o.mat&&o.mat[k],9999)]).filter(e=>e[1])),
-items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(i.t==='w'||i.t==='a')).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2),tier:int(i.tier,5)}))});
+items:(Array.isArray(o&&o.items)?o.items:[]).slice(0,8).filter(i=>i&&(['w','a','helm','feet','ring','charm'].includes(i.t)&&(['w','a'].includes(i.t)||Number.isInteger(i.v)&&i.v>=1&&i.v<=5))).map(i=>({t:i.t,n:String(i.n).slice(0,40),v:int(i.v,999),r:int(i.r,2),tier:int(i.tier,5)}))});
 const tx=(ws,o)=>{if(ws.readyState===1)ws.send(JSON.stringify({t:'tr',...o}))};
 const nom=ws=>String(P.get(ws)?.presence?.n||'Jugador').slice(0,14);
 const cerca=(a,b)=>{const x=P.get(a)?.presence,y=P.get(b)?.presence;return ok(x)&&ok(y)&&Math.hypot(x.x-y.x,x.y-y.y)<200};

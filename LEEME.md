@@ -1,4 +1,4 @@
-# Valdebruma · Las horas perdidas
+# Valdebruma · La última vela
 
 ## Instalar o actualizar
 
@@ -6,13 +6,21 @@ Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
 
+## La última vela
+
+Tras completar Las horas perdidas, abre **M → Historia → La última vela**. Camina al este de Lunaclara y busca a Alba en Candeleda. El soto se conecta al sur con las Peñas del Viento y la Bahía de Cera. Elian y Vera ofrecen encargos secundarios. Consulta las páginas 37 a 39 del manual para las recetas, niveles y soluciones.
+
+Cascos, botas, anillos y amuletos se consiguen como botín, en la tienda o en la forja. Las piezas de tu colección anterior se convierten en objetos individuales. Las que llevabas puestas siguen equipadas y las que no quepan en la mochila quedan en Reserva. Una pieza nueva ocupa su ranura automáticamente si estaba vacía.
+
+Usa **M → Poblados** y acércate con **E** a Tomás para comprar y vender, a Brunilda para fabricar, templar y reciclar, a Marta para construir o a Ada para consultar oficios. También hay puestos de mercado y forja en los demás poblados.
+
 ## Actualización de mapa, equipo y grupos
 
-Usa los controles independientes del encabezado. **K** abre Mazmorras, **T** abre Talentos y **C** abre Clan. En **I** tienes seis ranuras. Pulsa una de las cuatro ranuras de accesorios o elige Conjuntos para equipar, retirar o fabricar sus piezas.
+Usa los controles independientes del encabezado. **K** abre Mazmorras, **T** abre Talentos y **C** abre Clan. En **I** tienes seis ranuras. Pulsa una ranura para comparar, equipar o retirar piezas.
 
 La mochila admite hasta 99 unidades por material. Al entrar con un héroe antiguo, las unidades de más pasan al cofre de casa, aunque todavía debas construirlo para retirarlas. Los materiales guardados no se gastan directamente desde el cofre. Usa **E** junto al mueble para guardar o retirar materiales.
 
-En ruta, **Mi montura** permite entrenar únicamente a la equipada. **H** sirve para montar y desmontar. La primera montura se equipa sola. Para cambiar, construye un establo en casa desde **I → Construcción**, acércate a él, pulsa **E** y elige Equipar para el viaje.
+En ruta, **Mi montura** permite entrenar únicamente a la equipada. **H** sirve para montar y desmontar. La primera montura se equipa sola. Para cambiar, construye un establo en casa con **Marta en Valdebruma**, acércate a él, pulsa **E** y elige Equipar para el viaje.
 
 Para reunir hasta cinco héroes del mismo servidor, todos deben estar en zona segura y cumplir el nivel de entrada. En **K**, crea una sala y comparte el código de seis caracteres. Los demás lo introducen en **K → Unirme**. Comprobad el punto de inicio antes de marcar Estoy listo. Empezar por el primer jefe reinicia el avance parcial de esa mazmorra. El líder puede iniciar cuando todos estén listos. La preparación es privada y temporal, la mazmorra sigue siendo pública.
 
@@ -22,7 +30,7 @@ Consulta las páginas 34 a 36 del manual para el cofre, el establo y las salas d
 
 Tras sellar el acuerdo de La marea de bronce, busca a Mina al sureste de Puerto Vela. Pulsa **M → Historia → Las horas perdidas** para fijar el objetivo. Si ya completaste el acuerdo, al entrar con tu personaje recibes automáticamente una prima única equivalente al coste de un nivel. Si te queda un jefe pendiente, la XP de misiones que no puedas aplicar se guarda en reserva. Puedes verla en **I**.
 
-Los Jardines de cristal, la Caldera de Ursa y el Mar de las Horas se extienden hacia el este desde las tres regiones de La marea de bronce. Hay seis poblados, incluido Lunaclara. Tras la campaña de Olaf puedes conseguir XP por descubrir esas regiones, dibujar tres vistas y completar Cartas del mañana.
+Los Jardines de cristal, la Caldera de Ursa y el Mar de las Horas se extienden hacia el este desde las tres regiones de La marea de bronce. Hay siete poblados, incluidos Lunaclara y Candeleda. Tras la campaña de Olaf puedes conseguir XP por descubrir esas regiones, dibujar tres vistas y completar Cartas del mañana.
 
 La puerta este de Valdebruma enlaza con el borde oeste de los campos, a la altura del campamento. Sigue la avenida este de Arenalba para salir al oeste del desierto. El acceso desde el desierto se encuentra al oeste, a la altura del poste de Arenalba (45, 1975). Los pasos centrales se han retirado. Si desbloqueaste la caravana, sus dos paradas están junto a las salidas orientales de las ciudades.
 
@@ -34,7 +42,7 @@ Las páginas 27 a 30 de la guía detallan las cuatro novedades.
 
 - **Mazmorras**. Entra desde una zona segura o pulsa E ante la puerta. La abadía sumergida exige nivel 7 y la fragua del eclipse nivel 15. Ambas se pueden jugar en solitario o en salas abiertas del servidor. Pulsa K para salir. Si un jefe acaba de caer, reaparece en 23 segundos.
 - **Talentos**. Recibes un punto por nivel par, incluidos los que ya tenías. Puedes reiniciar los talentos en zona segura.
-- **Equipo**. Forja Vigía o reúne Marea y Ascua en las mazmorras. Abre I → Conjuntos.
+- **Equipo**. Forja Vigía o reúne Marea y Ascua en las mazmorras. Abre I → Equipo.
 - **Clan**. En modo online, pulsa C para abrir Clan. Comparte el código con tus amigos en privado. Todos deben usar el mismo servidor. El juego online no se pausa mientras consultas los menús.
 
 ### Datos del servidor
@@ -49,7 +57,7 @@ Abre **M** para ver el continente unido y entra en **Poblados** para marcar un d
 
 Después de completar las 43 etapas de la campana, habla con Lía en Sotoluz. Puedes avanzar La marea de bronce en paralelo a El bronce que canta. El camino del sur enlaza Sotoluz con Cumbre de Cobre y Puerto Vela. Hay mercado y forja en cada plaza.
 
-En **I → Mochila → Seleccionar varias**, filtra por armas o armaduras y marca piezas. Marcar visibles añade todas las coincidencias sin desmarcar las anteriores. Revisa las piezas ocultas por otros filtros antes de confirmar la venta o el reciclaje. Las piezas equipadas y las reservas quedan fuera del lote.
+Abre **Vender** en el mercado o **Reciclar** en la forja. Pulsa **Seleccionar varias**, filtra por tipo y marca piezas. Marcar visibles añade todas las coincidencias sin desmarcar las anteriores. Revisa las piezas ocultas por otros filtros antes de confirmar la venta o el reciclaje. Las piezas equipadas y las reservas quedan fuera del lote.
 
 Las páginas 24 a 26 de la guía describen las nuevas rutas, los dos encargos de Sotoluz, el bestiario oriental y las recompensas de campaña. La página 25 contiene los desenlaces.
 
@@ -67,9 +75,9 @@ Las páginas 21 a 23 de la guía incluyen las nuevas habilidades, las rutas y la
 
 Habla con Vega al este de la fuente y pulsa E para volar. En las islas busca a Mael para empezar La última baliza. Sira y Joel ofrecen misiones para conseguir la manta celeste y el alazán de cobre. Para volver, habla con Vega en el muelle o en el refugio de Nácar.
 
-Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15, 19, 22, 25 y 28. El máximo final es 29. Cada 20 XP sobrantes de combate se convierten en 1 de oro. Al nivel máximo también se convierte el excedente de misiones. La página 16 del manual detalla los requisitos.
+Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15, 19, 22, 25, 28, 31 y 34. El máximo final es 35. Cada 20 XP sobrantes de combate se convierten en 1 de oro. Al nivel máximo también se convierte el excedente de misiones. La página 16 del manual detalla los requisitos.
 
-Desde Equipo y oficios puedes comparar y templar piezas, comprar por lotes, preparar la construcción de tu casa y localizar recursos. Prueba **G** en la zona verde al recoger madera, piedra o hierro. Consulta las páginas 17 a 20 para los costes, rutas y soluciones.
+Visita a Ada para consultar tus oficios. Puedes localizar materiales desde el inventario. Prueba **G** en la zona verde al recoger madera, piedra o hierro. Consulta las páginas 17 a 20 para los costes, rutas y soluciones.
 
 ## El atlas y Arenalba
 
