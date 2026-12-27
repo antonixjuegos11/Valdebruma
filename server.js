@@ -22,7 +22,7 @@ for(const [n,hp,atk,s,xp,c,arr] of [
  ['Ciervo espectral',195,16,19,90,'#93eddb',[[805,-408],[1210,-190],[1870,-340]]],
  ['Escarabajo solar',450,22,22,176,'#ffc251',[[740,3840],[1080,3540],[1760,3790]]]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per:31000,resp:31000});
-const eastTowns=[[8870,550,'Sotoluz'],[10200,1650,'Cumbre de Cobre'],[9200,2750,'Puerto Vela']];
+const eastTowns=[[8870,550,'Sotoluz'],[10200,1650,'Cumbre de Cobre'],[9200,2750,'Puerto Vela'],[13250,550,'Lunaclara']];
 const eastSafe=(a,b)=>a>=8000&&eastTowns.some(([u,v])=>Math.hypot(a-u,b-v)<330);
 for(const [n,hp,atk,s,xp,c,arr,per] of [
  ['Jabalí musgoso',365,21,21,150,'#81b566',[[9500,840],[9870,275],[10800,750],[11640,370],[8300,895]],31000],
@@ -30,11 +30,19 @@ for(const [n,hp,atk,s,xp,c,arr,per] of [
  ['Corsario de sal',940,35,23,340,'#3ac9c2',[[8440,2460],[9970,2600],[10410,3040],[10990,2330]],40000],
  ['Varda, la guardiana de las mareas',6800,44,52,2850,'#83ecf6',[[11700,2750]],85000]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+
+for(const [n,lv,hp,atk,s,xp,c,arr] of [
+ ['Polilla de vidrio',21,990,36,23,420,'#a2fbed',[[12740,820],[13870,345],[14800,710],[15100,300]]],
+ ['Centinela de basalto',24,1390,42,26,560,'#ffb566',[[12640,1320],[13400,1920],[14340,1800],[14950,1280]]],
+ ['Raya de tormenta',26,1620,48,27,695,'#d7adff',[[12820,2950],[13540,2400],[14280,3020],[15060,2340]]],
+ ['Ursa, corazón de piedra',25,8100,51,50,3650,'#ffac72',[[14760,1660]]],
+ ['El astrónomo de sal',28,10600,56,54,4800,'#bdadff',[[14860,2740]]]
+])for(const [hx,hy] of arr)MON.push({n,lv,hx,hy,hp,atk,s,xp,c,per:s>=30?38000:20000,resp:s>=30?38000:20000});
 const vaults=[
  {name:'La abadía sumergida',level:7,gate:[365,215],set:'Marea',color:'#67e6d6',boss:['Silas, el campanero','Madre Abisal'],hp:[1150,2150],atk:[16,21],rank:[7,10]},
  {name:'La fragua del eclipse',level:15,gate:[9900,1730],set:'Ascua',color:'#ff9c59',boss:['Torvak, el herrero','Sol Negro'],hp:[3450,5900],atk:[28,36],rank:[15,19]}
 ];
-const chamberX=i=>15600+i*1800;
+const chamberX=i=>19600+i*1800;
 const firstVault=MON.length;
 vaults.forEach((v,d)=>v.boss.forEach((n,j)=>{let room=d*2+j;MON.push({n,hx:chamberX(room),hy:700,hp:v.hp[j],atk:v.atk[j],s:j?48:38,xp:(d+1)*(j?900:430),c:v.color,per:23000,resp:23000,room})}));
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));

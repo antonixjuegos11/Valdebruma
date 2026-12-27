@@ -1,10 +1,20 @@
-# Valdebruma · Los juramentos
+# Valdebruma · Las horas perdidas
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
+
+## Las horas perdidas
+
+Tras sellar el acuerdo de La marea de bronce, busca a Mina al sureste de Puerto Vela. Pulsa **M → Historia → Las horas perdidas** para fijar el objetivo. Si ya completaste el acuerdo, al entrar con tu personaje recibes automáticamente una prima única equivalente al coste de un nivel. Si te queda un jefe pendiente, la XP de misiones que no puedas aplicar se guarda en reserva. Puedes verla en **I**.
+
+Los Jardines de cristal, la Caldera de Ursa y el Mar de las Horas se extienden hacia el este desde las tres regiones de La marea de bronce. Hay seis poblados, incluido Lunaclara. Tras la campaña de Olaf puedes conseguir XP por descubrir esas regiones, dibujar tres vistas y completar Cartas del mañana.
+
+La puerta este de Valdebruma enlaza con el borde oeste de los campos, a la altura del campamento. Sigue la avenida este de Arenalba para salir al oeste del desierto. El acceso desde el desierto se encuentra al oeste, a la altura del poste de Arenalba (45, 1975). Los pasos centrales se han retirado. Si desbloqueaste la caravana, sus dos paradas están junto a las salidas orientales de las ciudades.
+
+La tabla de niveles está en la página 16 de la guía. Las páginas 31 a 33 explican los mapas nuevos, la prima del acuerdo, los dos finales de la historia y las actividades adicionales. Incluyen soluciones.
 
 ## Los juramentos
 
@@ -45,7 +55,7 @@ Las páginas 21 a 23 de la guía incluyen las nuevas habilidades, las rutas y la
 
 Habla con Vega al este de la fuente y pulsa E para volar. En las islas busca a Mael para empezar La última baliza. Sira y Joel ofrecen misiones para conseguir la manta celeste y el alazán de cobre. Para volver, habla con Vega en el muelle o en el refugio de Nácar.
 
-Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15 y 19. El máximo final es 22. Cada 20 XP sobrantes se convierten en 1 de oro. La página 16 del manual detalla los requisitos.
+Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15, 19, 22, 25 y 28. El máximo final es 29. Cada 20 XP sobrantes de combate se convierten en 1 de oro. Al nivel máximo también se convierte el excedente de misiones. La página 16 del manual detalla los requisitos.
 
 Desde Equipo y oficios puedes comparar y templar piezas, comprar por lotes, preparar la construcción de tu casa y localizar recursos. Prueba **G** en la zona verde al recoger madera, piedra o hierro. Consulta las páginas 17 a 20 para los costes, rutas y soluciones.
 
