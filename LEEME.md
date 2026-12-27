@@ -1,10 +1,25 @@
-# Valdebruma · La marea de bronce
+# Valdebruma · Los juramentos
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
+
+## Los juramentos
+
+Pulsa **K** o el botón **Aventura**. Las páginas 27 a 30 de la guía detallan las cuatro novedades.
+
+- **Mazmorras**. Entra desde una zona segura o pulsa E ante la puerta. La abadía sumergida exige nivel 7 y la fragua del eclipse nivel 15. Ambas se pueden jugar en solitario o en salas abiertas del servidor. Pulsa K para salir. Si un jefe acaba de caer, reaparece en 23 segundos.
+- **Talentos**. Recibes un punto por nivel par, incluidos los que ya tenías. Puedes reiniciar los talentos en zona segura.
+- **Equipo**. Forja Vigía o reúne Marea y Ascua en las mazmorras. Abre K → Equipo o I → Accesorios y conjuntos.
+- **Clan**. En modo online, abre K → Clan. Comparte el código con tus amigos en privado. Todos deben usar el mismo servidor. El juego online no se pausa mientras consultas los menús.
+
+### Datos del servidor
+
+El servidor crea clanes.json junto a server.js al fundar el primer clan. También puedes indicar una ruta privada con la variable CLAN_FILE. La carpeta debe existir y permitir escritura. Ejecuta un solo proceso de servidor por archivo. Conserva una copia al actualizar. No publiques el archivo, contiene miembros, códigos de invitación, renombre y los últimos 30 mensajes de cada clan. El ZIP no incluye datos de jugadores.
+
+Cada héroe conserva una credencial en su navegador. No compartas la partida guardada. No hay recuperación de cuentas si se pierden los datos locales. Usa un servidor de confianza y HTTPS con WebSocket seguro para conexiones por Internet. La progresión y parte del combate se calculan en el cliente.
 
 ## La marea de bronce
 

@@ -30,14 +30,85 @@ for(const [n,hp,atk,s,xp,c,arr,per] of [
  ['Corsario de sal',940,35,23,340,'#3ac9c2',[[8440,2460],[9970,2600],[10410,3040],[10990,2330]],40000],
  ['Varda, la guardiana de las mareas',6800,44,52,2850,'#83ecf6',[[11700,2750]],85000]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
+const vaults=[
+ {name:'La abadía sumergida',level:7,gate:[365,215],set:'Marea',color:'#67e6d6',boss:['Silas, el campanero','Madre Abisal'],hp:[1150,2150],atk:[16,21],rank:[7,10]},
+ {name:'La fragua del eclipse',level:15,gate:[9900,1730],set:'Ascua',color:'#ff9c59',boss:['Torvak, el herrero','Sol Negro'],hp:[3450,5900],atk:[28,36],rank:[15,19]}
+];
+const chamberX=i=>15600+i*1800;
+const firstVault=MON.length;
+vaults.forEach((v,d)=>v.boss.forEach((n,j)=>{let room=d*2+j;MON.push({n,hx:chamberX(room),hy:700,hp:v.hp[j],atk:v.atk[j],s:j?48:38,xp:(d+1)*(j?900:430),c:v.color,per:23000,resp:23000,room})}));
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
+// Cada héroe conserva una credencial privada. Nunca se incluye en la presencia pública.
+const crypto=require('crypto');
+const clanPath=process.env.CLAN_FILE||path.join(__dirname,'clanes.json');
+let clans=fs.existsSync(clanPath)?JSON.parse(fs.readFileSync(clanPath,'utf8')):[];
+const token=n=>crypto.randomBytes(n).toString('hex');
+const findClan=p=>p.uid&&clans.find(c=>c.members.some(m=>m.id===p.uid));
+const sendClan=(w,obj)=>{if(w.readyState===1)w.send(JSON.stringify({t:'clan',...obj}))};
+function notifyClan(w,p,msg=''){
+ const c=findClan(p);
+ const active=id=>[...P.values()].some(q=>q.uid===id);
+ sendClan(w,{msg,ready:!!p.uid,clan:!c?null:{name:c.name,code:c.code,points:c.points,chief:c.members[0].id===p.uid,
+ members:c.members.map(m=>({name:m.name,me:m.id===p.uid,tag:m.tag,on:active(m.id)})),chat:c.chat}})
+}
+function broadcastClan(c){
+ if(c)for(const [w,p] of P)if(findClan(p)===c)notifyClan(w,p)
+}
+function persistClan(c){
+ try{fs.writeFileSync(clanPath+'.tmp',JSON.stringify(clans),{mode:0o600});fs.renameSync(clanPath+'.tmp',clanPath)}
+ catch(e){console.error('No se pudo guardar el clan',e.message);for(const [w,p] of P)if(findClan(p)===c)notifyClan(w,p,'Error de escritura. Cambios pendientes en el servidor.');return}
+ broadcastClan(c)
+}
+function clanCmd(w,p,m){
+ const name=String(m.name||'').trim().slice(0,20);
+ if(m.a==='identify'){
+ if(p.uid||typeof m.key!=='string'||!/^[a-f0-9]{48}$/.test(m.key))return;
+ p.uid=crypto.createHash('sha256').update(m.key).digest('hex');p.nick=name.slice(0,14)||'Viajero';
+ const c=findClan(p);if(c){const member=c.members.find(q=>q.id===p.uid);if(member.name!==p.nick){member.name=p.nick;persistClan(c)}else broadcastClan(c)}else notifyClan(w,p);return
+ }
+ const error=t=>notifyClan(w,p,t);
+ if(!p.uid)return error('Espera a que se identifique tu héroe.');
+ if(p.clanTime&&Date.now()-p.clanTime<220)return error('Espera un instante.');
+ p.clanTime=Date.now();let c=findClan(p);
+ if(!c){
+ const member={id:p.uid,tag:token(8),name:p.nick};
+ if(m.a==='create'){
+ if(!/^[\p{L}\p{N}][\p{L}\p{N} '-]{2,19}$/u.test(name))return error('Usa de 3 a 20 caracteres, letras y números.');
+ if(clans.some(g=>g.name.toLowerCase()===name.toLowerCase()))return error('Ese nombre ya está en uso.');
+ c={name,code:token(6).toUpperCase(),members:[member],points:0,chat:[]};clans.push(c)
+ }else if(m.a==='join'){
+ c=clans.find(g=>g.code===String(m.code||'').trim().toUpperCase());
+ if(!c)return error('Código de invitación incorrecto.');
+ if(c.members.length>=30)return error('Clan completo.');
+ c.members.push(member)
+ }else return notifyClan(w,p)
+ }else if(m.a==='chat'){
+ const t=String(m.text||'').trim().slice(0,160);if(!t)return;
+ c.chat.push([p.nick,t]);c.chat=c.chat.slice(-30)
+ }else if(m.a==='leave'||m.a==='kick'){
+ const i=c.members.findIndex(q=>m.a==='leave'?q.id===p.uid:q.tag===m.tag);
+ if(i<0||m.a==='kick'&&(i===0||c.members[0].id!==p.uid))return error('Acción no permitida.');
+ const [old]=c.members.splice(i,1);
+ if(!c.members.length)clans.splice(clans.indexOf(c),1);
+ for(const [a,q] of P)if(q.uid===old.id)notifyClan(a,q,m.a==='leave'?'Has salido del clan.':'Has salido de la plantilla.')
+ }else if(m.a==='rotate'&&c.members[0].id===p.uid)c.code=token(6).toUpperCase();
+ else return notifyClan(w,p);
+ persistClan(c)
+}
+function clanAward(i,q){
+ const rewarded=new Set();
+ for(const p of P.values())if(q.c[p.peer]>0){
+ const c=findClan(p);if(!c||rewarded.has(c))continue;
+ rewarded.add(c);c.points+=i>=firstVault?30:10;persistClan(c)
+ }
+}
 wss.on('connection',ws=>{if(wss.clients.size>40)return ws.close();ws.id=++nid;P.set(ws,{peer:ws.id,presence:null,lm:{},hurt:0});
 ws.send(JSON.stringify({t:'hello',id:ws.id}));ws.on('error',()=>{});
 ws.on('message',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!=='object')return;const p=P.get(ws);
-if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
-ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');P.delete(ws);for(const q of S)delete q.c[ws.id]})});
+if(m.t==='clan')clanCmd(ws,p,m);else if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
+ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');const old=findClan(P.get(ws));P.delete(ws);broadcastClan(old);for(const q of S)delete q.c[ws.id]})});
 // Intercambios: el servidor guarda ambas ofertas y solo cierra el trato si los dos aceptan la misma versión
 const MATS=['veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
 const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
@@ -61,14 +132,14 @@ T.w.forEach((w,j)=>{const q=P.get(w);q.tr=null;tx(w,{a:'done',give:T.o[j],get:T.
 function atk(ws,p,m){const q=S[m.i],now=Date.now(),a=p.presence;if(!q||!q.al||!ok(a))return;if(now-(p.lm[m.i]||0)<150)return;
 const v=Math.max(1,Math.min(600,Math.round(+m.v)||0));if(Math.hypot(q.x-a.x,q.y-a.y)>480)return;p.lm[m.i]=now;
 q.hp-=v;q.c[ws.id]=(q.c[ws.id]|0)+v;ev.push({k:'hit',i:m.i,v,by:ws.id,c:m.c?1:0});
-if(q.hp<=0){q.hp=0;q.al=false;q.rt=now+(MON[m.i].resp||30000);ev.push({k:'kill',i:m.i,by:Object.keys(q.c).map(Number)});q.c={}}}
+if(q.hp<=0){if(MON[m.i].s>=30)clanAward(m.i,q);q.hp=0;q.al=false;q.rt=now+(MON[m.i].resp||30000);ev.push({k:'kill',i:m.i,by:Object.keys(q.c).map(Number)});q.c={}}}
 setInterval(()=>{const now=Date.now(),dt=.05,PL=[...P.values()].filter(p=>ok(p.presence));
 for(let i=0;i<S.length;i++){const q=S[i],m=MON[i];
 if(!q.al){if(now>=q.rt){q.al=true;q.hp=m.hp;q.ox=q.oy=0;q.c={}}continue}
-let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.hx,a.y-m.hy);if((a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<=170)continue;const d=dh-(a.sh?500:0);if(dh<240&&d<bd){bd=d;best=a}}
+let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.hx,a.y-m.hy);if((a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<=170)continue;const d=dh-(a.sh?500:0);if(!(i>=firstVault&&a.cleared===i)&&dh<240&&d<bd){bd=d;best=a}}
 const gx=best?best.x-m.hx-(m.s>=30?65:25):0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Math.hypot(dx,dy),st=Math.min(l,70*dt);if(l){q.ox+=dx/l*st;q.oy+=dy/l*st}
 q.x=m.hx+q.ox+Math.sin(now/1900+i)*25;q.y=m.hy+q.oy+Math.cos(now/2300+i*2)*20;
-for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||(a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<120)continue;
+for(const [ws,p] of P){const a=p.presence;if(!ok(a)||(i>=firstVault&&a.cleared===i)||now<p.hurt||(a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<120)continue;
 if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',i,d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
 const sn=Math.floor(now/6000);if(sn!==slamN){slamN=sn;const b=S[14];if(b.al)ev.push({k:'slam',x:b.x,y:b.y})}},50);
 setInterval(()=>{const m=S.map(q=>[Math.round(q.x),Math.round(q.y),q.hp,q.al?1:0]),b=S[14],bt=b.al?6000-Date.now()%6000:0,e=ev;ev=[];
