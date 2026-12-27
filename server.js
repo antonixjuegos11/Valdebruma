@@ -22,6 +22,14 @@ for(const [n,hp,atk,s,xp,c,arr] of [
  ['Ciervo espectral',195,16,19,90,'#93eddb',[[805,-408],[1210,-190],[1870,-340]]],
  ['Escarabajo solar',450,22,22,176,'#ffc251',[[740,3840],[1080,3540],[1760,3790]]]
 ])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per:31000,resp:31000});
+const eastTowns=[[8870,550,'Sotoluz'],[10200,1650,'Cumbre de Cobre'],[9200,2750,'Puerto Vela']];
+const eastSafe=(a,b)=>a>=8000&&eastTowns.some(([u,v])=>Math.hypot(a-u,b-v)<330);
+for(const [n,hp,atk,s,xp,c,arr,per] of [
+ ['Jabalí musgoso',365,21,21,150,'#81b566',[[9500,840],[9870,275],[10800,750],[11640,370],[8300,895]],31000],
+ ['Gárgola de cobre',710,30,24,235,'#cb734e',[[8620,1350],[9350,1790],[11060,1370],[11680,1840]],35000],
+ ['Corsario de sal',940,35,23,340,'#3ac9c2',[[8440,2460],[9970,2600],[10410,3040],[10990,2330]],40000],
+ ['Varda, la guardiana de las mareas',6800,44,52,2850,'#83ecf6',[[11700,2750]],85000]
+])for(const [hx,hy] of arr)MON.push({n,hx,hy,hp,atk,s,xp,c,per,resp:per});
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
 const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
@@ -57,10 +65,10 @@ if(q.hp<=0){q.hp=0;q.al=false;q.rt=now+(MON[m.i].resp||30000);ev.push({k:'kill',
 setInterval(()=>{const now=Date.now(),dt=.05,PL=[...P.values()].filter(p=>ok(p.presence));
 for(let i=0;i<S.length;i++){const q=S[i],m=MON[i];
 if(!q.al){if(now>=q.rt){q.al=true;q.hp=m.hp;q.ox=q.oy=0;q.c={}}continue}
-let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.hx,a.y-m.hy);if(a.x>2250||Math.hypot(a.x-150,a.y-150)<=170)continue;const d=dh-(a.sh?500:0);if(dh<240&&d<bd){bd=d;best=a}}
+let best=null,bd=1e9;for(const p of PL){const a=p.presence,dh=Math.hypot(a.x-m.hx,a.y-m.hy);if((a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<=170)continue;const d=dh-(a.sh?500:0);if(dh<240&&d<bd){bd=d;best=a}}
 const gx=best?best.x-m.hx-(m.s>=30?65:25):0,gy=best?best.y-m.hy:0,dx=gx-q.ox,dy=gy-q.oy,l=Math.hypot(dx,dy),st=Math.min(l,70*dt);if(l){q.ox+=dx/l*st;q.oy+=dy/l*st}
 q.x=m.hx+q.ox+Math.sin(now/1900+i)*25;q.y=m.hy+q.oy+Math.cos(now/2300+i*2)*20;
-for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||a.x>2250||Math.hypot(a.x-150,a.y-150)<120)continue;
+for(const [ws,p] of P){const a=p.presence;if(!ok(a)||now<p.hurt||(a.x>2250&&a.x<8000||eastSafe(a.x,a.y))||Math.hypot(a.x-150,a.y-150)<120)continue;
 if(Math.hypot(a.x-q.x,a.y-q.y)<m.s+45){if(ws.readyState===1)ws.send(JSON.stringify({t:'hurt',i,d:m.atk*(.85+Math.random()*.3)}));p.hurt=now+1100}}}
 const sn=Math.floor(now/6000);if(sn!==slamN){slamN=sn;const b=S[14];if(b.al)ev.push({k:'slam',x:b.x,y:b.y})}},50);
 setInterval(()=>{const m=S.map(q=>[Math.round(q.x),Math.round(q.y),q.hp,q.al?1:0]),b=S[14],bt=b.al?6000-Date.now()%6000:0,e=ev;ev=[];

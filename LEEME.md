@@ -1,10 +1,20 @@
-# Valdebruma · Los caminos del eco
+# Valdebruma · La marea de bronce
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
+
+## La marea de bronce
+
+Abre **M** para ver el continente unido y entra en **Poblados** para marcar un destino. Desde Valdebruma, usa la puerta este y cruza el paso del nordeste de los campos hacia la Sierra del Roble. También hay pasos al este de la cripta y del desierto. Desde el este de Arenalba puedes salir directamente al borde occidental del desierto.
+
+Después de completar las 43 etapas de la campana, habla con Lía en Sotoluz. Puedes avanzar La marea de bronce en paralelo a El bronce que canta. El camino del sur enlaza Sotoluz con Cumbre de Cobre y Puerto Vela. Hay mercado y forja en cada plaza.
+
+En **I → Mochila → Seleccionar varias**, filtra por armas o armaduras y marca piezas. Marcar visibles añade todas las coincidencias sin desmarcar las anteriores. Revisa las piezas ocultas por otros filtros antes de confirmar la venta o el reciclaje. Las piezas equipadas y las reservas quedan fuera del lote.
+
+Las páginas 24 a 26 de la guía describen las nuevas rutas, los dos encargos de Sotoluz, el bestiario oriental y las recompensas de campaña. La página 25 contiene los desenlaces.
 
 ## Los caminos del eco
 
