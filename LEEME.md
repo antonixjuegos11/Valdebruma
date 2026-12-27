@@ -6,6 +6,18 @@ Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
 
+## Actualización de mapa, equipo y grupos
+
+Usa los controles independientes del encabezado. **K** abre Mazmorras, **T** abre Talentos y **C** abre Clan. En **I** tienes seis ranuras. Pulsa una de las cuatro ranuras de accesorios o elige Conjuntos para equipar, retirar o fabricar sus piezas.
+
+La mochila admite hasta 99 unidades por material. Al entrar con un héroe antiguo, las unidades de más pasan al cofre de casa, aunque todavía debas construirlo para retirarlas. Los materiales guardados no se gastan directamente desde el cofre. Usa **E** junto al mueble para guardar o retirar materiales.
+
+En ruta, **Mi montura** permite entrenar únicamente a la equipada. **H** sirve para montar y desmontar. La primera montura se equipa sola. Para cambiar, construye un establo en casa desde **I → Construcción**, acércate a él, pulsa **E** y elige Equipar para el viaje.
+
+Para reunir hasta cinco héroes del mismo servidor, todos deben estar en zona segura y cumplir el nivel de entrada. En **K**, crea una sala y comparte el código de seis caracteres. Los demás lo introducen en **K → Unirme**. Comprobad el punto de inicio antes de marcar Estoy listo. Empezar por el primer jefe reinicia el avance parcial de esa mazmorra. El líder puede iniciar cuando todos estén listos. La preparación es privada y temporal, la mazmorra sigue siendo pública.
+
+Consulta las páginas 34 a 36 del manual para el cofre, el establo y las salas de preparación.
+
 ## Las horas perdidas
 
 Tras sellar el acuerdo de La marea de bronce, busca a Mina al sureste de Puerto Vela. Pulsa **M → Historia → Las horas perdidas** para fijar el objetivo. Si ya completaste el acuerdo, al entrar con tu personaje recibes automáticamente una prima única equivalente al coste de un nivel. Si te queda un jefe pendiente, la XP de misiones que no puedas aplicar se guarda en reserva. Puedes verla en **I**.
@@ -18,12 +30,12 @@ La tabla de niveles está en la página 16 de la guía. Las páginas 31 a 33 exp
 
 ## Los juramentos
 
-Pulsa **K** o el botón **Aventura**. Las páginas 27 a 30 de la guía detallan las cuatro novedades.
+Las páginas 27 a 30 de la guía detallan las cuatro novedades.
 
 - **Mazmorras**. Entra desde una zona segura o pulsa E ante la puerta. La abadía sumergida exige nivel 7 y la fragua del eclipse nivel 15. Ambas se pueden jugar en solitario o en salas abiertas del servidor. Pulsa K para salir. Si un jefe acaba de caer, reaparece en 23 segundos.
 - **Talentos**. Recibes un punto por nivel par, incluidos los que ya tenías. Puedes reiniciar los talentos en zona segura.
-- **Equipo**. Forja Vigía o reúne Marea y Ascua en las mazmorras. Abre K → Equipo o I → Accesorios y conjuntos.
-- **Clan**. En modo online, abre K → Clan. Comparte el código con tus amigos en privado. Todos deben usar el mismo servidor. El juego online no se pausa mientras consultas los menús.
+- **Equipo**. Forja Vigía o reúne Marea y Ascua en las mazmorras. Abre I → Conjuntos.
+- **Clan**. En modo online, pulsa C para abrir Clan. Comparte el código con tus amigos en privado. Todos deben usar el mismo servidor. El juego online no se pausa mientras consultas los menús.
 
 ### Datos del servidor
 
@@ -47,7 +59,7 @@ La historia de la campana termina al entregar la victoria a Olaf. Si ya la compl
 
 Para ir a Nácar a pie, toma el camino al norte de los campos, por la parte occidental. Desde el desierto, busca los faroles en el borde suroeste y atraviesa las salinas hasta el Vendaval. Ona y Biel tienen dos encargos que te llevarán por varias regiones.
 
-Personalizar incluye dos clases y dos razas nuevas. El nigromante invoca tres sombras con 2 y recupera vida con 3. El lancero usa Barrido y Guardia del alba. Pulsa R para activar el talento racial. El nuevo establo permite comparar y entrenar tus monturas y elegir la activa.
+Personalizar incluye dos clases y dos razas nuevas. El nigromante invoca tres sombras con 2 y recupera vida con 3. El lancero usa Barrido y Guardia del alba. Pulsa R para activar el talento racial. Puedes comparar tus monturas y elegir la activa en el establo de casa.
 
 Las páginas 21 a 23 de la guía incluyen las nuevas habilidades, las rutas y las misiones.
 
@@ -74,7 +86,7 @@ En la plaza, busca a Vega al este de la fuente y pulsa **E → Valle de Nácar**
 - **WASD, flechas o clic** para moverte. **E** para interactuar. **N** para ver el capítulo, leer los requisitos de las monturas o volver al pueblo desde el refugio.
 - **1** para atacar, **2** para el especial, **3** para apoyo, **4** para poción y **R** para el poder racial.
 - Pulsa **Mayús** con una dirección en los últimos 0,42 segundos de un ataque marcado del jefe, a una distancia máxima de 340 unidades. Tienes 3,5 segundos para aprovechar el 70 % extra de daño del próximo ataque manual o automático de tu héroe.
-- **J** abre los encargos anteriores. **I** abre el inventario. **H** monta o desmonta. El botón **Establo** permite cambiar de criatura y repartir puntos.
+- **J** abre los encargos anteriores. **I** abre el inventario. **H** monta o desmonta. El botón **Mi montura** permite entrenar a la equipada.
 - En el minimapa del valle, el refugio verde recupera vida. Los puntos celestes señalan recuerdos, el blanco marca la carrera y el dorado indica el objetivo. Los dos puentes permiten cruzar el río.
 
 ## Las tres riendas del norte

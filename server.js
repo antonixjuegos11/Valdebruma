@@ -112,11 +112,57 @@ function clanAward(i,q){
  rewarded.add(c);c.points+=i>=firstVault?30:10;persistClan(c)
  }
 }
+// Antesala temporal. Solo los miembros reciben la clave y la lista del grupo.
+const waiting=new Map();
+function foyerSend(w,data){if(w.readyState===1)w.send(JSON.stringify({t:'foyer',...data}))}
+function foyerState(g){
+ if(!g)return;
+ const people=g.members.map(w=>({nick:P.get(w).nick,ready:!!P.get(w).prepared,lv:P.get(w).presence?.l,c:P.get(w).presence?.c}));
+ g.members.forEach((w,i)=>foyerSend(w,{party:{code:g.code,d:g.d,stage:g.stage,people,index:i}}))
+}
+function foyerLeave(w){
+ const p=P.get(w),g=p?.foyer;if(!g)return;
+ p.foyer=null;p.prepared=false;g.members=g.members.filter(u=>u!==w);
+ if(!g.members.length)waiting.delete(g.code);else foyerState(g);
+ foyerSend(w,{party:null})
+}
+function eligible(p,d){
+ const a=p.presence;return p.uid&&ok(a)&&a.l>=vaults[d].level&&((a.x>2250&&a.x<8000)||eastSafe(a.x,a.y)||Math.hypot(a.x-150,a.y-150)<120)
+}
+function foyerCmd(w,p,m){
+ let g=p.foyer;
+ const error=msg=>foyerSend(w,{msg});
+ if(m.a==='leave')return foyerLeave(w);
+ if(m.a==='create'||m.a==='join'){
+ if(g)return error('Sal de tu sala antes de entrar en otra.');
+ const create=m.a==='create';
+ if(!create)g=waiting.get(String(m.code||'').trim().toUpperCase());
+ if(!create&&!g)return error('No existe una sala abierta con esa clave.');
+ const d=create?m.d:g.d;
+ if(![0,1].includes(d)||!eligible(p,d))return error('Necesitas una zona segura y nivel suficiente. Espera a que se sincronice tu posición.');
+ if(create){
+ let code;do{code=token(3).toUpperCase()}while(waiting.has(code));
+ const stage=m.stages?.[d]===1?1:0;
+ g={code,d,stage,members:[]};waiting.set(code,g)
+ }
+ if(g.members.length>=5)return error('La sala está completa.');
+ if(g.members.some(u=>P.get(u).uid===p.uid))return error('Este héroe ya está en la sala.');
+ if(g.stage&&!m.stages?.[d])return error('El grupo va por el segundo jefe. Crea una sala desde el principio para ir juntos.');
+ g.members.push(w);p.foyer=g;p.prepared=false;return foyerState(g)
+ }
+ if(!g||g.code!==m.code)return;
+ if(m.a==='ready'){p.prepared=!p.prepared;return foyerState(g)}
+ if(m.a==='launch'&&w===g.members[0]){
+ if(!g.members.every(u=>P.get(u).prepared&&eligible(P.get(u),g.d)))return error('Todo el grupo debe estar listo en zona segura.');
+ waiting.delete(g.code);
+ for(const u of g.members){const a=P.get(u);a.foyer=null;a.prepared=false;foyerSend(u,{party:null,launch:g.d,stage:g.stage})}
+ }
+}
 wss.on('connection',ws=>{if(wss.clients.size>40)return ws.close();ws.id=++nid;P.set(ws,{peer:ws.id,presence:null,lm:{},hurt:0});
 ws.send(JSON.stringify({t:'hello',id:ws.id}));ws.on('error',()=>{});
 ws.on('message',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!=='object')return;const p=P.get(ws);
-if(m.t==='clan')clanCmd(ws,p,m);else if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
-ws.on('close',()=>{endTrade(ws,'El otro jugador se ha desconectado');const old=findClan(P.get(ws));P.delete(ws);broadcastClan(old);for(const q of S)delete q.c[ws.id]})});
+if(m.t==='foyer')foyerCmd(ws,p,m);else if(m.t==='clan')clanCmd(ws,p,m);else if(m.t==='p'&&m.p&&typeof m.p==='object')p.presence=m.p;else if(m.t==='atk')atk(ws,p,m);else if(m.t==='tr')trade(ws,p,m)});
+ws.on('close',()=>{foyerLeave(ws);endTrade(ws,'El otro jugador se ha desconectado');const old=findClan(P.get(ws));P.delete(ws);broadcastClan(old);for(const q of S)delete q.c[ws.id]})});
 // Intercambios: el servidor guarda ambas ofertas y solo cierra el trato si los dos aceptan la misma versión
 const MATS=['veneno','venda','cristal','reliquia','gel','piel','colmillo','hueso','polvo','cuero','esencia','madera','piedra','hierro'];
 const int=(v,max)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
