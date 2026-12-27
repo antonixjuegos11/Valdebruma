@@ -45,11 +45,20 @@ for(const [n,lv,hp,atk,s,xp,c,arr] of [
  ['Runa, el ala inmóvil',31,12100,63,50,4900,'#ffbc69',[[17400,1670]]],
  ['El rey de las velas',34,15600,72,54,6400,'#88f8ea',[[17320,2730]]]
 ])for(const [hx,hy] of arr)MON.push({n,lv,hx,hy,hp,atk,s,xp,c,per:s>=30?39000:22000,resp:s>=30?39000:22000});
+for(const [n,lv,hp,atk,s,xp,c,arr] of [
+ ['Vigía de latón',35,2760,65,23,1250,'#e6af60',[[500,850],[1150,600],[850,2360],[300,2870],[1540,1530]]],
+ ['Polilla de tinta',36,2530,68,24,1390,'#a899ff',[[1960,720],[2710,390],[2920,1180],[1580,2630],[2530,3020]]],
+ ['Buzo sin rostro',38,3280,74,27,1660,'#56e0c3',[[3310,2310],[4080,2910],[3690,870],[4440,1290],[2780,2340],[4000,2150]]],
+ ['El revisor de medianoche',37,18100,78,50,7200,'#ffa04e',[[2000,1660]]],
+ ['El Corazón de Liria',40,22400,84,54,8700,'#86f9d5',[[4170,1660]]]
+])for(const [a,hy] of arr)MON.push({n,lv,hx:17800+a,hy,hp,atk,s,xp,c,per:s>=30?39000:22000,resp:s>=30?39000:22000});
 const vaults=[
  {name:'La abadía sumergida',level:7,gate:[365,215],set:'Marea',color:'#67e6d6',boss:['Silas, el campanero','Madre Abisal'],hp:[1150,2150],atk:[16,21],rank:[7,10]},
- {name:'La fragua del eclipse',level:15,gate:[9900,1730],set:'Ascua',color:'#ff9c59',boss:['Torvak, el herrero','Sol Negro'],hp:[3450,5900],atk:[28,36],rank:[15,19]}
+ {name:'La fragua del eclipse',level:15,gate:[9900,1730],set:'Ascua',color:'#ff9c59',boss:['Torvak, el herrero','Sol Negro'],hp:[3450,5900],atk:[28,36],rank:[15,19]},
+ {name:'El archivo de las mareas',level:26,gate:[13800,2860],set:'Bruma',color:'#b8a4ff',boss:['El escriba ciego','La memoria del mar'],hp:[8500,11500],atk:[47,56],rank:[26,28]},
+ {name:'El invernadero de hierro',level:36,gate:[21000,650],set:'Solsticio',color:'#94ee95',boss:['La jardinera de cobre','Raíz de tormenta'],hp:[16200,21100],atk:[73,82],rank:[36,39]}
 ];
-const chamberX=i=>19600+i*1800;
+const chamberX=i=>24600+i*1800;
 const firstVault=MON.length;
 vaults.forEach((v,d)=>v.boss.forEach((n,j)=>{let room=d*2+j;MON.push({n,hx:chamberX(room),hy:700,hp:v.hp[j],atk:v.atk[j],s:j?48:38,xp:(d+1)*(j?900:430),c:v.color,per:23000,resp:23000,room})}));
 const S=MON.map(m=>({hp:m.hp,al:true,x:m.hx,y:m.hy,ox:0,oy:0,at:0,rt:0,c:{}}));
@@ -57,8 +66,28 @@ const P=new Map();let nid=0,ev=[],slamN=0;
 const ok=a=>a&&Number.isFinite(a.x)&&Number.isFinite(a.y);
 // Cada héroe conserva una credencial privada. Nunca se incluye en la presencia pública.
 const crypto=require('crypto');
-const clanPath=process.env.CLAN_FILE||path.join(__dirname,'clanes.json');
-let clans=fs.existsSync(clanPath)?JSON.parse(fs.readFileSync(clanPath,'utf8')):[];
+const clanPath=process.env.CLAN_FILE||path.join(require('os').homedir(),'.valdebruma','clanes.json');
+const legacy=path.join(__dirname,'clanes.json'),backup=clanPath+'.bak';
+function writeClans(file,data){
+ fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});
+ const tmp=file+'.tmp',fd=fs.openSync(tmp,'w',0o600);
+ try{fs.writeFileSync(fd,data);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}
+ fs.renameSync(tmp,file)
+}
+function readClans(){
+ const files=[clanPath,backup];
+ if(!process.env.CLAN_FILE&&!files.some(f=>fs.existsSync(f)))files.push(legacy);
+ for(const f of files)if(fs.existsSync(f)){
+ let data;
+ try{data=JSON.parse(fs.readFileSync(f,'utf8'));if(!Array.isArray(data)||data.some(c=>!c?.members?.length||!Array.isArray(c.chat)))throw Error('Registro inválido')}
+ catch(e){console.error('No se pudo leer',f,e.message);continue}
+ if(f!==clanPath){writeClans(clanPath,JSON.stringify(data));console.log('Clanes recuperados de',f)}
+ return data
+ }
+ if(files.some(f=>fs.existsSync(f)))throw Error('Revisa los archivos de clan antes de iniciar el servidor.');
+ return []
+}
+let clans=readClans(),committed=JSON.stringify(clans);
 const token=n=>crypto.randomBytes(n).toString('hex');
 const findClan=p=>p.uid&&clans.find(c=>c.members.some(m=>m.id===p.uid));
 const sendClan=(w,obj)=>{if(w.readyState===1)w.send(JSON.stringify({t:'clan',...obj}))};
@@ -72,9 +101,17 @@ function broadcastClan(c){
  if(c)for(const [w,p] of P)if(findClan(p)===c)notifyClan(w,p)
 }
 function persistClan(c){
- try{fs.writeFileSync(clanPath+'.tmp',JSON.stringify(clans),{mode:0o600});fs.renameSync(clanPath+'.tmp',clanPath)}
- catch(e){console.error('No se pudo guardar el clan',e.message);for(const [w,p] of P)if(findClan(p)===c)notifyClan(w,p,'Error de escritura. Cambios pendientes en el servidor.');return}
- broadcastClan(c)
+ const data=JSON.stringify(clans);
+ try{writeClans(clanPath,data)}
+ catch(e){
+ console.error('Error al guardar clanes',e.message);
+ clans=JSON.parse(committed);
+ for(const [w,p] of P)if(p.uid)notifyClan(w,p,'No se guardó el cambio. Comprueba los permisos del servidor.');
+ return false
+ }
+ committed=data;
+ try{writeClans(backup,data)}catch(e){console.error('No se pudo actualizar la copia del clan',e.message)}
+ broadcastClan(c);return true
 }
 function clanCmd(w,p,m){
  const name=String(m.name||'').trim().slice(0,20);
@@ -107,7 +144,7 @@ function clanCmd(w,p,m){
  if(i<0||m.a==='kick'&&(i===0||c.members[0].id!==p.uid))return error('Acción no permitida.');
  const [old]=c.members.splice(i,1);
  if(!c.members.length)clans.splice(clans.indexOf(c),1);
- for(const [a,q] of P)if(q.uid===old.id)notifyClan(a,q,m.a==='leave'?'Has salido del clan.':'Has salido de la plantilla.')
+ if(!persistClan(c))return;for(const [a,q] of P)if(q.uid===old.id)notifyClan(a,q,m.a==='leave'?'Has salido del clan.':'Has salido de la plantilla.');return
  }else if(m.a==='rotate'&&c.members[0].id===p.uid)c.code=token(6).toUpperCase();
  else return notifyClan(w,p);
  persistClan(c)
@@ -146,7 +183,7 @@ function foyerCmd(w,p,m){
  if(!create)g=waiting.get(String(m.code||'').trim().toUpperCase());
  if(!create&&!g)return error('No existe una sala abierta con esa clave.');
  const d=create?m.d:g.d;
- if(![0,1].includes(d)||!eligible(p,d))return error('Necesitas una zona segura y nivel suficiente. Espera a que se sincronice tu posición.');
+ if(!Number.isInteger(d)||!vaults[d]||!eligible(p,d))return error('Necesitas una zona segura y nivel suficiente. Espera a que se sincronice tu posición.');
  if(create){
  let code;do{code=token(3).toUpperCase()}while(waiting.has(code));
  const stage=m.stages?.[d]===1?1:0;

@@ -1,10 +1,18 @@
-# Valdebruma · La última vela
+# Valdebruma · Las doce y uno
 
 ## Instalar o actualizar
 
 Conserva una copia del juego anterior. Sustituye index.html y server.js juntos y reinicia el servidor. Desde la carpeta del juego, con Node.js instalado, ejecuta `npm ci` y después `npm start`. Abre http://localhost:3000 en tu navegador. El servidor también admite la variable PORT.
 
 Los héroes se guardan en el navegador. Usa el mismo perfil, protocolo, dominio y puerto de tu partida anterior para conservarlos. Un cambio de dirección crea un almacenamiento distinto. El servidor comparte combate y presencia, pero no sincroniza las partidas entre dispositivos. Los personajes anteriores conservan sus misiones. Se mantiene la XP acumulada. Si vienes de una versión anterior a Islas del Vendaval, la curva de experiencia y las misiones pendientes pueden reducir el nivel visible.
+
+## Las doce y uno
+
+Ve hacia el este desde las Peñas del Viento para entrar en Liria por la línea del tranvía. Tras completar La última vela, habla con Ada al oeste de la estación. El capítulo incluye 12 etapas, dos jefes y una elección de barrio y equipo. Hay tres historias secundarias disponibles desde el final de Las horas perdidas. Mira las páginas 40 a 42 de la guía.
+
+La cabecera conserva K, T, C y M. Las teclas N y J siguen abriendo Norte y Tablón. En la historia antigua, pulsa M y busca Ruta alternativa en la defensa contra 15 lobos, la limpieza de 15 limos y el paso al trono de 20 esqueletos.
+
+En K se añaden El archivo de las mareas (nivel 26) y El invernadero de hierro (nivel 36). Ambos admiten salas de preparación.
 
 ## La última vela
 
@@ -47,7 +55,11 @@ Las páginas 27 a 30 de la guía detallan las cuatro novedades.
 
 ### Datos del servidor
 
-El servidor crea clanes.json junto a server.js al fundar el primer clan. También puedes indicar una ruta privada con la variable CLAN_FILE. La carpeta debe existir y permitir escritura. Ejecuta un solo proceso de servidor por archivo. Conserva una copia al actualizar. No publiques el archivo, contiene miembros, códigos de invitación, renombre y los últimos 30 mensajes de cada clan. El ZIP no incluye datos de jugadores.
+Antes de actualizar, detén el servidor y conserva una copia privada del antiguo clanes.json. La ubicación predeterminada ahora es .valdebruma/clanes.json dentro de la carpeta personal del usuario que ejecuta Node. Si no existen el registro nuevo ni su copia, al iniciar se importa el antiguo clanes.json situado junto a server.js. Si ya hay datos en el destino, no se mezclan ni se sobrescriben. Usa CLAN_FILE para seleccionar expresamente otro archivo, por ejemplo el que usabas en tu anterior instalación.
+
+Se actualiza una copia clanes.json.bak tras cada escritura correcta. Si el principal se pierde o queda ilegible, el servidor intenta recuperarlo al arrancar. La copia protege contra daños del archivo principal, no contra el borrado de la carpeta completa. En alojamientos temporales usa CLAN_FILE con un volumen persistente. Usa un solo servidor por archivo. Mantén en privado ambos archivos, que contienen las invitaciones, miembros, renombre y los últimos 30 mensajes.
+
+Para volver al clan, entra online con el mismo héroe, perfil de navegador, dirección y servidor. El modo solo muestra la última ficha que este personaje recibió en esta versión. Si faltan los datos del servidor, restaura la copia antes de fundar otro clan. Si has perdido el héroe, pide una invitación a otro miembro. El ZIP no incluye datos privados de jugadores.
 
 Cada héroe conserva una credencial en su navegador. No compartas la partida guardada. No hay recuperación de cuentas si se pierden los datos locales. Usa un servidor de confianza y HTTPS con WebSocket seguro para conexiones por Internet. La progresión y parte del combate se calculan en el cliente.
 
@@ -75,7 +87,7 @@ Las páginas 21 a 23 de la guía incluyen las nuevas habilidades, las rutas y la
 
 Habla con Vega al este de la fuente y pulsa E para volar. En las islas busca a Mael para empezar La última baliza. Sira y Joel ofrecen misiones para conseguir la manta celeste y el alazán de cobre. Para volver, habla con Vega en el muelle o en el refugio de Nácar.
 
-Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15, 19, 22, 25, 28, 31 y 34. El máximo final es 35. Cada 20 XP sobrantes de combate se convierten en 1 de oro. Al nivel máximo también se convierte el excedente de misiones. La página 16 del manual detalla los requisitos.
+Pulsa **I** para ver el nivel y la misión que desbloquea el siguiente tramo. Los límites son 4, 7, 11, 13, 15, 19, 22, 25, 28, 31, 34, 35, 37 y 40. El máximo final es 41. Cada 20 XP sobrantes de combate se convierten en 1 de oro. Al nivel máximo también se convierte el excedente de misiones. La página 16 del manual detalla los requisitos.
 
 Visita a Ada para consultar tus oficios. Puedes localizar materiales desde el inventario. Prueba **G** en la zona verde al recoger madera, piedra o hierro. Consulta las páginas 17 a 20 para los costes, rutas y soluciones.
 
